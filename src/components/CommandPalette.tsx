@@ -3,27 +3,20 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  Activity,
   Archive,
-  Award,
   Briefcase,
   Check,
   Copy,
-  GraduationCap,
   Home,
   Mail,
   Map,
-  Monitor,
-  Moon,
   Phone,
   Search,
   Sparkles,
-  Sun,
   User,
   X,
 } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
-import { useTheme } from "./ThemeProvider";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 
 interface CommandItem {
@@ -43,7 +36,6 @@ export function CommandPalette({
   onClose: () => void;
 }) {
   const router = useRouter();
-  const { setTheme } = useTheme();
   const [query, setQuery] = useState("");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -80,19 +72,15 @@ export function CommandPalette({
   const items: CommandItem[] = useMemo(
     () => [
       { id: "nav-home", group: "Navigate", label: "Home", icon: Home, onSelect: () => jumpTo("home") },
-      { id: "nav-about", group: "Navigate", label: "About", icon: User, onSelect: () => jumpTo("about") },
-      { id: "nav-now", group: "Navigate", label: "Now", icon: Sparkles, onSelect: () => jumpTo("now") },
-      { id: "nav-journey", group: "Navigate", label: "Journey", icon: Map, onSelect: () => jumpTo("journey") },
-      { id: "nav-exp", group: "Navigate", label: "Experience", icon: Briefcase, onSelect: () => jumpTo("experience") },
-      { id: "nav-edu", group: "Navigate", label: "Education & Skills", icon: GraduationCap, onSelect: () => jumpTo("education") },
-      { id: "nav-cred", group: "Navigate", label: "Credentials & Awards", icon: Award, onSelect: () => jumpTo("credentials") },
-      { id: "nav-work", group: "Navigate", label: "Selected Work", icon: Briefcase, onSelect: () => jumpTo("work") },
+      { id: "nav-about", group: "Navigate", label: "Manifesto", icon: User, onSelect: () => jumpTo("about") },
+      { id: "nav-journey", group: "Navigate", label: "Work experience", icon: Map, onSelect: () => jumpTo("journey") },
+      { id: "nav-work", group: "Navigate", label: "Selected work", icon: Briefcase, onSelect: () => jumpTo("work") },
+      { id: "nav-specs", group: "Navigate", label: "Foundation & specs", icon: Sparkles, onSelect: () => jumpTo("specs") },
       { id: "nav-contact", group: "Navigate", label: "Contact", icon: Mail, onSelect: () => jumpTo("contact") },
-      { id: "nav-commits", group: "Navigate", label: "Engineering Impact", icon: Activity, onSelect: () => jumpTo("commits") },
       {
         id: "nav-archive",
         group: "Navigate",
-        label: "Archive & Case Studies",
+        label: "Archive & case studies",
         hint: "/archive",
         icon: Archive,
         onSelect: () => {
@@ -113,36 +101,6 @@ export function CommandPalette({
         label: copiedKey === "phone" ? "Copied phone" : `Copy phone — ${PROFILE.phone}`,
         icon: copiedKey === "phone" ? Check : Phone,
         onSelect: () => copyText(PROFILE.phone, "phone"),
-      },
-      {
-        id: "act-light",
-        group: "Actions",
-        label: "Switch to light theme",
-        icon: Sun,
-        onSelect: () => {
-          setTheme("light");
-          onClose();
-        },
-      },
-      {
-        id: "act-dark",
-        group: "Actions",
-        label: "Switch to dark theme",
-        icon: Moon,
-        onSelect: () => {
-          setTheme("dark");
-          onClose();
-        },
-      },
-      {
-        id: "act-system",
-        group: "Actions",
-        label: "Match system theme",
-        icon: Monitor,
-        onSelect: () => {
-          setTheme("system");
-          onClose();
-        },
       },
       {
         id: "ext-github",
@@ -167,7 +125,7 @@ export function CommandPalette({
         },
       },
     ],
-    [copiedKey, setTheme]
+    [copiedKey]
   );
 
   const filtered = useMemo(() => {

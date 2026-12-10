@@ -43,7 +43,7 @@ export function ProjectDetailModal({
       aria-modal="true"
       aria-label={`${project.title} details`}
       onClick={onClose}
-      className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm"
+      className="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm"
     >
       <div
         onClick={(e) => e.stopPropagation()}

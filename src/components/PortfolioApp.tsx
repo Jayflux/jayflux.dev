@@ -1,149 +1,135 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowDown,
-  ArrowRight,
   ArrowUpRight,
-  Award,
-  BadgeCheck,
-  Briefcase,
-  Building2,
-  Calendar,
   Check,
-  ChevronDown,
-  Clock,
-  Code2,
   Copy,
-  Database,
-  ExternalLink,
-  GraduationCap,
-  Hammer,
-  Heart,
+  FileText,
   Mail,
-  MapPin,
-  Palette,
-  Phone,
   Play,
-  Server,
-  Sparkles,
-  Terminal,
-  Trophy,
-  Users,
 } from "lucide-react";
 import {
-  CAPABILITIES,
   CREDENTIALS,
   EDUCATION,
-  ENGINEERING_ACTIVITY,
   EXPERIENCES,
-  FOCUS_AREAS,
-  NOW_ITEMS,
   PROFILE,
   PROJECTS,
   type ProjectItem,
 } from "@/data/portfolio";
 import type { GitHubPayload } from "@/app/api/github/route";
-import { ensureGsapRegistered, gsap, prefersReducedMotion } from "@/lib/gsap";
+import { prefersReducedMotion } from "@/lib/gsap";
+import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import { Navbar } from "./Navbar";
 import { CommandPalette } from "./CommandPalette";
-import { PointerRing, WindingRoadOverlay } from "./CustomEffects";
-import { JourneyTerrain } from "./JourneyTerrain";
-import { OrbitalCommits } from "./OrbitalCommits";
-import { GithubIcon, LinkedinIcon } from "./BrandIcons";
-import { Preloader } from "./Preloader";
+import { PortfolioConsole, type ConsoleTargetSection } from "./PortfolioConsole";
 import { ProjectDetailModal } from "./ProjectDetailModal";
 
-function GlowCard({
-  children,
-  className = "",
-  reveal = false,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  reveal?: boolean;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
+const DISPLAY_NAME_KEY = "najwan-console-display-name";
+const DEFAULT_DISPLAY_NAME = "Najwan";
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
-  };
+const CREDIBILITY_ITEMS = [
+  "24+ REST APIs shipped",
+  "3.89 GPA · UPNVJ",
+  "~20 Brand partners",
+  "EBIFEST 3rd Place",
+  "GenBi Awardee",
+];
 
-  return (
-    <div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      data-reveal={reveal ? "card" : undefined}
-      className={`group relative overflow-hidden rounded-xl border border-border bg-card surface-highlight transition-colors duration-150 hover:border-foreground/20 ${className}`}
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 skill-card-glow"
-      />
-      <div className="relative z-10">{children}</div>
-    </div>
-  );
-}
+const CORE_STACK = [
+  "Next.js 16",
+  "React 19",
+  "TypeScript",
+  "Node.js",
+  "PostgreSQL",
+  "Prisma 6.19",
+  "Tailwind CSS v4",
+  "SwiftUI",
+];
 
-function AvatarImage({
-  className = "",
-  alt = PROFILE.fullName,
-}: {
-  className?: string;
-  alt?: string;
-}) {
-  const [failed, setFailed] = useState(false);
+const MANIFESTO_SENTENCES = [
+  "Final-year Informatics undergraduate at UPN \"Veteran\" Jakarta with a 3.89 GPA.",
+  "I engineer production web systems using Next.js 16, React 19, TypeScript, Node.js, and PostgreSQL.",
+  "Translating Figma prototypes and structured PRD/ERD specs into atomic, reliable software.",
+];
 
-  if (failed) {
-    return (
-      <div
-        className={`flex items-center justify-center rounded-xl bg-card text-foreground font-semibold text-4xl tracking-tight ${className}`}
-      >
-        MN
-      </div>
-    );
-  }
-
-  return (
-    <img
-      src="/avatar-cutout.png"
-      alt={alt}
-      onError={() => setFailed(true)}
-      className={`object-contain select-none ${className}`}
-    />
-  );
-}
-
-function SectionBackdrop({ number }: { number: string }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none select-none absolute -top-8 right-0 sm:right-6 font-semibold font-mono text-[11rem] sm:text-[16rem] leading-none text-foreground/[0.025]"
-    >
-      {number}
-    </div>
-  );
-}
+const SWATCHES = [
+  {
+    id: "graphite",
+    name: "Graphite base",
+    hex: "#111113",
+    bg: "#111113",
+    fg: "#f4f4f5",
+    tall: true,
+    bordered: true,
+  },
+  {
+    id: "orange",
+    name: "Switch orange",
+    hex: "#EC6426",
+    bg: "#EC6426",
+    fg: "#111113",
+    tall: false,
+    bordered: false,
+  },
+  {
+    id: "pink",
+    name: "Console pink",
+    hex: "#E4A5CA",
+    bg: "#E4A5CA",
+    fg: "#111113",
+    tall: false,
+    bordered: false,
+  },
+  {
+    id: "amber",
+    name: "Terminal amber",
+    hex: "#F8A91F",
+    bg: "#F8A91F",
+    fg: "#111113",
+    tall: true,
+    bordered: false,
+  },
+] as const;
 
 export function PortfolioApp() {
   const [commandOpen, setCommandOpen] = useState(false);
-  const [wibTime, setWibTime] = useState("--:--");
-  const [expandedExp, setExpandedExp] = useState<string | null>(EXPERIENCES[0].id);
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
-  const [activeProjectIdx, setActiveProjectIdx] = useState(0);
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [displayName, setDisplayName] = useState(DEFAULT_DISPLAY_NAME);
+  const [editingName, setEditingName] = useState(false);
+  const [draftName, setDraftName] = useState(DEFAULT_DISPLAY_NAME);
+
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
+    null
+  );
   const [githubData, setGithubData] = useState<GitHubPayload | null>(null);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [activeSentence, setActiveSentence] = useState<number>(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
-  const rootRef = useRef<HTMLDivElement>(null);
-  const heroRef = useRef<HTMLElement>(null);
-  const carouselRef = useRef<HTMLDivElement>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const manifestoRef = useRef<HTMLElement>(null);
 
+  const flagshipProjects = PROJECTS.slice(0, 5);
+  const additionalProjects = PROJECTS.slice(5);
+
+  // Restore locally edited display name
+  useEffect(() => {
+    setReducedMotion(prefersReducedMotion());
+    try {
+      const saved = localStorage.getItem(DISPLAY_NAME_KEY);
+      if (saved && saved.trim().length > 0) {
+        const clean = saved.trim();
+        setDisplayName(clean);
+        setDraftName(clean);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  // Global Cmd+K / Ctrl+K shortcut
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -155,25 +141,7 @@ export function PortfolioApp() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  useEffect(() => {
-    const updateClock = () => {
-      try {
-        const formatted = new Intl.DateTimeFormat("en-GB", {
-          timeZone: PROFILE.timezone,
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-        }).format(new Date());
-        setWibTime(`${formatted} WIB`);
-      } catch {
-        setWibTime("WIB");
-      }
-    };
-    updateClock();
-    const id = setInterval(updateClock, 30_000);
-    return () => clearInterval(id);
-  }, []);
-
+  // Fetch GitHub @Jayflux live stats (with CV fallback)
   useEffect(() => {
     let active = true;
     fetch("/api/github")
@@ -187,1071 +155,892 @@ export function PortfolioApp() {
     };
   }, []);
 
+  // Scroll-reactive manifesto highlight
   useEffect(() => {
-    if (prefersReducedMotion()) return;
-    ensureGsapRegistered();
+    if (reducedMotion) return;
 
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>("[data-reveal='section']").forEach((el) => {
-        gsap.from(el, {
-          y: 10,
-          opacity: 0,
-          duration: 0.42,
-          ease: "power2.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 88%",
-            once: true,
-          },
-        });
-      });
+    const updateHighlight = () => {
+      const el = manifestoRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const raw = (vh * 0.72 - rect.top) / (rect.height * 0.75);
+      const progress = Math.max(0, Math.min(0.999, raw));
+      const idx = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
+      setActiveSentence(idx);
+    };
 
-      gsap.utils.toArray<HTMLElement>("[data-reveal='card']").forEach((el, idx) => {
-        gsap.from(el, {
-          y: 10,
-          opacity: 0,
-          duration: 0.38,
-          delay: (idx % 4) * 0.04,
-          ease: "power2.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 92%",
-            once: true,
-          },
-        });
-      });
-    }, rootRef);
+    updateHighlight();
+    window.addEventListener("scroll", updateHighlight, { passive: true });
+    return () => window.removeEventListener("scroll", updateHighlight);
+  }, [reducedMotion]);
 
-    return () => ctx.revert();
-  }, []);
+  // Focus inline name input when editing
+  useEffect(() => {
+    if (editingName) {
+      nameInputRef.current?.focus();
+      nameInputRef.current?.select();
+    }
+  }, [editingName]);
 
-  const handleHeroMove = (e: React.MouseEvent<HTMLElement>) => {
-    const el = heroRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
-  };
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(PROFILE.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 1800);
-  };
-
-  const handleCopyPhone = () => {
-    navigator.clipboard.writeText(PROFILE.phone);
-    setCopiedPhone(true);
-    setTimeout(() => setCopiedPhone(false), 1800);
-  };
-
-  const jumpToProject = (idx: number) => {
-    setActiveProjectIdx(idx);
-    const container = carouselRef.current;
-    if (!container) return;
-    const card = container.children[idx] as HTMLElement | undefined;
-    if (card) {
-      card.scrollIntoView({
-        behavior: "smooth",
-        inline: "start",
-        block: "nearest",
-      });
+  const commitDisplayName = () => {
+    const clean = draftName.trim().slice(0, 24) || DEFAULT_DISPLAY_NAME;
+    setDisplayName(clean);
+    setDraftName(clean);
+    setEditingName(false);
+    try {
+      localStorage.setItem(DISPLAY_NAME_KEY, clean);
+    } catch {
+      // ignore storage errors
     }
   };
 
-  const handleCarouselScroll = () => {
-    const container = carouselRef.current;
-    if (!container) return;
-    const scrollLeft = container.scrollLeft;
-    const cardWidth =
-      (container.children[0] as HTMLElement | undefined)?.offsetWidth || 360;
-    const idx = Math.round(scrollLeft / (cardWidth + 20));
-    setActiveProjectIdx(Math.max(0, Math.min(PROJECTS.length - 1, idx)));
+  const scrollToSection = useCallback((id: ConsoleTargetSection | string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  }, []);
+
+  const copyValue = (text: string, key: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedKey(key);
+    window.setTimeout(() => {
+      setCopiedKey((curr) => (curr === key ? null : curr));
+    }, 1500);
   };
 
-  const capabilityIcons = {
-    code: Code2,
-    database: Database,
-    palette: Palette,
-    terminal: Terminal,
-  };
-
-  const nowIcons = {
-    graduation: GraduationCap,
-    hammer: Hammer,
-    users: Users,
-    sparkles: Sparkles,
-  };
-
-  const statIcons = {
-    graduation: GraduationCap,
-    server: Server,
-    users: Users,
-  };
-
-  const isGraphQL = githubData?.source === "github-graphql";
-  const hasRestRepos =
-    githubData?.source === "github-rest" && githubData.publicRepos !== null;
-
-  const impactCounters = isGraphQL
-    ? [
-        {
-          value: String(githubData.totalContributions ?? 0),
-          label: "Contributions this year",
-        },
-        {
-          value: String(githubData.currentStreak ?? 0),
-          label: "Current streak (days)",
-        },
-        {
-          value: String(githubData.activeDays ?? 0),
-          label: "Active days this year",
-        },
-      ]
-    : hasRestRepos
-    ? [
-        {
-          value: `${githubData.publicRepos ?? 0}`,
-          label: "Public GitHub repos (@Jayflux)",
-        },
-        {
-          value: "24+",
-          label: "RESTful APIs shipped",
-        },
-        {
-          value: "3.89",
-          label: "Cumulative GPA / 4.00",
-        },
-      ]
-    : [
-        { value: "24+", label: "RESTful APIs shipped" },
-        { value: "5", label: "Dicoding certifications" },
-        { value: "3.89", label: "Cumulative GPA / 4.00" },
-      ];
-
-  const orbitalCenterNumber = isGraphQL
-    ? String(githubData.totalContributions ?? "24+")
-    : hasRestRepos
-    ? `${githubData.publicRepos}+`
-    : "24+";
-  const orbitalCenterLabel = isGraphQL
-    ? "Commits"
-    : hasRestRepos
-    ? "Repos"
-    : "APIs shipped";
-
-  const activityFeed =
-    githubData?.recentActivity && githubData.recentActivity.length > 0
-      ? githubData.recentActivity
-      : ENGINEERING_ACTIVITY;
+  const githubStatusLabel =
+    githubData?.source === "github-graphql"
+      ? `${githubData.totalContributions ?? 0} contributions (${PROFILE.handle})`
+      : githubData?.source === "github-rest"
+      ? `${githubData.publicRepos ?? 0} public repos (${PROFILE.handle})`
+      : `CV baseline (${PROFILE.handle})`;
 
   return (
-    <div
-      ref={rootRef}
-      className="relative min-h-screen bg-background text-foreground selection:bg-primary selection:text-primary-foreground"
-    >
-      <Preloader />
-      <PointerRing />
-      <WindingRoadOverlay />
+    <div className="min-h-screen bg-[#111113] text-[#f4f4f5] selection:bg-[#E4A5CA] selection:text-[#111113] flex flex-col">
       <Navbar onOpenCommand={() => setCommandOpen(true)} />
-      <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
 
-      {/* 00 / Intro */}
-      <section
-        id="home"
-        ref={heroRef}
-        onMouseMove={handleHeroMove}
-        className="relative min-h-screen pt-24 pb-16 flex flex-col justify-between hero-dot-grid overflow-hidden"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hero-spotlight-layer"
-        />
+      <CommandPalette
+        open={commandOpen}
+        onClose={() => setCommandOpen(false)}
+      />
 
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 flex-1 flex flex-col justify-center">
-          {/* Centered Sticker Mascot */}
-          <div className="relative mx-auto mb-10 sm:mb-12 flex items-center justify-center">
-            <div className="relative w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center">
-              <AvatarImage className="w-full h-full" />
-
-              <div className="absolute -top-2 -left-4 sm:-left-8 inline-flex items-center gap-2 rounded-md border border-border bg-card px-2.5 py-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--semantic-green)]" />
-                <span className="font-mono text-xs text-foreground">
-                  {PROFILE.availability}
-                </span>
-              </div>
-            </div>
+      <main className="flex-1">
+        {/* 1. Hero / Index */}
+        <section
+          id="home"
+          className="mx-auto max-w-[1320px] px-4 sm:px-8 pt-10 sm:pt-12 pb-12 sm:pb-16 flex flex-col items-center"
+        >
+          <div className="inline-flex items-center gap-2 font-mono text-xs text-[#a1a1aa] mb-4">
+            <span className="h-2 w-2 rounded-full bg-[#4cc38a]" />
+            <span>Available for work · Jakarta, ID (GMT+7)</span>
           </div>
 
-          <div className="max-w-5xl">
-            <div className="chapter-marker mb-4">00 / Intro</div>
-            <h1 className="text-hero tracking-tight">
-              <span className="block">{PROFILE.firstName}</span>
-              <span className="block">
-                {PROFILE.lastName}
-                <span className="cursor-blink text-[var(--accent-cobalt)]">_</span>
-              </span>
-            </h1>
-
-            <p className="mt-5 font-mono text-sm sm:text-base text-muted-foreground">
-              &gt; {PROFILE.roleLine}
-            </p>
-
-            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
-              <span>{PROFILE.openTo}</span>
-              <span>·</span>
-              <span>{PROFILE.location}</span>
-              <span>·</span>
-              <span className="tabular-nums">{wibTime}</span>
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("work")}
-                  className="inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-5 py-2.5 text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer"
-                >
-                  <span>View my work</span>
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("contact")}
-                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-card hover:bg-muted px-5 py-2.5 text-sm font-medium transition-colors cursor-pointer"
-                >
-                  <span>Say hello</span>
-                </button>
-
-                <div className="flex items-center gap-2 pl-1">
-                  <a
-                    href={PROFILE.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub"
-                    className="w-9 h-9 rounded-lg border border-border bg-card hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    <GithubIcon className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={PROFILE.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn"
-                    className="w-9 h-9 rounded-lg border border-border bg-card hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    <LinkedinIcon className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    aria-label="Email"
-                    className="w-9 h-9 rounded-lg border border-border bg-card hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    <Mail className="w-4 h-4" strokeWidth={1.5} />
-                  </a>
-                  <a
-                    href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
-                    aria-label="Phone"
-                    className="w-9 h-9 rounded-lg border border-border bg-card hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    <Phone className="w-4 h-4" strokeWidth={1.5} />
-                  </a>
-                </div>
-              </div>
-
+          <h1 className="text-center text-3xl sm:text-5xl font-medium tracking-tight text-[#f4f4f5]">
+            <span>Hi, I&apos;m </span>
+            {editingName ? (
+              <input
+                ref={nameInputRef}
+                type="text"
+                value={draftName}
+                maxLength={24}
+                aria-label="Edit local display name"
+                onChange={(e) => setDraftName(e.target.value)}
+                onBlur={commitDisplayName}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    commitDisplayName();
+                  } else if (e.key === "Escape") {
+                    e.preventDefault();
+                    setDraftName(displayName);
+                    setEditingName(false);
+                  }
+                }}
+                style={{ width: `${Math.max(4, draftName.length + 1)}ch` }}
+                className="inline-block bg-transparent text-[#E4A5CA] border-b-2 border-[#E4A5CA] text-center focus:outline-none"
+              />
+            ) : (
               <button
                 type="button"
-                onClick={() => scrollToSection("about")}
-                className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                onClick={() => {
+                  setDraftName(displayName);
+                  setEditingName(true);
+                }}
+                title="Click to customize display name locally"
+                aria-label={`Display name ${displayName}. Click to edit locally.`}
+                className="text-[#E4A5CA] underline decoration-[#E4A5CA]/80 decoration-2 underline-offset-[6px] hover:decoration-[#E4A5CA] cursor-text focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded"
               >
-                <span>Read the story</span>
-                <ArrowDown className="w-4 h-4" strokeWidth={1.5} />
+                {displayName}
               </button>
-            </div>
+            )}
+          </h1>
+
+          <p className="mt-3 text-center text-sm sm:text-base text-[#a1a1aa] max-w-xl">
+            Final-year Informatics engineer shipping Next.js, PostgreSQL, and
+            macOS software
+          </p>
+
+          <div className="mt-8 w-full max-w-[1040px]">
+            <PortfolioConsole
+              displayName={displayName}
+              onNavigateSection={scrollToSection}
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => scrollToSection("about")}
+            className="mt-8 inline-flex items-center gap-2 font-mono text-xs text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded px-2 py-1"
+          >
+            <span>Manifesto</span>
+            <ArrowDown className="w-4 h-4" strokeWidth={1.5} />
+          </button>
+        </section>
+
+        {/* Calm Static Credibility Strip */}
+        <div
+          aria-label="Engineering milestones"
+          className="border-y border-white/[0.08] bg-[#141417]"
+        >
+          <div className="mx-auto max-w-[1320px] px-4 sm:px-8 py-4 flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-2 font-mono text-xs text-[#a1a1aa] tabular-nums">
+            {CREDIBILITY_ITEMS.map((item, idx) => (
+              <span key={item} className="inline-flex items-center gap-6">
+                <span>{item}</span>
+                {idx < CREDIBILITY_ITEMS.length - 1 && (
+                  <span aria-hidden="true" className="hidden sm:inline text-white/25">
+                    ·
+                  </span>
+                )}
+              </span>
+            ))}
           </div>
         </div>
-      </section>
 
-      <main className="relative z-10">
-        {/* 01 / Origin */}
-        <section id="about" className="relative py-24 sm:py-32">
-          <div
-            data-reveal="section"
-            className="mx-auto max-w-6xl px-4 sm:px-6 relative"
-          >
-            <SectionBackdrop number="01" />
-            <div className="chapter-marker mb-4">01 / Origin</div>
-            <h2 className="text-display max-w-4xl">{PROFILE.aboutHeadline}</h2>
+        {/* 2. Manifesto (#about) */}
+        <section
+          id="about"
+          ref={manifestoRef}
+          className="scroll-mt-16 min-h-[80vh] py-20 sm:py-28 border-b border-white/[0.08] flex items-center"
+        >
+          <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-8 flex flex-col justify-between gap-12">
+            <div className="font-mono text-xs text-[#71717a]">
+              01 / Manifesto
+            </div>
 
-            <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-7 space-y-5">
-                <div className="font-mono text-xs text-muted-foreground">
-                  // Origin story
+            <h2 className="max-w-5xl text-3xl sm:text-5xl lg:text-[3.5rem] font-medium tracking-[-0.025em] leading-[1.12]">
+              {MANIFESTO_SENTENCES.map((sentence, idx) => {
+                const isLit = reducedMotion || activeSentence === idx;
+                return (
+                  <span
+                    key={sentence}
+                    className={`transition-colors duration-300 ${
+                      isLit ? "text-[#f4f4f5]" : "text-[#52525b]"
+                    }`}
+                  >
+                    {sentence}
+                    {idx < MANIFESTO_SENTENCES.length - 1 ? " " : ""}
+                  </span>
+                );
+              })}
+            </h2>
+
+            <div className="pt-8 border-t border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+              <div className="lg:col-span-7">
+                <div className="font-mono text-xs text-[#71717a] mb-3">
+                  Core stack &amp; tools
                 </div>
-                <p className="text-base sm:text-lg text-foreground/90 leading-relaxed">
-                  {PROFILE.aboutNarrative}
-                </p>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  {PROFILE.aboutNarrativeSecondary}
-                </p>
-
-                <blockquote className="border-l-2 border-border pl-4 font-mono text-sm text-muted-foreground">
-                  {PROFILE.aboutQuote}
-                </blockquote>
-
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {PROFILE.communities.map((c) => (
+                <div className="flex flex-wrap gap-2">
+                  {CORE_STACK.map((item) => (
                     <span
-                      key={c.label}
-                      title={c.detail}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs font-mono text-muted-foreground"
+                      key={item}
+                      className="px-3 py-1 rounded-md border border-white/[0.09] bg-[#141417] font-mono text-xs text-[#d4d4d8]"
                     >
-                      <span>{c.label}</span>
-                      <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
+                      {item}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className="lg:col-span-5 flex flex-col items-center">
-                <div className="group relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
-                  <div className="relative w-full h-full">
-                    <AvatarImage className="w-full h-full" />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-75 transition-opacity duration-300 id-card-holo"
-                    />
-                  </div>
-                </div>
-                <a
-                  href={PROFILE.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 font-mono text-xs text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {PROFILE.handle}
-                </a>
-              </div>
-            </div>
-
-            {/* 3-Column Stats Bar */}
-            <div className="mt-12 rounded-xl border border-border bg-card surface-highlight grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border">
-              {PROFILE.stats.map((stat) => {
-                const Icon = statIcons[stat.icon];
-                return (
-                  <div key={stat.label} className="p-6 flex flex-col gap-2">
-                    <Icon className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
-                    <div className="text-3xl font-medium tabular-nums tracking-tight">
+              <div className="lg:col-span-5 grid grid-cols-3 gap-4">
+                {PROFILE.stats.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-xl border border-white/[0.09] bg-[#141417] p-4"
+                  >
+                    <div className="text-2xl sm:text-3xl font-medium font-mono tabular-nums text-[#f4f4f5]">
                       {stat.value}
                     </div>
-                    <div className="font-mono text-xs text-muted-foreground">
+                    <div className="mt-1 text-xs text-[#a1a1aa]">
                       {stat.label}
                     </div>
                   </div>
-                );
-              })}
-            </div>
-
-            {/* 2x2 Capability Grid */}
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-              {CAPABILITIES.map((cap) => {
-                const Icon = capabilityIcons[cap.icon];
-                return (
-                  <GlowCard key={cap.title} reveal className="p-6">
-                    <div className="w-9 h-9 rounded-lg border border-border bg-muted flex items-center justify-center mb-4">
-                      <Icon className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
-                    </div>
-                    <h3 className="font-medium text-base sm:text-lg">
-                      {cap.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
-                      {cap.description}
-                    </p>
-                  </GlowCard>
-                );
-              })}
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 02 / Now */}
-        <section id="now" className="relative py-24 sm:py-28">
-          <div
-            data-reveal="section"
-            className="mx-auto max-w-6xl px-4 sm:px-6 relative"
-          >
-            <SectionBackdrop number="02" />
-            <div className="flex items-center gap-3 mb-4">
-              <div className="chapter-marker">02 / Now</div>
-              <span className="h-2 w-2 rounded-full bg-[var(--semantic-green)]" />
+        {/* 3. Career Timeline / Work Experience (#journey) */}
+        <section
+          id="journey"
+          className="scroll-mt-16 py-20 sm:py-28 border-b border-white/[0.08]"
+        >
+          <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="font-mono text-xs text-[#71717a]">
+                02 / Career timeline
+              </div>
+              <h2 className="text-4xl sm:text-6xl font-medium tracking-[-0.03em] md:text-right">
+                <span className="text-[#f4f4f5]">Work </span>
+                <span className="text-[#71717a] font-normal">Experience</span>
+              </h2>
             </div>
-            <h2 className="text-display">Currently</h2>
 
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
-              {NOW_ITEMS.map((item) => {
-                const Icon = nowIcons[item.icon];
-                return (
-                  <GlowCard key={item.label} reveal className="p-6">
-                    <div className="flex items-start gap-4">
-                      <div className="w-9 h-9 rounded-lg border border-border bg-muted flex items-center justify-center shrink-0">
-                        <Icon className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
-                      </div>
-                      <div>
-                        <div className="font-mono text-xs text-muted-foreground">
-                          {item.label}
-                        </div>
-                        <p className="mt-1.5 text-base font-medium leading-snug">
-                          {item.title}
-                        </p>
-                      </div>
-                    </div>
-                  </GlowCard>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+            {/* Alternating Spine Timeline */}
+            <div className="max-w-5xl mx-auto mt-16 relative">
+              <div
+                aria-hidden="true"
+                className="hidden md:block absolute left-1/2 top-2 bottom-2 w-px border-r border-dashed border-white/15 -translate-x-1/2"
+              />
 
-        {/* 03 / Journey */}
-        <section id="journey" className="relative py-24 sm:py-28">
-          <div
-            data-reveal="section"
-            className="mx-auto max-w-6xl px-4 sm:px-6 relative"
-          >
-            <SectionBackdrop number="03" />
-            <div className="chapter-marker mb-4">03 / Journey</div>
-            <h2 className="text-display">The Story So Far</h2>
-            <p className="mt-3 text-base text-muted-foreground max-w-xl">
-              From starting Informatics at UPNVJ in 2023 to shipping full-stack production platforms and leading cross-functional teams.
-            </p>
+              <div className="space-y-10 md:space-y-12 border-l border-dashed border-white/15 pl-6 md:border-l-0 md:pl-0">
+                {EXPERIENCES.map((exp, idx) => {
+                  const isLeft = idx % 2 === 0;
+                  const isOngoing = exp.duration === "Ongoing";
 
-            <div className="mt-10">
-              <JourneyTerrain />
-            </div>
-          </div>
-        </section>
-
-        {/* 04 / Experience */}
-        <section id="experience" className="relative py-24 sm:py-28">
-          <div
-            data-reveal="section"
-            className="mx-auto max-w-6xl px-4 sm:px-6 relative"
-          >
-            <SectionBackdrop number="04" />
-            <div className="chapter-marker mb-4">04 / Experience</div>
-            <h2 className="text-display max-w-4xl">
-              Shipping production software and leading teams
-            </h2>
-
-            <div className="mt-12 border-t border-border divide-y divide-border">
-              {EXPERIENCES.map((exp) => {
-                const isOpen = expandedExp === exp.id;
-                return (
-                  <div key={exp.id} className="py-5 sm:py-6">
-                    <button
-                      type="button"
-                      onClick={() => setExpandedExp(isOpen ? null : exp.id)}
-                      aria-expanded={isOpen}
-                      className="w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer group"
+                  return (
+                    <div
+                      key={exp.id}
+                      className="relative grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0 items-start"
                     >
-                      <div className="flex items-center gap-3 sm:w-56 shrink-0">
-                        <span
-                          className={`w-2 h-2 rounded-full transition-colors ${
-                            isOpen ? "bg-[var(--accent-cobalt)]" : "bg-muted-foreground/40"
-                          }`}
-                        />
-                        <span className="font-mono text-xs text-muted-foreground tabular-nums">
-                          {exp.period}
-                        </span>
-                      </div>
-
-                      <div className="flex-1 min-w-0">
-                        <div className="font-medium text-base sm:text-lg group-hover:text-foreground transition-colors">
-                          {exp.role}
-                        </div>
-                        <div className="mt-0.5 inline-flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground">
-                          <Building2 className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-                          <span>{exp.organization}</span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-3 self-end sm:self-center shrink-0">
-                        <span className="px-2.5 py-0.5 rounded-md border border-border font-mono text-xs text-muted-foreground">
-                          {exp.badge}
-                        </span>
-                        <ChevronDown
-                          className={`w-4 h-4 text-muted-foreground transition-transform duration-150 ${
-                            isOpen ? "rotate-180" : ""
-                          }`}
-                          strokeWidth={1.5}
-                        />
-                      </div>
-                    </button>
-
-                    {isOpen && (
-                      <div className="mt-5 sm:pl-56 grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <div className="lg:col-span-9 space-y-3">
-                          <p className="text-sm text-foreground/90 leading-relaxed">
-                            {exp.summary}
-                          </p>
-                          <ul className="space-y-2 text-sm text-muted-foreground">
-                            {exp.highlights.map((h, i) => (
-                              <li
-                                key={i}
-                                className="flex items-start gap-2.5 leading-relaxed"
-                              >
-                                <span className="mt-2 w-1 h-1 rounded-full bg-muted-foreground shrink-0" />
-                                <span>{h}</span>
-                              </li>
-                            ))}
-                          </ul>
-                          <div className="flex flex-wrap gap-1.5 pt-2">
-                            {exp.tech.map((t) => (
-                              <span
-                                key={t}
-                                className="px-2.5 py-1 rounded-md border border-border bg-muted/50 font-mono text-xs text-muted-foreground"
-                              >
-                                {t}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className="lg:col-span-3 flex flex-col gap-2 font-mono text-xs text-muted-foreground">
-                          <div className="inline-flex items-center gap-2">
-                            <Clock className="w-4 h-4" strokeWidth={1.5} />
-                            <span>{exp.duration}</span>
-                          </div>
-                          <div className="inline-flex items-center gap-2">
-                            <MapPin className="w-4 h-4" strokeWidth={1.5} />
-                            <span>{exp.location}</span>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* 05 / Study */}
-        <section id="education" className="relative py-24 sm:py-28">
-          <div
-            data-reveal="section"
-            className="mx-auto max-w-6xl px-4 sm:px-6 relative"
-          >
-            <SectionBackdrop number="05" />
-            <div className="chapter-marker mb-4">05 / Study</div>
-            <h2 className="text-display max-w-4xl">
-              Where curiosity becomes credential
-            </h2>
-
-            <GlowCard reveal className="mt-10 p-6 sm:p-8">
-              <div className="flex flex-col sm:flex-row sm:items-start gap-5">
-                <div className="w-10 h-10 rounded-lg border border-border bg-muted flex items-center justify-center shrink-0">
-                  <GraduationCap className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
-                </div>
-                <div className="flex-1">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-xl sm:text-2xl font-medium">
-                      {EDUCATION.institution}
-                    </h3>
-                    <span className="font-mono text-xs px-2.5 py-1 rounded-md border border-border bg-muted tabular-nums">
-                      GPA {EDUCATION.gpa}
-                    </span>
-                  </div>
-                  <p className="mt-1 font-mono text-xs sm:text-sm text-muted-foreground">
-                    {EDUCATION.degree}
-                  </p>
-
-                  <div className="mt-3 flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-                      <Calendar className="w-4 h-4" strokeWidth={1.5} />
-                      {EDUCATION.period}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-0.5 font-mono text-xs text-foreground">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--semantic-green)]" />
-                      {EDUCATION.status}
-                    </span>
-                  </div>
-
-                  <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-3xl">
-                    {EDUCATION.summary}
-                  </p>
-                </div>
-              </div>
-            </GlowCard>
-
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-              {FOCUS_AREAS.map((area) => (
-                <GlowCard key={area.title} reveal className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-9 h-9 rounded-lg border border-border bg-muted flex items-center justify-center">
-                      <Code2 className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
-                    </div>
-                    <h3 className="font-medium text-base">{area.title}</h3>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {area.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="px-2.5 py-1 rounded-md border border-border bg-muted/40 font-mono text-xs text-muted-foreground"
+                      {/* Center Bullseye Node (Desktop) */}
+                      <div
+                        aria-hidden="true"
+                        className="hidden md:flex absolute left-1/2 top-2 -translate-x-1/2 w-5 h-5 rounded-full border border-white/30 bg-[#111113] items-center justify-center z-10"
                       >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </GlowCard>
-              ))}
+                        <span
+                          className="w-2 h-2 rounded-full"
+                          style={{
+                            backgroundColor: isOngoing ? "#EC6426" : "#a1a1aa",
+                          }}
+                        />
+                      </div>
+
+                      {/* Mobile Left Rail Dot */}
+                      <div
+                        aria-hidden="true"
+                        className="md:hidden absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full border border-[#111113]"
+                        style={{
+                          backgroundColor: isOngoing ? "#EC6426" : "#a1a1aa",
+                        }}
+                      />
+
+                      <div
+                        className={
+                          isLeft
+                            ? "md:col-start-1 md:pr-12 md:text-right"
+                            : "md:col-start-2 md:pl-12 md:text-left"
+                        }
+                      >
+                        <div className="font-mono text-xs text-[#a1a1aa] tabular-nums">
+                          {exp.period} · {exp.duration}
+                        </div>
+                        <h3 className="mt-2 text-xl sm:text-2xl font-medium text-[#f4f4f5]">
+                          {exp.role}
+                        </h3>
+                        <div className="mt-1 text-sm text-[#E4A5CA]">
+                          {exp.organization} · {exp.location}
+                        </div>
+                        <p className="mt-3 text-sm text-[#a1a1aa] leading-relaxed">
+                          {exp.summary}
+                        </p>
+
+                        {idx === 0 && (
+                          <div className="mt-4 pt-4 border-t border-white/[0.08] space-y-2">
+                            <div className="font-mono text-xs text-[#71717a]">
+                              Shipped deliverables
+                            </div>
+                            <ul className="space-y-1.5 text-xs text-[#d4d4d8] leading-relaxed">
+                              {exp.highlights.slice(0, 3).map((hl) => (
+                                <li key={hl}>{hl}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="mt-16 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="font-mono text-xs text-[#a1a1aa]">
+                Education · {EDUCATION.degree} — {EDUCATION.institution} (
+                {EDUCATION.period} · GPA {EDUCATION.gpa})
+              </div>
+              <div className="text-2xl font-semibold tracking-tight text-[#f4f4f5]">
+                <span>najwan</span>
+                <span className="text-[#EC6426]">.</span>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 06 / Credentials */}
-        <section id="credentials" className="relative py-24 sm:py-28">
-          <div
-            data-reveal="section"
-            className="mx-auto max-w-6xl px-4 sm:px-6 relative"
-          >
-            <SectionBackdrop number="06" />
-            <div className="chapter-marker mb-4">06 / Credentials</div>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-display">Awards &amp; Certs</h2>
-              <div className="flex items-center gap-5 font-mono text-xs text-muted-foreground pb-2">
-                <Link
-                  href="/archive"
-                  className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
-                >
-                  <span>Full archive</span>
-                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
-                </Link>
-                <a
-                  href={PROFILE.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
-                >
-                  <span>LinkedIn profile</span>
-                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
-                </a>
-              </div>
-            </div>
+        {/* 4. Selected Work Showcase (#work — Sticky Stacking Deck) */}
+        <section id="work" className="relative scroll-mt-16">
+          {flagshipProjects.map((proj, idx) => {
+            const bgClass = idx % 2 === 0 ? "bg-[#111113]" : "bg-[#141417]";
+            const shots = proj.screenshots || [];
+            const primaryShot = shots[0]?.src || proj.videoPoster || null;
+            const secondaryShot = shots[1]?.src || null;
+            const indexLabel = `${String(idx + 1).padStart(2, "0")} / ${String(
+              flagshipProjects.length
+            ).padStart(2, "0")}`;
 
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
-              {CREDENTIALS.map((cred) => {
-                const Icon =
-                  cred.type === "Award"
-                    ? Trophy
-                    : cred.type === "Scholarship"
-                    ? Award
-                    : BadgeCheck;
-                return (
-                  <GlowCard key={cred.id} reveal className="flex flex-col h-full">
-                    <div className="h-32 border-b border-border bg-muted/30 flex flex-col items-center justify-center">
-                      <Icon
-                        className="w-6 h-6 text-muted-foreground group-hover:text-foreground transition-colors"
-                        strokeWidth={1.5}
-                      />
-                      <span className="mt-2 font-mono text-xs text-muted-foreground">
-                        {cred.type}
+            const nextTargetId =
+              idx < flagshipProjects.length - 1
+                ? `work-stage-${idx + 1}`
+                : "specs";
+            const nextLabel =
+              idx < flagshipProjects.length - 1
+                ? "Next work"
+                : "Foundation & specs";
+
+            return (
+              <article
+                key={proj.id}
+                id={`work-stage-${idx}`}
+                style={{ zIndex: 10 + idx }}
+                className={`relative scroll-mt-16 lg:sticky lg:top-[61px] lg:h-[calc(100vh-61px)] border-t border-white/12 ${bgClass} flex flex-col lg:flex-row`}
+              >
+                {/* Left Sidebar (38%) */}
+                <div className="lg:w-[38%] flex flex-col justify-between p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-white/[0.08]">
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <span className="text-sm font-semibold tracking-tight text-[#f4f4f5]">
+                        najwan<span className="text-[#EC6426]">.</span>
+                      </span>
+                      <span className="font-mono text-xs tabular-nums text-[#71717a]">
+                        {indexLabel}
                       </span>
                     </div>
-                    <div className="p-6 flex-1 flex flex-col">
-                      <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-muted-foreground">
-                        <span>{cred.issuer}</span>
-                        <span>·</span>
-                        <span>{cred.meta}</span>
+                    <div className="flex items-center gap-4 text-xs text-[#a1a1aa]">
+                      <button
+                        type="button"
+                        onClick={() => scrollToSection("about")}
+                        className="hover:text-[#f4f4f5] transition-colors cursor-pointer"
+                      >
+                        Manifesto
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => scrollToSection("journey")}
+                        className="hover:text-[#f4f4f5] transition-colors cursor-pointer"
+                      >
+                        Journey
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="py-6 lg:py-0">
+                    <h3 className="text-2xl sm:text-4xl font-medium tracking-tight text-[#f4f4f5]">
+                      {proj.title}
+                    </h3>
+                    <div className="mt-2 font-mono text-xs text-[#E4A5CA]">
+                      {proj.category}
+                    </div>
+                    <p className="mt-4 text-sm sm:text-base text-[#a1a1aa] leading-relaxed">
+                      {proj.description}
+                    </p>
+
+                    <ul className="mt-4 space-y-1.5 text-xs sm:text-sm text-[#d4d4d8]">
+                      {proj.highlights.slice(0, 2).map((hl) => (
+                        <li key={hl} className="leading-relaxed">
+                          — {hl}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-5">
+                      <div className="font-mono text-xs text-[#71717a] mb-2">
+                        Tech used
                       </div>
-                      <h3 className="mt-2.5 text-lg font-medium leading-snug">
-                        {cred.title}
-                      </h3>
-                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">
-                        {cred.description}
-                      </p>
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {cred.tags.map((t) => (
+                      <div className="flex flex-wrap gap-2">
+                        {proj.tags.map((tag) => (
                           <span
-                            key={t}
-                            className="px-2.5 py-0.5 rounded-md border border-border bg-muted/40 font-mono text-xs text-muted-foreground"
+                            key={tag}
+                            className="px-2.5 py-1 rounded-md border border-white/10 bg-[#18181b] font-mono text-xs text-[#d4d4d8]"
                           >
-                            {t}
+                            {tag}
                           </span>
                         ))}
                       </div>
                     </div>
-                  </GlowCard>
-                );
-              })}
-            </div>
-          </div>
-        </section>
 
-        {/* 07 / Work */}
-        <section id="work" className="relative py-24 sm:py-28">
-          <div
-            data-reveal="section"
-            className="mx-auto max-w-6xl px-4 sm:px-6 relative"
-          >
-            <SectionBackdrop number="07" />
-            <div className="chapter-marker mb-4">07 / Work</div>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-display">Selected Work</h2>
-              <div className="flex items-center gap-5 font-mono text-xs text-muted-foreground pb-2">
-                <Link
-                  href="/archive"
-                  className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
-                >
-                  <span>Case studies</span>
-                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
-                </Link>
-                <span>Scroll to explore →</span>
-              </div>
-            </div>
-
-            <div
-              ref={carouselRef}
-              onScroll={handleCarouselScroll}
-              className="mt-10 flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 no-scrollbar"
-            >
-              {PROJECTS.map((proj) => {
-                const thumbSrc =
-                  proj.videoPoster || proj.screenshots?.[0]?.src || null;
-                return (
-                  <GlowCard
-                    key={proj.id}
-                    className="min-w-[310px] sm:min-w-[370px] max-w-[390px] snap-start flex flex-col justify-between shrink-0"
-                  >
-                    {thumbSrc && (
+                    <div className="mt-6 flex flex-wrap items-center gap-3">
                       <button
                         type="button"
                         onClick={() => setSelectedProject(proj)}
-                        aria-label={`Preview ${proj.title}`}
-                        className="relative w-full aspect-[16/10] border-b border-border bg-muted/30 overflow-hidden cursor-pointer group/thumb text-left"
+                        className="inline-flex items-center gap-2 rounded-lg bg-[#f4f4f5] text-[#111113] px-4 py-2 text-sm font-medium hover:bg-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F]"
                       >
-                        <img
-                          src={thumbSrc}
-                          alt={proj.title}
-                          className="w-full h-full object-cover object-top"
-                        />
-                        {proj.videoSrc ? (
-                          <span className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover/thumb:bg-black/40 transition-colors">
-                            <span className="w-10 h-10 rounded-lg bg-white text-[#0b0d14] flex items-center justify-center">
-                              <Play className="w-4 h-4 fill-current ml-0.5" strokeWidth={1.5} />
-                            </span>
-                          </span>
-                        ) : (
-                          <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-background/90 border border-border font-mono text-xs text-foreground opacity-0 group-hover/thumb:opacity-100 transition-opacity">
-                            {proj.screenshots && proj.screenshots.length > 1
-                              ? `${proj.screenshots.length} screenshots`
-                              : "View preview"}
-                          </span>
-                        )}
+                        <span>
+                          {proj.videoSrc ? "Watch pitch reel" : "Inspect gallery"}
+                        </span>
                       </button>
-                    )}
 
-                    <div className="p-6 flex-1 flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
-                          <span>{proj.category}</span>
-                          <span>{proj.period}</span>
-                        </div>
-                        <h3 className="mt-2 text-lg font-medium tracking-tight">
-                          {proj.title}
-                        </h3>
-                        <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed line-clamp-3">
-                          {proj.description}
-                        </p>
-                      </div>
-
-                      <div className="mt-5 pt-4 border-t border-border">
-                        <div className="flex flex-wrap gap-1.5 mb-4">
-                          {proj.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="px-2 py-0.5 rounded-md border border-border bg-muted/40 font-mono text-xs text-muted-foreground"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                        <div className="flex items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedProject(proj)}
-                            className="inline-flex items-center gap-1.5 text-foreground hover:underline cursor-pointer"
-                          >
-                            <span>
-                              {proj.videoSrc ? "Watch & details" : "Preview & details"}
-                            </span>
-                          </button>
-
-                          <div className="flex items-center gap-2">
-                            <span className="text-foreground font-medium tabular-nums">
-                              {proj.metricValue}
-                            </span>
-                            {proj.url && (
-                              <a
-                                href={proj.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`Open ${proj.title}`}
-                                className="p-1.5 rounded-md border border-border hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
-                              >
-                                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-                              </a>
-                            )}
-                          </div>
-                        </div>
-                      </div>
+                      {proj.url && (
+                        <a
+                          href={proj.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-[#18181b] px-4 py-2 text-sm text-[#f4f4f5] hover:border-white/25 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F]"
+                        >
+                          <span>Visit site</span>
+                          <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+                        </a>
+                      )}
                     </div>
-                  </GlowCard>
-                );
-              })}
-            </div>
-
-            <div className="mt-4 flex items-center gap-2" aria-label="Jump to project">
-              {PROJECTS.map((p, idx) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  aria-label={`Jump to ${p.title}`}
-                  onClick={() => jumpToProject(idx)}
-                  className={`h-1.5 rounded-full transition-colors cursor-pointer ${
-                    activeProjectIdx === idx
-                      ? "w-7 bg-[var(--accent-cobalt)]"
-                      : "w-1.5 bg-muted-foreground/35 hover:bg-muted-foreground"
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 08 / Connect */}
-        <section id="contact" className="relative py-24 sm:py-28">
-          <div
-            data-reveal="section"
-            className="mx-auto max-w-6xl px-4 sm:px-6 relative"
-          >
-            <SectionBackdrop number="08" />
-            <div className="chapter-marker mb-4">08 / Connect</div>
-            <h2 className="text-display max-w-5xl">
-              Got an idea? Let&apos;s build something extraordinary together
-            </h2>
-
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-3 text-xl sm:text-3xl font-mono font-medium hover:text-muted-foreground transition-colors break-all"
-              >
-                <ArrowRight className="w-5 h-5 shrink-0" strokeWidth={1.5} />
-                <span>{PROFILE.email}</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 rounded-lg border border-border bg-card hover:bg-muted px-3 py-1.5 font-mono text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-              >
-                {copiedEmail ? (
-                  <>
-                    <Check className="w-4 h-4 text-[var(--semantic-green)]" strokeWidth={1.5} />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4" strokeWidth={1.5} />
-                    <span>Copy</span>
-                  </>
-                )}
-              </button>
-            </div>
-
-            <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <a
-                href={PROFILE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group rounded-xl border border-border bg-card hover:border-foreground/20 p-6 flex flex-col items-center justify-center gap-3 transition-colors"
-              >
-                <span className="w-9 h-9 rounded-lg border border-border bg-muted flex items-center justify-center text-muted-foreground group-hover:text-foreground transition-colors">
-                  <GithubIcon className="w-4 h-4" />
-                </span>
-                <span className="font-mono text-xs text-muted-foreground group-hover:text-foreground transition-colors">
-                  GitHub (@Jayflux)
-                </span>
-              </a>
-
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group rounded-xl border border-border bg-card hover:border-foreground/20 p-6 flex flex-col items-center justify-center gap-3 transition-colors"
-              >
-                <span className="w-9 h-9 rounded-lg border border-border bg-muted flex items-center justify-center text-muted-foreground group-hover:text-foreground transition-colors">
-                  <LinkedinIcon className="w-4 h-4" />
-                </span>
-                <span className="font-mono text-xs text-muted-foreground group-hover:text-foreground transition-colors">
-                  LinkedIn (mnajwannn)
-                </span>
-              </a>
-
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="group rounded-xl border border-border bg-card hover:border-foreground/20 p-6 flex flex-col items-center justify-center gap-3 transition-colors"
-              >
-                <span className="w-9 h-9 rounded-lg border border-border bg-muted flex items-center justify-center text-muted-foreground group-hover:text-foreground transition-colors">
-                  <Mail className="w-4 h-4" strokeWidth={1.5} />
-                </span>
-                <span className="font-mono text-xs text-muted-foreground group-hover:text-foreground transition-colors">
-                  Email
-                </span>
-              </a>
-
-              <button
-                type="button"
-                onClick={handleCopyPhone}
-                className="group rounded-xl border border-border bg-card hover:border-foreground/20 p-6 flex flex-col items-center justify-center gap-3 transition-colors cursor-pointer"
-              >
-                <span className="w-9 h-9 rounded-lg border border-border bg-muted flex items-center justify-center text-muted-foreground group-hover:text-foreground transition-colors">
-                  {copiedPhone ? (
-                    <Check className="w-4 h-4 text-[var(--semantic-green)]" strokeWidth={1.5} />
-                  ) : (
-                    <Phone className="w-4 h-4" strokeWidth={1.5} />
-                  )}
-                </span>
-                <span className="font-mono text-xs text-muted-foreground group-hover:text-foreground transition-colors">
-                  {copiedPhone ? "Copied" : PROFILE.phone}
-                </span>
-              </button>
-            </div>
-
-            <div className="mt-8 font-mono text-xs text-muted-foreground">
-              Based in · {PROFILE.fullAddress} · Open to software engineering roles
-            </div>
-          </div>
-        </section>
-
-        {/* 09 / Impact */}
-        <section id="commits" className="relative py-24 sm:py-28">
-          <div
-            data-reveal="section"
-            className="mx-auto max-w-6xl px-4 sm:px-6 relative"
-          >
-            <SectionBackdrop number="09" />
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <div className="chapter-marker">09 / Impact</div>
-              {githubData && (
-                <span className="font-mono text-xs px-2 py-0.5 rounded-md border border-border bg-card text-muted-foreground">
-                  {isGraphQL
-                    ? "GitHub GraphQL live"
-                    : hasRestRepos
-                    ? "GitHub REST live"
-                    : "CV baseline"}
-                </span>
-              )}
-            </div>
-            <h2 className="text-display">Every shipped system counts</h2>
-
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl">
-              {impactCounters.map((c) => (
-                <div key={c.label}>
-                  <div className="text-4xl font-medium font-mono tabular-nums">
-                    {c.value}
                   </div>
-                  <div className="mt-1 font-mono text-xs text-muted-foreground">
-                    {c.label}
+
+                  <div className="flex items-center justify-between gap-4 font-mono text-xs text-[#a1a1aa] tabular-nums">
+                    <span>
+                      {proj.period} · {proj.metricValue}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection(nextTargetId)}
+                      className="inline-flex items-center gap-1.5 hover:text-[#f4f4f5] transition-colors cursor-pointer"
+                    >
+                      <span>{nextLabel}</span>
+                      <ArrowDown className="w-4 h-4" strokeWidth={1.5} />
+                    </button>
                   </div>
                 </div>
-              ))}
-            </div>
 
-            <div className="mt-12">
-              <OrbitalCommits
-                centerNumber={orbitalCenterNumber}
-                centerLabel={orbitalCenterLabel}
-                monthlyRings={githubData?.monthlyRings ?? null}
-              />
-            </div>
-
-            <div className="mt-14 max-w-3xl">
-              <div className="font-mono text-xs text-muted-foreground mb-4">
-                Recent activity &amp; milestones
-              </div>
-              <div className="divide-y divide-border border-y border-border">
-                {activityFeed.map((item) => {
-                  const isExternal = item.href.startsWith("http");
-                  return (
-                    <a
-                      key={`${item.action}-${item.target}`}
-                      href={item.href}
-                      target={isExternal ? "_blank" : undefined}
-                      rel={isExternal ? "noopener noreferrer" : undefined}
-                      className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm hover:bg-card px-2 -mx-2 rounded-lg transition-colors"
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <Briefcase className="w-4 h-4 text-muted-foreground shrink-0" strokeWidth={1.5} />
-                        <span className="font-mono text-xs text-muted-foreground shrink-0">
-                          {item.action}
-                        </span>
-                        <span className="truncate font-medium">{item.target}</span>
+                {/* Right Visual Canvas (62%) */}
+                <div className="lg:w-[62%] bg-[#161619] p-6 sm:p-10 lg:p-12 flex items-center justify-center overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(proj)}
+                    aria-label={`Inspect ${proj.title}`}
+                    className="group relative w-full max-w-4xl text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded-xl"
+                  >
+                    {secondaryShot && primaryShot ? (
+                      <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                        <div className="sm:col-span-7 rounded-xl border border-white/12 bg-[#111113] overflow-hidden shadow-2xl">
+                          <img
+                            src={primaryShot}
+                            alt={shots[0]?.caption || proj.title}
+                            className="w-full aspect-[16/10] object-cover object-top"
+                          />
+                        </div>
+                        <div className="sm:col-span-5 rounded-xl border border-white/12 bg-[#111113] overflow-hidden shadow-2xl">
+                          <img
+                            src={secondaryShot}
+                            alt={shots[1]?.caption || proj.title}
+                            className="w-full aspect-[16/10] object-cover object-top"
+                          />
+                        </div>
                       </div>
-                      <span className="font-mono text-xs text-muted-foreground shrink-0 tabular-nums">
-                        {item.time}
+                    ) : (
+                      primaryShot && (
+                        <div className="relative rounded-xl border border-white/12 bg-[#111113] overflow-hidden shadow-2xl">
+                          <img
+                            src={primaryShot}
+                            alt={shots[0]?.caption || proj.title}
+                            className="w-full max-h-[65vh] object-cover object-top"
+                          />
+                          {proj.videoSrc && (
+                            <span className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/40 transition-colors">
+                              <span className="w-12 h-12 rounded-full bg-[#f4f4f5] text-[#111113] flex items-center justify-center">
+                                <Play
+                                  className="w-4 h-4 fill-current ml-0.5"
+                                  strokeWidth={1.5}
+                                />
+                              </span>
+                            </span>
+                          )}
+                        </div>
+                      )
+                    )}
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+
+          {/* Additional Shipped Systems Strip */}
+          <div className="relative z-20 bg-[#111113] border-t border-white/[0.08] py-16">
+            <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div className="font-mono text-xs text-[#71717a]">
+                  Additional shipped systems
+                </div>
+                <Link
+                  href="/archive"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-[#E4A5CA] hover:underline"
+                >
+                  <span>View full archive</span>
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+                </Link>
+              </div>
+
+              <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+                {additionalProjects.map((proj) => (
+                  <button
+                    key={proj.id}
+                    type="button"
+                    onClick={() => setSelectedProject(proj)}
+                    className="w-full py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-center text-left hover:bg-[#141417] px-3 -mx-3 rounded-lg transition-colors cursor-pointer"
+                  >
+                    <span className="sm:col-span-5 text-sm font-medium text-[#f4f4f5]">
+                      {proj.title}
+                    </span>
+                    <span className="sm:col-span-3 font-mono text-xs text-[#a1a1aa]">
+                      {proj.category}
+                    </span>
+                    <span className="sm:col-span-2 font-mono text-xs text-[#d4d4d8] tabular-nums">
+                      {proj.metricValue}
+                    </span>
+                    <span className="sm:col-span-2 font-mono text-xs text-[#71717a] sm:text-right tabular-nums">
+                      {proj.period}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Foundation & Specs (#specs — 48% / 52% Split) */}
+        <section
+          id="specs"
+          className="scroll-mt-16 border-t border-white/[0.08] grid grid-cols-1 lg:grid-cols-12"
+        >
+          {/* Left Panel: Staggered Color Swatches */}
+          <div className="lg:col-span-6 bg-[#141417] p-6 sm:p-10 lg:p-16 border-b lg:border-b-0 lg:border-r border-white/[0.08] flex flex-col justify-center">
+            <div className="font-mono text-xs text-[#71717a] mb-8">
+              04 / Core palette &amp; specs
+            </div>
+
+            <div className="max-w-lg grid grid-cols-2 gap-4">
+              {/* Column 1 */}
+              <div className="space-y-4">
+                {[SWATCHES[0], SWATCHES[1]].map((sw) => {
+                  const isCopied = copiedKey === `swatch-${sw.id}`;
+                  return (
+                    <button
+                      key={sw.id}
+                      type="button"
+                      onClick={() => copyValue(sw.hex, `swatch-${sw.id}`)}
+                      style={{ backgroundColor: sw.bg, color: sw.fg }}
+                      className={`w-full ${
+                        sw.tall ? "h-48 sm:h-56" : "h-32 sm:h-36"
+                      } rounded-2xl ${
+                        sw.bordered ? "border border-white/12" : ""
+                      } p-4 flex flex-col justify-end text-left transition-opacity duration-200 hover:opacity-90 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F]`}
+                    >
+                      <span className="font-mono text-xs opacity-80">
+                        {sw.name}
                       </span>
-                    </a>
+                      <span className="font-mono text-sm font-medium tabular-nums">
+                        {isCopied ? "Copied" : sw.hex}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Column 2 */}
+              <div className="space-y-4">
+                <p className="text-xs sm:text-sm text-[#a1a1aa] leading-relaxed pb-1">
+                  Anodized dark graphite surfaces paired with hardware switch
+                  accents keep navigation quiet while spotlighting real shipped
+                  work.
+                </p>
+
+                {[SWATCHES[2], SWATCHES[3]].map((sw) => {
+                  const isCopied = copiedKey === `swatch-${sw.id}`;
+                  return (
+                    <button
+                      key={sw.id}
+                      type="button"
+                      onClick={() => copyValue(sw.hex, `swatch-${sw.id}`)}
+                      style={{ backgroundColor: sw.bg, color: sw.fg }}
+                      className={`w-full ${
+                        sw.tall ? "h-48 sm:h-56" : "h-32 sm:h-36"
+                      } rounded-2xl p-4 flex flex-col justify-end text-left transition-opacity duration-200 hover:opacity-90 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F]`}
+                    >
+                      <span className="font-mono text-xs opacity-80">
+                        {sw.name}
+                      </span>
+                      <span className="font-mono text-sm font-medium tabular-nums">
+                        {isCopied ? "Copied" : sw.hex}
+                      </span>
+                    </button>
                   );
                 })}
               </div>
             </div>
           </div>
+
+          {/* Right Panel: Typography & Credentials */}
+          <div className="lg:col-span-6 bg-[#111113] p-6 sm:p-10 lg:p-16 relative overflow-hidden flex flex-col justify-between gap-8">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full border border-white/[0.05]"
+            />
+
+            <div className="relative z-10 space-y-6">
+              <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#f4f4f5]">
+                Typography &amp; Credentials
+              </h2>
+              <p className="max-w-md text-xs sm:text-sm text-[#a1a1aa] leading-relaxed">
+                Interface copy uses Inter for legible hierarchy, paired with
+                JetBrains Mono for API figures and Courier New inside the
+                console display.
+              </p>
+
+              <div className="border-t border-white/[0.08] pt-5">
+                <div className="font-mono text-xs text-[#71717a]">
+                  Inter — Interface &amp; editorial
+                </div>
+                <div className="mt-1.5 text-2xl sm:text-3xl font-medium tracking-tight text-[#f4f4f5]">
+                  Full-Stack Engineer
+                </div>
+              </div>
+
+              <div className="border-t border-white/[0.08] pt-5">
+                <div className="font-mono text-xs text-[#71717a]">
+                  JetBrains Mono — Primary stack
+                </div>
+                <div className="mt-1.5 text-base sm:text-xl font-mono text-[#FDE3CF]">
+                  Next.js 16 / TypeScript / PostgreSQL
+                </div>
+              </div>
+
+              <div className="border-t border-white/[0.08] pt-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="font-mono text-xs text-[#71717a]">
+                    Awards, Certifications &amp; GitHub
+                  </span>
+                  <span className="font-mono text-xs text-[#a1a1aa] tabular-nums">
+                    {githubStatusLabel}
+                  </span>
+                </div>
+                <div className="space-y-2.5">
+                  {CREDENTIALS.slice(0, 4).map((cred) => (
+                    <div
+                      key={cred.id}
+                      className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-xs"
+                    >
+                      <span className="text-[#f4f4f5] font-medium">
+                        {cred.title}
+                      </span>
+                      <span className="font-mono text-[#71717a] shrink-0">
+                        {cred.issuer}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="relative z-10 border-t border-white/[0.08] pt-4 flex items-center justify-between font-mono text-xs text-[#71717a]">
+              <span>Foundation &amp; specs</span>
+              <span className="text-[#f4f4f5] font-semibold">
+                najwan<span className="text-[#EC6426]">.</span>
+              </span>
+            </div>
+          </div>
         </section>
+
+        {/* 6. Contact & Footer (#contact — Framed Swiss CTA Card) */}
+        <footer
+          id="contact"
+          className="scroll-mt-16 border-t border-white/[0.08] bg-[#111113] py-20 sm:py-28"
+        >
+          <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
+              <div className="md:col-span-6">
+                <div className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#f4f4f5]">
+                  <span>najwan</span>
+                  <span className="text-[#EC6426]">.</span>
+                </div>
+                <div className="mt-2 font-mono text-xs text-[#71717a]">
+                  {PROFILE.location}
+                </div>
+              </div>
+
+              <div className="md:col-span-6 flex flex-col items-start md:items-end space-y-2 text-base sm:text-lg text-[#a1a1aa]">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("home")}
+                  className="hover:text-[#f4f4f5] transition-colors cursor-pointer"
+                >
+                  Index
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("about")}
+                  className="hover:text-[#f4f4f5] transition-colors cursor-pointer"
+                >
+                  Manifesto
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("journey")}
+                  className="hover:text-[#f4f4f5] transition-colors cursor-pointer"
+                >
+                  Journey
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("work")}
+                  className="hover:text-[#f4f4f5] transition-colors cursor-pointer"
+                >
+                  Work
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("specs")}
+                  className="hover:text-[#f4f4f5] transition-colors cursor-pointer"
+                >
+                  Specs
+                </button>
+                <Link
+                  href="/archive"
+                  className="hover:text-[#f4f4f5] transition-colors"
+                >
+                  Archive
+                </Link>
+              </div>
+            </div>
+
+            {/* Framed CTA Card with 4-Dot Side Rail */}
+            <div className="relative rounded-2xl border border-white/15 bg-[#141417] p-6 sm:p-10 lg:p-12">
+              <div
+                aria-hidden="true"
+                className="hidden sm:flex flex-col gap-1.5 px-1.5 py-2.5 rounded-full border border-white/15 bg-[#111113] absolute -left-3 top-1/2 -translate-y-1/2"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#EC6426]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#71717a]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#71717a]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#71717a]" />
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+                <div className="lg:col-span-7">
+                  <div className="font-mono text-xs text-[#71717a]">
+                    Work inquiries &amp; collaboration
+                  </div>
+                  <h2 className="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.06]">
+                    <span className="text-[#f4f4f5]">Have a project</span>
+                    <br />
+                    <span className="text-[#71717a]">in mind?</span>
+                  </h2>
+                  <p className="mt-4 text-sm sm:text-base text-[#a1a1aa] max-w-md leading-relaxed">
+                    Looking for a full-stack engineer to build web platforms,
+                    REST APIs, or product interfaces? Let&apos;s discuss your
+                    requirements.
+                  </p>
+
+                  <div className="mt-6 pt-5 border-t border-white/[0.08] flex flex-wrap items-center gap-6 text-sm text-[#d4d4d8]">
+                    <a
+                      href={PROFILE.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                    >
+                      <GithubIcon className="w-4 h-4 text-[#a1a1aa]" />
+                      <span>GitHub</span>
+                      <ArrowUpRight className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
+                    </a>
+                    <a
+                      href={PROFILE.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                    >
+                      <LinkedinIcon className="w-4 h-4 text-[#a1a1aa]" />
+                      <span>LinkedIn</span>
+                      <ArrowUpRight className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
+                    </a>
+                    <Link
+                      href="/archive"
+                      className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                    >
+                      <FileText className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
+                      <span>Archive</span>
+                      <ArrowUpRight className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
+                    </Link>
+                    <a
+                      href={`mailto:${PROFILE.email}`}
+                      className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                    >
+                      <Mail className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
+                      <span>Email</span>
+                      <ArrowUpRight className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 lg:text-right space-y-6">
+                  <div>
+                    <div className="font-mono text-xs text-[#71717a] mb-1">
+                      Direct line
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => copyValue(PROFILE.phone, "phone")}
+                      className="inline-flex items-center gap-2.5 font-mono text-lg sm:text-2xl font-medium tabular-nums text-[#f4f4f5] hover:text-[#E4A5CA] transition-colors cursor-pointer"
+                    >
+                      <span>
+                        {copiedKey === "phone" ? "Copied" : PROFILE.phone}
+                      </span>
+                      {copiedKey === "phone" ? (
+                        <Check className="w-4 h-4 text-[#4cc38a]" strokeWidth={1.5} />
+                      ) : (
+                        <Copy className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
+                      )}
+                    </button>
+                  </div>
+
+                  <div>
+                    <div className="font-mono text-xs text-[#71717a] mb-1">
+                      Email address
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => copyValue(PROFILE.email, "email")}
+                      className="inline-flex items-center gap-2.5 text-lg sm:text-2xl font-medium text-[#f4f4f5] underline decoration-[#E4A5CA] decoration-2 underline-offset-[6px] hover:text-[#E4A5CA] transition-colors break-all cursor-pointer text-left lg:text-right"
+                    >
+                      <span>
+                        {copiedKey === "email" ? "Copied" : PROFILE.email}
+                      </span>
+                      {copiedKey === "email" ? (
+                        <Check className="w-4 h-4 text-[#4cc38a] shrink-0" strokeWidth={1.5} />
+                      ) : (
+                        <Copy className="w-4 h-4 text-[#a1a1aa] shrink-0" strokeWidth={1.5} />
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-12 text-center font-mono text-xs text-[#71717a]">
+              © 2026 {PROFILE.fullName} · {PROFILE.brand}
+            </div>
+          </div>
+        </footer>
       </main>
 
       <ProjectDetailModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
-
-      {/* Footer */}
-      <footer className="relative z-10 border-t border-border bg-background/90">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-muted-foreground">
-          <div>
-            © 2026 {PROFILE.fullName} — {PROFILE.location}
-          </div>
-          <div className="flex items-center gap-5">
-            <a
-              href="#credentials"
-              className="hover:text-foreground transition-colors"
-            >
-              Credentials
-            </a>
-            <Link
-              href="/archive"
-              className="hover:text-foreground transition-colors"
-            >
-              Archive
-            </Link>
-            <a href="#work" className="hover:text-foreground transition-colors">
-              Work
-            </a>
-          </div>
-          <div className="inline-flex items-center gap-1.5">
-            <span>Crafted with</span>
-            <Heart className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
-            <span>using Next.js + GSAP</span>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

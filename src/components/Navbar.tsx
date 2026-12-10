@@ -1,69 +1,45 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Monitor, Moon, Search, Sun } from "lucide-react";
-import { useTheme } from "./ThemeProvider";
-import { PROFILE } from "@/data/portfolio";
 
-const NAV_ITEMS = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "credentials", label: "Credentials" },
+const NAV_LINKS = [
+  { id: "about", label: "Manifesto" },
+  { id: "journey", label: "Journey" },
   { id: "work", label: "Work" },
-  { id: "contact", label: "Contact" },
+  { id: "specs", label: "Specs" },
 ];
 
-export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
+export function Navbar({ onOpenCommand }: { onOpenCommand?: () => void }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { theme, cycleTheme } = useTheme();
-  const [activeId, setActiveId] = useState("home");
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeId, setActiveId] = useState<string>("home");
 
   useEffect(() => {
-    const handleScroll = () => {
-      const doc = document.documentElement;
-      const scrollTop = doc.scrollTop || document.body.scrollTop;
-      const maxScroll = doc.scrollHeight - doc.clientHeight;
-      setScrollProgress(
-        maxScroll > 0 ? Math.min(100, (scrollTop / maxScroll) * 100) : 0
-      );
+    if (pathname !== "/") {
+      setActiveId("");
+      return;
+    }
 
-      if (pathname !== "/") {
-        setActiveId("");
-        return;
-      }
-
-      const sectionOrder = [
-        { id: "home", nav: "home" },
-        { id: "about", nav: "about" },
-        { id: "now", nav: "about" },
-        { id: "journey", nav: "about" },
-        { id: "experience", nav: "about" },
-        { id: "education", nav: "about" },
-        { id: "credentials", nav: "credentials" },
-        { id: "work", nav: "work" },
-        { id: "contact", nav: "contact" },
-        { id: "commits", nav: "contact" },
-      ];
-
+    const sectionIds = ["home", "about", "journey", "work", "specs", "contact"];
+    const onScroll = () => {
       let current = "home";
-      for (const item of sectionOrder) {
-        const el = document.getElementById(item.id);
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= window.innerHeight * 0.38) {
-            current = item.nav;
+          if (rect.top <= window.innerHeight * 0.35) {
+            current = id;
           }
         }
       }
       setActiveId(current);
     };
 
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
   const scrollTo = (id: string) => {
@@ -75,84 +51,77 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
-  const ThemeIcon = theme === "light" ? Sun : theme === "dark" ? Moon : Monitor;
-
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
-      <div
-        role="progressbar"
-        aria-label="Page scroll progress"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(scrollProgress)}
-        className="h-[2px] bg-[var(--accent-cobalt)] transition-[width] duration-75"
-        style={{ width: `${scrollProgress}%` }}
-      />
+    <header className="sticky top-0 z-50 bg-[#111113]/90 backdrop-blur-md border-b border-white/[0.08]">
       <nav
         aria-label="Main navigation"
-        className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-3"
+        className="mx-auto max-w-[1320px] px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5"
       >
-        <button
-          type="button"
-          onClick={() => scrollTo("home")}
-          className="px-3 py-1.5 rounded-lg border border-border bg-card font-medium tracking-tight text-sm sm:text-base hover:bg-muted transition-colors cursor-pointer"
-        >
-          {PROFILE.brand}
-        </button>
+        {/* Left Wordmark */}
+        {pathname === "/" ? (
+          <button
+            type="button"
+            onClick={() => scrollTo("home")}
+            className="inline-flex items-baseline text-lg sm:text-xl font-semibold tracking-tight text-[#f4f4f5] hover:opacity-90 transition-opacity cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded"
+          >
+            <span>najwan</span>
+            <span className="text-[#EC6426]">.</span>
+          </button>
+        ) : (
+          <Link
+            href="/"
+            className="inline-flex items-baseline text-lg sm:text-xl font-semibold tracking-tight text-[#f4f4f5] hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded"
+          >
+            <span>najwan</span>
+            <span className="text-[#EC6426]">.</span>
+          </Link>
+        )}
 
-        <div className="hidden md:flex items-center gap-1">
-          {NAV_ITEMS.map((item) => {
+        {/* Center Navigation (wraps cleanly to second row on narrow screens) */}
+        <div className="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-center gap-4 sm:gap-7 pt-1 sm:pt-0 border-t border-white/[0.06] sm:border-t-0">
+          {NAV_LINKS.map((item) => {
             const isActive = pathname === "/" && activeId === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => scrollTo(item.id)}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                className={`text-sm font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded px-1 py-0.5 ${
                   isActive
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/70"
+                    ? "text-[#f4f4f5] underline underline-offset-4 decoration-[#E4A5CA]"
+                    : "text-[#a1a1aa] hover:text-[#f4f4f5]"
                 }`}
               >
                 {item.label}
               </button>
             );
           })}
-          <button
-            type="button"
-            onClick={() => router.push("/archive")}
-            className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-              pathname === "/archive"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted/70"
-            }`}
-          >
-            Archive
-          </button>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onOpenCommand}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border bg-card hover:bg-muted text-xs font-mono text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-          >
-            <Search className="w-3.5 h-3.5" strokeWidth={1.5} />
-            <span className="hidden sm:inline">Search</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-muted text-[10px] border border-border">
+        {/* Right Contact Link + Cmd+K */}
+        <div className="order-2 sm:order-3 flex items-center gap-3">
+          {onOpenCommand && (
+            <button
+              type="button"
+              onClick={onOpenCommand}
+              aria-label="Open command palette"
+              className="hidden lg:inline-flex items-center px-2 py-1 rounded border border-white/10 bg-[#18181b] text-xs font-mono text-[#a1a1aa] hover:text-[#f4f4f5] hover:border-white/20 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F]"
+            >
               ⌘K
-            </kbd>
-          </button>
-
-          <button
-            type="button"
-            onClick={cycleTheme}
-            aria-label={`Theme: ${theme}. Click to switch.`}
-            title={`Theme: ${theme} (click to switch)`}
-            className="w-9 h-9 rounded-lg border border-border bg-card hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            </button>
+          )}
+          <a
+            href="/#contact"
+            onClick={(e) => {
+              if (pathname === "/") {
+                e.preventDefault();
+                scrollTo("contact");
+              }
+            }}
+            className="text-sm font-medium text-[#f4f4f5] hover:text-[#E4A5CA] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded px-1 py-0.5"
           >
-            <ThemeIcon className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+            Let&apos;s Talk
+          </a>
         </div>
       </nav>
     </header>
