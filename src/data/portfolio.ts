@@ -466,12 +466,9 @@ export const PROJECTS: ProjectItem[] = [
     metricValue: "macOS 14+",
     url: "https://github.com/Jayflux/UseMe",
     repoUrl: "https://github.com/Jayflux/UseMe",
-    screenshots: [
-      {
-        src: "/projects/useme-app.png",
-        caption: "Use Me — Native macOS Screen Time Dashboard",
-      },
-    ],
+    videoSrc: "/projects/useme-workflow.mp4",
+    videoPoster: "/projects/useme-workflow-poster.jpg",
+    videoLabel: "Workflow demo",
   },
   {
     id: "juki-fish-farm",
@@ -519,16 +516,6 @@ export const PROJECTS: ProjectItem[] = [
     videoSrc: "/projects/quriosity-workflow.mp4",
     videoPoster: "/projects/quriosity-workflow-poster.jpg",
     videoLabel: "Workflow demo",
-    screenshots: [
-      {
-        src: "/projects/quriosity-hero.png",
-        caption: "Hero — Animated WebGL Shader Canvas & Zero-Login Instant Play",
-      },
-      {
-        src: "/projects/quriosity-card-open.png",
-        caption: "Percakapan Mendalam (21 Q) — Kartu pertanyaan terbuka saat bermain",
-      },
-    ],
   },
   {
     id: "creators-ebifest",

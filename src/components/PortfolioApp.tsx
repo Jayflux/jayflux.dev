@@ -643,61 +643,77 @@ export function PortfolioApp() {
 
                 {/* Right Visual Canvas (62%) */}
                 <div className="lg:w-[62%] bg-[#161619] p-6 sm:p-10 lg:p-12 flex items-center justify-center overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(proj)}
-                    aria-label={`Inspect ${proj.title}`}
-                    className="group relative w-full max-w-4xl text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded-xl"
-                  >
-                    {secondaryShot && primaryShot ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-                        <div className="relative sm:col-span-7 rounded-xl border border-white/12 bg-[#111113] overflow-hidden shadow-2xl">
-                          <img
-                            src={primaryShot}
-                            alt={shots[0]?.caption || proj.title}
-                            className="w-full aspect-[16/10] object-cover object-top"
-                          />
-                          {proj.videoSrc && (
-                            <span className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/40 transition-colors">
-                              <span className="w-12 h-12 rounded-full bg-[#f4f4f5] text-[#111113] flex items-center justify-center">
-                                <Play
-                                  className="w-4 h-4 fill-current ml-0.5"
-                                  strokeWidth={1.5}
-                                />
-                              </span>
-                            </span>
-                          )}
-                        </div>
-                        <div className="sm:col-span-5 rounded-xl border border-white/12 bg-[#111113] overflow-hidden shadow-2xl">
-                          <img
-                            src={secondaryShot}
-                            alt={shots[1]?.caption || proj.title}
-                            className="w-full aspect-[16/10] object-cover object-top"
-                          />
-                        </div>
+                  {proj.videoSrc && shots.length === 0 ? (
+                    <div className="w-full max-w-4xl">
+                      <div className="rounded-xl border border-white/12 bg-black overflow-hidden shadow-2xl">
+                        <video
+                          controls
+                          playsInline
+                          preload="metadata"
+                          poster={proj.videoPoster}
+                          src={proj.videoSrc}
+                          aria-label={`${proj.title} ${proj.videoLabel || "demo video"}`}
+                          className="w-full aspect-video max-h-[65vh] object-contain bg-black"
+                        />
                       </div>
-                    ) : (
-                      primaryShot && (
-                        <div className="relative rounded-xl border border-white/12 bg-[#111113] overflow-hidden shadow-2xl">
-                          <img
-                            src={primaryShot}
-                            alt={shots[0]?.caption || proj.title}
-                            className="w-full max-h-[65vh] object-cover object-top"
-                          />
-                          {proj.videoSrc && (
-                            <span className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/40 transition-colors">
-                              <span className="w-12 h-12 rounded-full bg-[#f4f4f5] text-[#111113] flex items-center justify-center">
-                                <Play
-                                  className="w-4 h-4 fill-current ml-0.5"
-                                  strokeWidth={1.5}
-                                />
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(proj)}
+                      aria-label={`Inspect ${proj.title}`}
+                      className="group relative w-full max-w-4xl text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded-xl"
+                    >
+                      {secondaryShot && primaryShot ? (
+                        <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                          <div className="relative sm:col-span-7 rounded-xl border border-white/12 bg-[#111113] overflow-hidden shadow-2xl">
+                            <img
+                              src={primaryShot}
+                              alt={shots[0]?.caption || proj.title}
+                              className="w-full aspect-[16/10] object-cover object-top"
+                            />
+                            {proj.videoSrc && (
+                              <span className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/40 transition-colors">
+                                <span className="w-12 h-12 rounded-full bg-[#f4f4f5] text-[#111113] flex items-center justify-center">
+                                  <Play
+                                    className="w-4 h-4 fill-current ml-0.5"
+                                    strokeWidth={1.5}
+                                  />
+                                </span>
                               </span>
-                            </span>
-                          )}
+                            )}
+                          </div>
+                          <div className="sm:col-span-5 rounded-xl border border-white/12 bg-[#111113] overflow-hidden shadow-2xl">
+                            <img
+                              src={secondaryShot}
+                              alt={shots[1]?.caption || proj.title}
+                              className="w-full aspect-[16/10] object-cover object-top"
+                            />
+                          </div>
                         </div>
-                      )
-                    )}
-                  </button>
+                      ) : (
+                        primaryShot && (
+                          <div className="relative rounded-xl border border-white/12 bg-[#111113] overflow-hidden shadow-2xl">
+                            <img
+                              src={primaryShot}
+                              alt={shots[0]?.caption || proj.title}
+                              className="w-full max-h-[65vh] object-cover object-top"
+                            />
+                            {proj.videoSrc && (
+                              <span className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/40 transition-colors">
+                                <span className="w-12 h-12 rounded-full bg-[#f4f4f5] text-[#111113] flex items-center justify-center">
+                                  <Play
+                                    className="w-4 h-4 fill-current ml-0.5"
+                                    strokeWidth={1.5}
+                                  />
+                                </span>
+                              </span>
+                            )}
+                          </div>
+                        )
+                      )}
+                    </button>
+                  )}
                 </div>
               </article>
             );
