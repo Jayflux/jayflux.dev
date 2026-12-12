@@ -486,16 +486,9 @@ export const PROJECTS: ProjectItem[] = [
     metricLabel: "Location",
     metricValue: "Depok, ID",
     url: "https://jukifishfarm.vercel.app/",
-    screenshots: [
-      {
-        src: "/projects/jukifishfarm-home-brave.png",
-        caption: "Beranda — Cek stok dan harga ikan nila di Meruyung, Depok",
-      },
-      {
-        src: "/projects/jukifishfarm-mitra.png",
-        caption: "Panel Mitra (/mitra) — Formulir pembaruan stok & harga satuan real-time",
-      },
-    ],
+    videoSrc: "/projects/jukifishfarm-workflow.mp4",
+    videoPoster: "/projects/jukifishfarm-workflow-poster.jpg",
+    videoLabel: "Workflow demo",
   },
   {
     id: "quriosity-card",
