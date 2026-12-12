@@ -60,7 +60,7 @@ const CONSOLE_KEYS: ConsoleKeySpec[] = [
     baseColor: "#BC7512",
     inkColor: "#66271B",
     screenTitle: "About Me",
-    screenDesc: "Informatics @ UPNVJ (3.89 GPA) · Full-Stack Engineer.",
+    screenDesc: "Informatics @ UPNVJ (3.90 GPA) · Full-Stack Engineer.",
     targetSection: "about",
   },
   {

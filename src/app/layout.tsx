@@ -6,11 +6,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://jayflux.dev"),
   title: "jayflux.dev — Muhamad Najwan | Full-Stack Software Engineer",
   description:
-    "Portfolio of Muhamad Najwan (jayflux.dev) — Final-year Informatics undergraduate (GPA 3.89/4.00) and Full-Stack Engineer building production web applications with Next.js, React, TypeScript, Node.js, and PostgreSQL.",
+    "Portfolio of Muhamad Najwan (jayflux.dev) — Final-year Informatics undergraduate (GPA 3.90/4.00) and Full-Stack Engineer building production web applications with Next.js, React, TypeScript, Node.js, and PostgreSQL.",
   openGraph: {
     title: "jayflux.dev — Muhamad Najwan | Full-Stack Software Engineer",
     description:
-      "Final-year Informatics undergraduate (GPA 3.89/4.00) and Full-Stack Engineer building production web applications with Next.js, React, TypeScript, Node.js, and PostgreSQL.",
+      "Final-year Informatics undergraduate (GPA 3.90/4.00) and Full-Stack Engineer building production web applications with Next.js, React, TypeScript, Node.js, and PostgreSQL.",
     url: "https://jayflux.dev",
     siteName: "jayflux.dev",
     type: "website",

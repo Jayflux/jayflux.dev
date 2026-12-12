@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  Download,
   FileText,
   Mail,
   Play,
@@ -21,7 +22,7 @@ import {
 } from "@/data/portfolio";
 import type { GitHubPayload } from "@/app/api/github/route";
 import { prefersReducedMotion } from "@/lib/gsap";
-import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { GithubIcon, LinkedinIcon, TechIcon } from "./BrandIcons";
 import { Navbar } from "./Navbar";
 import { CommandPalette } from "./CommandPalette";
 import { PortfolioConsole, type ConsoleTargetSection } from "./PortfolioConsole";
@@ -32,7 +33,7 @@ const DEFAULT_DISPLAY_NAME = "Najwan";
 
 const CREDIBILITY_ITEMS = [
   "24+ REST APIs shipped",
-  "3.89 GPA · UPNVJ",
+  "3.90 GPA · UPNVJ",
   "~20 Brand partners",
   "EBIFEST 3rd Place",
   "GenBi Awardee",
@@ -50,7 +51,7 @@ const CORE_STACK = [
 ];
 
 const MANIFESTO_SENTENCES = [
-  "Final-year Informatics undergraduate at UPN \"Veteran\" Jakarta with a 3.89 GPA.",
+  "Final-year Informatics undergraduate at UPN \"Veteran\" Jakarta with a 3.90 GPA.",
   "I engineer production web systems using Next.js 16, React 19, TypeScript, Node.js, and PostgreSQL.",
   "Translating Figma prototypes and structured PRD/ERD specs into atomic, reliable software.",
 ];
@@ -349,13 +350,17 @@ export function PortfolioApp() {
                 <div className="font-mono text-xs text-[#71717a] mb-3">
                   Core stack &amp; tools
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
                   {CORE_STACK.map((item) => (
                     <span
                       key={item}
-                      className="px-3 py-1 rounded-md border border-white/[0.09] bg-[#141417] font-mono text-xs text-[#d4d4d8]"
+                      className="inline-flex items-center gap-2 text-sm text-[#e4e4e7]"
                     >
-                      {item}
+                      <TechIcon
+                        name={item}
+                        className="w-4 h-4 shrink-0 text-[#a1a1aa]"
+                      />
+                      <span>{item}</span>
                     </span>
                   ))}
                 </div>
@@ -479,9 +484,19 @@ export function PortfolioApp() {
                 Education · {EDUCATION.degree} — {EDUCATION.institution} (
                 {EDUCATION.period} · GPA {EDUCATION.gpa})
               </div>
-              <div className="text-2xl font-semibold tracking-tight text-[#f4f4f5]">
-                <span>najwan</span>
-                <span className="text-[#EC6426]">.</span>
+              <div className="flex items-center gap-6">
+                <a
+                  href={PROFILE.cvUrl}
+                  download="CV-Muhamad-Najwan.pdf"
+                  className="inline-flex items-center gap-2 font-mono text-xs text-[#d4d4d8] hover:text-[#f4f4f5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded"
+                >
+                  <Download className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
+                  <span>Download CV</span>
+                </a>
+                <div className="text-2xl font-semibold tracking-tight text-[#f4f4f5]">
+                  <span>najwan</span>
+                  <span className="text-[#EC6426]">.</span>
+                </div>
               </div>
             </div>
           </div>
@@ -570,9 +585,13 @@ export function PortfolioApp() {
                         {proj.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-2.5 py-1 rounded-md border border-white/10 bg-[#18181b] font-mono text-xs text-[#d4d4d8]"
+                            className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md border border-white/10 bg-[#18181b] font-mono text-xs text-[#d4d4d8]"
                           >
-                            {tag}
+                            <TechIcon
+                              name={tag}
+                              className="w-4 h-4 shrink-0 text-[#a1a1aa]"
+                            />
+                            <span>{tag}</span>
                           </span>
                         ))}
                       </div>
@@ -585,7 +604,11 @@ export function PortfolioApp() {
                         className="inline-flex items-center gap-2 rounded-lg bg-[#f4f4f5] text-[#111113] px-4 py-2 text-sm font-medium hover:bg-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F]"
                       >
                         <span>
-                          {proj.videoSrc ? "Watch pitch reel" : "Inspect gallery"}
+                          {proj.videoSrc
+                            ? proj.videoLabel
+                              ? `Watch ${proj.videoLabel.toLowerCase()}`
+                              : "Watch demo"
+                            : "Inspect gallery"}
                         </span>
                       </button>
 
@@ -628,12 +651,22 @@ export function PortfolioApp() {
                   >
                     {secondaryShot && primaryShot ? (
                       <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-                        <div className="sm:col-span-7 rounded-xl border border-white/12 bg-[#111113] overflow-hidden shadow-2xl">
+                        <div className="relative sm:col-span-7 rounded-xl border border-white/12 bg-[#111113] overflow-hidden shadow-2xl">
                           <img
                             src={primaryShot}
                             alt={shots[0]?.caption || proj.title}
                             className="w-full aspect-[16/10] object-cover object-top"
                           />
+                          {proj.videoSrc && (
+                            <span className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/40 transition-colors">
+                              <span className="w-12 h-12 rounded-full bg-[#f4f4f5] text-[#111113] flex items-center justify-center">
+                                <Play
+                                  className="w-4 h-4 fill-current ml-0.5"
+                                  strokeWidth={1.5}
+                                />
+                              </span>
+                            </span>
+                          )}
                         </div>
                         <div className="sm:col-span-5 rounded-xl border border-white/12 bg-[#111113] overflow-hidden shadow-2xl">
                           <img
@@ -975,6 +1008,15 @@ export function PortfolioApp() {
                       <span>Archive</span>
                       <ArrowUpRight className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
                     </Link>
+                    <a
+                      href={PROFILE.cvUrl}
+                      download="CV-Muhamad-Najwan.pdf"
+                      className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                    >
+                      <Download className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
+                      <span>Resume</span>
+                      <ArrowDown className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
+                    </a>
                     <a
                       href={`mailto:${PROFILE.email}`}
                       className="inline-flex items-center gap-2 hover:text-white transition-colors"

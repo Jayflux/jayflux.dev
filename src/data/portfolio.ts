@@ -41,6 +41,7 @@ export interface ProjectItem {
   screenshots?: ProjectScreenshot[];
   videoSrc?: string;
   videoPoster?: string;
+  videoLabel?: string;
   videoUrl?: string;
 }
 
@@ -70,9 +71,10 @@ export const PROFILE = {
   phone: "+62 818 0892 7665",
   github: "https://github.com/Jayflux",
   linkedin: "https://www.linkedin.com/in/mnajwannn/",
+  cvUrl: "/CV-Muhamad-Najwan.pdf",
   aboutHeadline: "Building production web systems, from Figma to PostgreSQL",
   aboutNarrative:
-    "Final-year Informatics undergraduate at UPN \"Veteran\" Jakarta (GPA 3.89/4.00) with hands-on full-stack experience shipping production web applications using Next.js 16, React 19, TypeScript, Node.js, Express, and PostgreSQL.",
+    "Final-year Informatics undergraduate at UPN \"Veteran\" Jakarta (GPA 3.90/4.00) with hands-on full-stack experience shipping production web applications using Next.js 16, React 19, TypeScript, Node.js, Express, and PostgreSQL.",
   aboutNarrativeSecondary:
     "Skilled in translating Figma UI/UX prototypes into responsive interfaces, designing structured RESTful APIs, optimizing database queries, and maintaining clear technical documentation (PRD, ERD & system architecture).",
   aboutQuote: "From Figma prototypes to atomic database transactions",
@@ -83,7 +85,7 @@ export const PROFILE = {
     { label: "CREATORS — EBIFEST", detail: "3rd Place National Business Idea" },
   ],
   stats: [
-    { value: "3.89", label: "GPA / 4.00 · UPNVJ", icon: "graduation" as const },
+    { value: "3.90", label: "GPA / 4.00 · UPNVJ", icon: "graduation" as const },
     { value: "24+", label: "REST APIs shipped", icon: "server" as const },
     { value: "~20", label: "Brand partners", icon: "users" as const },
   ],
@@ -119,7 +121,7 @@ export const CAPABILITIES = [
 export const NOW_ITEMS = [
   {
     label: "Studying",
-    title: "Final-year Informatics at UPN \"Veteran\" Jakarta (GPA 3.89/4.00)",
+    title: "Final-year Informatics at UPN \"Veteran\" Jakarta (GPA 3.90/4.00)",
     icon: "graduation" as const,
   },
   {
@@ -144,7 +146,7 @@ export const JOURNEY_MILESTONES: MilestonePin[] = [
     id: "upnvj-2023",
     date: "Aug 2023",
     title: "Started Informatics at UPNVJ",
-    subtitle: "Enrolled in S1 Informatics at Universitas Pembangunan Nasional \"Veteran\" Jakarta (GPA 3.89/4.00).",
+    subtitle: "Enrolled in S1 Informatics at Universitas Pembangunan Nasional \"Veteran\" Jakarta (GPA 3.90/4.00).",
     color: "#3b82f6",
     x: 0.18,
     z: 0.85,
@@ -292,7 +294,7 @@ export const EDUCATION = {
   degree: "Bachelor's Degree (S1) · Informatics",
   period: "Aug 2023 — Present",
   status: "In progress",
-  gpa: "3.89 / 4.00",
+  gpa: "3.90 / 4.00",
   summary:
     "Final-year undergraduate in Informatics combining academic depth in software engineering, database optimization, and system architecture with hands-on leadership as a GenBi (Generasi Baru Indonesia) Scholarship Awardee and 3rd Place National Business Idea Competition winner (EBIFEST 2025).",
 };
@@ -374,7 +376,7 @@ export const CREDENTIALS: CredentialItem[] = [
     type: "Scholarship",
     meta: "Nationally Competitive Scholarship",
     description:
-      "Selected for a nationally competitive scholarship program recognizing academic excellence (GPA 3.89/4.00), leadership potential, and commitment to positive social impact.",
+      "Selected for a nationally competitive scholarship program recognizing academic excellence (GPA 3.90/4.00), leadership potential, and commitment to positive social impact.",
     tags: ["Academic Excellence", "Leadership", "Social Impact"],
   },
   {
@@ -438,8 +440,12 @@ export const PROJECTS: ProjectItem[] = [
     url: "https://tiktok-dashboard-three.vercel.app/",
     screenshots: [
       {
-        src: "/projects/tiktok-dashboard-login.png",
-        caption: "CAU Tools Authentication Gate (/login → /dashboard/campaigns)",
+        src: "/projects/tiktok-dashboard-briefs.png",
+        caption: "Brief Tracker — Pipeline brand inquiry hingga campaign delivery",
+      },
+      {
+        src: "/projects/tiktok-dashboard-contributions.png",
+        caption: "Contribution Plan — Skema pembagian kerja & alokasi fee brand (Export PDF)",
       },
     ],
   },
@@ -462,12 +468,8 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/Jayflux/UseMe",
     screenshots: [
       {
-        src: "/projects/useme-overview.png",
-        caption: "Use Me — Repository Overview & README Showcase",
-      },
-      {
-        src: "/projects/useme-repo.png",
-        caption: "Swift 100% Project Structure, MIT License & v1.0.0 Release",
+        src: "/projects/useme-app.png",
+        caption: "Use Me — Native macOS Screen Time Dashboard",
       },
     ],
   },
@@ -489,12 +491,12 @@ export const PROJECTS: ProjectItem[] = [
     url: "https://jukifishfarm.vercel.app/",
     screenshots: [
       {
-        src: "/projects/jukifishfarm-hero.png",
-        caption: "Hero — Cek stok dan harga ikan nila di Meruyung, Depok",
+        src: "/projects/jukifishfarm-home-brave.png",
+        caption: "Beranda — Cek stok dan harga ikan nila di Meruyung, Depok",
       },
       {
-        src: "/projects/jukifishfarm-products.png",
-        caption: "Produk — Live Stock Counter (1.000 kg) & Paket Hemat",
+        src: "/projects/jukifishfarm-mitra.png",
+        caption: "Panel Mitra (/mitra) — Formulir pembaruan stok & harga satuan real-time",
       },
     ],
   },
@@ -514,14 +516,17 @@ export const PROJECTS: ProjectItem[] = [
     metricLabel: "Card Library",
     metricValue: "3,258 Cards",
     url: "https://quriosity-card.vercel.app/",
+    videoSrc: "/projects/quriosity-workflow.mp4",
+    videoPoster: "/projects/quriosity-workflow-poster.jpg",
+    videoLabel: "Workflow demo",
     screenshots: [
       {
         src: "/projects/quriosity-hero.png",
         caption: "Hero — Animated WebGL Shader Canvas & Zero-Login Instant Play",
       },
       {
-        src: "/projects/quriosity-decks.png",
-        caption: "Deck & Mode Selection — 13 Decks, Pass & Play, and Room Codes",
+        src: "/projects/quriosity-card-open.png",
+        caption: "Percakapan Mendalam (21 Q) — Kartu pertanyaan terbuka saat bermain",
       },
     ],
   },
@@ -543,6 +548,7 @@ export const PROJECTS: ProjectItem[] = [
     url: "https://www.instagram.com/reel/DQUeqOPEgP_/",
     videoSrc: "/projects/creators-reel.mp4",
     videoPoster: "/projects/creators-poster.png",
+    videoLabel: "Pitch reel",
     videoUrl: "https://www.instagram.com/reel/DQUeqOPEgP_/",
     screenshots: [
       {

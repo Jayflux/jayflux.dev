@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowUpRight, Film, Image as ImageIcon, X } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
+import { TechIcon } from "./BrandIcons";
 
 export function ProjectDetailModal({
   project,
@@ -82,7 +83,7 @@ export function ProjectDetailModal({
                 }`}
               >
                 <Film className="w-4 h-4" strokeWidth={1.5} />
-                <span>Pitch reel video</span>
+                <span>{project.videoLabel || "Demo video"}</span>
               </button>
               <button
                 type="button"
@@ -94,7 +95,7 @@ export function ProjectDetailModal({
                 }`}
               >
                 <ImageIcon className="w-4 h-4" strokeWidth={1.5} />
-                <span>Preview frame</span>
+                <span>{screenshots.length > 1 ? `Screenshots (${screenshots.length})` : "Preview frame"}</span>
               </button>
             </div>
           )}
@@ -168,9 +169,10 @@ export function ProjectDetailModal({
               {project.tags.map((t) => (
                 <span
                   key={t}
-                  className="px-2.5 py-0.5 rounded-md border border-border bg-card font-mono text-xs text-muted-foreground"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md border border-border bg-card font-mono text-xs text-muted-foreground"
                 >
-                  {t}
+                  <TechIcon name={t} className="w-3.5 h-3.5 shrink-0" />
+                  <span>{t}</span>
                 </span>
               ))}
             </div>

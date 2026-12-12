@@ -49,7 +49,7 @@ const SECTION_META: Record<
     kicker: "02 / ABOUT ME",
     title: "About Muhamad Najwan",
     subtitle:
-      "Final-year Informatics undergraduate at UPN \"Veteran\" Jakarta (GPA 3.89/4.00) shipping end-to-end systems.",
+      "Final-year Informatics undergraduate at UPN \"Veteran\" Jakarta (GPA 3.90/4.00) shipping end-to-end systems.",
     accent: "#F8A91F",
   },
   process: {

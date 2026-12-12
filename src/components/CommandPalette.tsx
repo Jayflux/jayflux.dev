@@ -7,6 +7,7 @@ import {
   Briefcase,
   Check,
   Copy,
+  Download,
   Home,
   Mail,
   Map,
@@ -101,6 +102,22 @@ export function CommandPalette({
         label: copiedKey === "phone" ? "Copied phone" : `Copy phone — ${PROFILE.phone}`,
         icon: copiedKey === "phone" ? Check : Phone,
         onSelect: () => copyText(PROFILE.phone, "phone"),
+      },
+      {
+        id: "act-cv",
+        group: "Actions",
+        label: "Download CV (PDF)",
+        hint: "CV-Muhamad-Najwan.pdf",
+        icon: Download,
+        onSelect: () => {
+          const link = document.createElement("a");
+          link.href = PROFILE.cvUrl;
+          link.download = "CV-Muhamad-Najwan.pdf";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          onClose();
+        },
       },
       {
         id: "ext-github",
