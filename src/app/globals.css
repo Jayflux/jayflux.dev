@@ -63,6 +63,8 @@
 
 @theme inline {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -106,6 +108,122 @@
     font-family: var(--font-sans);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ---------- Accessibility: skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 12px;
+  z-index: 100;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #f4f4f5;
+  color: #111113;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  left: 12px;
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Display type: serif headings, tracked tight ---------- */
+/* In the components layer so Tailwind utilities (tracking-*, font-*) can still override it. */
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+}
+
+/* ---------- Film grain: keeps the graphite surfaces from feeling flat ---------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.72'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.1'/></svg>");
+}
+
+@media print {
+  body::after {
+    display: none;
+  }
+}
+
+/* ---------- Scroll reveal: rise out of a soft blur, staggered by position ---------- */
+.rv-ready [data-reveal]:not(.rv-in) {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(6px);
+}
+
+.rv-ready [data-reveal] {
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 800ms var(--ease-out),
+    filter 600ms var(--ease-out);
+  transition-delay: calc(var(--rv-i, 0) * 70ms);
+}
+
+/* ---------- Manifesto: words light up one by one as it scrolls ---------- */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.manifesto-words {
+  --p: 0;
+}
+
+.manifesto-words.is-played {
+  transition: --p 1.8s linear;
+}
+
+.manifesto-words .w {
+  opacity: clamp(0.22, calc(var(--p) * (var(--n) + 4) - var(--i)), 1);
+  transition: opacity 120ms linear;
+}
+
+/* ---------- Arrow that slides in on hover (always shown on touch) ---------- */
+.go-arrow {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+.group:hover .go-arrow,
+.group:focus-visible .go-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .go-arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manifesto-words {
+    --p: 1;
+  }
+
+  .manifesto-words .w {
+    opacity: 1;
   }
 }
 

@@ -31,6 +31,10 @@ export interface ProjectItem {
   title: string;
   category: string;
   period: string;
+  /** What Najwan personally did on the project (shown in the work meta line). */
+  role?: string;
+  /** Short shipping state, e.g. "Live" or "Open source". */
+  status?: string;
   description: string;
   highlights: string[];
   tags: string[];
@@ -427,6 +431,8 @@ export const PROJECTS: ProjectItem[] = [
     title: "TikTok Analytics Dashboard",
     category: "Full-Stack Product",
     period: "May 2025 — Present",
+    role: "Lead Product Engineer (Full-Stack)",
+    status: "Live",
     description:
       "Internal CAU Tools campaign & content analytics platform with 24 REST endpoints, atomic Prisma transactions, PgBouncer pooling, RBAC auth, and server-side HTTP PDF streaming.",
     highlights: [
@@ -454,6 +460,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Use Me — macOS Screen Time Suite",
     category: "macOS Native App",
     period: "2026 · v1.0.0",
+    status: "Open source",
     description:
       "Battery-friendly native macOS Sonoma & Sequoia Menu Bar companion and interactive desktop widget app for tracking app usage, Pomodoro deep work, and productivity trends.",
     highlights: [
@@ -475,6 +482,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Juki Fish Farm",
     category: "Agri-Tech Web Storefront",
     period: "2026 · UPNVJ Aksara Peduli",
+    status: "Live",
     description:
       "Live stock, pricing, and direct WhatsApp ordering storefront for red tilapia aquaculture in Meruyung, Depok (10 ponds on ~2,000 m²), built with UPNVJ Aksara Peduli.",
     highlights: [
@@ -495,6 +503,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Quriosity — Conversation Card Games",
     category: "Interactive Web Game",
     period: "2026 · 13 Decks",
+    status: "Live",
     description:
       "Zero-login conversation card game for couples, friends, and late-night hangouts featuring an animated WebGL shader backdrop, bilingual ID/EN support, and online room codes.",
     highlights: [
@@ -515,6 +524,8 @@ export const PROJECTS: ProjectItem[] = [
     title: "CREATORS — AI Pricing Intelligence",
     category: "Product & UI/UX",
     period: "EBIFEST 2025",
+    role: "Team Lead",
+    status: "National 3rd Place",
     description:
       "National 3rd Place winning AI pricing intelligence platform by Team NextGen (UPNVJ) solving rate transparency and budget efficiency for Indonesian creators, brands, and agencies.",
     highlights: [
@@ -536,6 +547,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Hamilton-Hare Payout & Cron Pipeline",
     category: "Financial & Data Engine",
     period: "2025 — Present",
+    role: "Lead Product Engineer (Full-Stack)",
     description:
       "Zero-discrepancy creator payout calculation engine implementing the Largest Remainder Method (Hamilton-Hare) with automated daily Vercel Cron ingestion & exponential backoff.",
     highlights: [
@@ -551,6 +563,8 @@ export const PROJECTS: ProjectItem[] = [
     title: "SAFE Program Telegram Bot",
     category: "Automation Bot",
     period: "Aug — Dec 2025",
+    role: "IT Development Intern",
+    status: "Delivered",
     description:
       "Automated Telegram bot engineered at Kimia Farma Diagnostika for the internal SAFE program to streamline internal communication and elevate employee engagement.",
     highlights: [
@@ -566,6 +580,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Corporate Web Platform Enhancement",
     category: "Web Maintenance & Opt",
     period: "Aug — Dec 2025",
+    role: "IT Development Intern",
     description:
       "End-to-end maintenance, debugging, performance optimization, and internal campaign feature delivery across frontend and backend layers at Kimia Farma Diagnostika.",
     highlights: [
@@ -581,6 +596,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Brand Partner & Scraping Workflows",
     category: "Analytics & Operations",
     period: "Nov 2024 — Present",
+    role: "Team Manager",
     description:
       "Operational leadership across ~20 external brand partners paired with TikTok Studio analytics and automated data scraping workflows to guide product & content decisions.",
     highlights: [

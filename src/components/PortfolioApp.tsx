@@ -56,6 +56,31 @@ const MANIFESTO_SENTENCES = [
   "Translating Figma prototypes and structured PRD/ERD specs into atomic, reliable software.",
 ];
 
+const MANIFESTO_WORDS = MANIFESTO_SENTENCES.join(" ").split(" ");
+
+/** The one primary action (CV) plus its partner (email), repeated in hero, after work and in the footer. */
+function PrimaryCtas({ className = "" }: { className?: string }) {
+  return (
+    <div className={`flex flex-wrap items-center gap-3 ${className}`}>
+      <a
+        href={PROFILE.cvUrl}
+        download="CV-Muhamad-Najwan.pdf"
+        className="inline-flex items-center gap-2 h-10 px-4 rounded-lg border border-[#f4f4f5] bg-[#f4f4f5] text-[#111113] text-sm font-medium hover:bg-transparent hover:text-[#f4f4f5] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111113]"
+      >
+        <Download className="w-4 h-4" strokeWidth={1.75} />
+        <span>Download CV</span>
+      </a>
+      <a
+        href={`mailto:${PROFILE.email}`}
+        className="inline-flex items-center gap-2 h-10 px-4 rounded-lg border border-white/20 text-sm font-medium text-[#f4f4f5] hover:border-[#f4f4f5] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111113]"
+      >
+        <Mail className="w-4 h-4" strokeWidth={1.75} />
+        <span>Email me</span>
+      </a>
+    </div>
+  );
+}
+
 const SWATCHES = [
   {
     id: "graphite",
@@ -106,18 +131,16 @@ export function PortfolioApp() {
   );
   const [githubData, setGithubData] = useState<GitHubPayload | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [activeSentence, setActiveSentence] = useState<number>(0);
-  const [reducedMotion, setReducedMotion] = useState(false);
 
   const nameInputRef = useRef<HTMLInputElement>(null);
   const manifestoRef = useRef<HTMLElement>(null);
+  const manifestoTextRef = useRef<HTMLHeadingElement>(null);
 
   const flagshipProjects = PROJECTS.slice(0, 5);
   const additionalProjects = PROJECTS.slice(5);
 
   // Restore locally edited display name
   useEffect(() => {
-    setReducedMotion(prefersReducedMotion());
     try {
       const saved = localStorage.getItem(DISPLAY_NAME_KEY);
       if (saved && saved.trim().length > 0) {
@@ -156,25 +179,93 @@ export function PortfolioApp() {
     };
   }, []);
 
-  // Scroll-reactive manifesto highlight
+  // Manifesto: each word rises from dim to lit. With a mouse/trackpad it follows
+  // the scroll (and scrolling back dims it again); on touch screens a flick often
+  // stops half-way, so there it plays through once when the section comes in.
   useEffect(() => {
-    if (reducedMotion) return;
+    const section = manifestoRef.current;
+    const text = manifestoTextRef.current;
+    if (!section || !text || prefersReducedMotion()) return;
 
-    const updateHighlight = () => {
-      const el = manifestoRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
+    if (window.matchMedia("(hover: none)").matches) {
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry?.isIntersecting) return;
+          text.classList.add("is-played");
+          text.style.setProperty("--p", "1");
+          io.disconnect();
+        },
+        { rootMargin: "0px 0px -25% 0px" }
+      );
+      io.observe(section);
+      return () => io.disconnect();
+    }
+
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const rect = text.getBoundingClientRect();
       const vh = window.innerHeight;
-      const raw = (vh * 0.72 - rect.top) / (rect.height * 0.75);
-      const progress = Math.max(0, Math.min(0.999, raw));
-      const idx = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
-      setActiveSentence(idx);
+      // 0 when the text's top sits at 85% of the viewport, 1 once it reaches 35%.
+      const p = (vh * 0.85 - rect.top) / (vh * 0.5);
+      text.style.setProperty("--p", String(Math.max(0, Math.min(1, p))));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
     };
 
-    updateHighlight();
-    window.addEventListener("scroll", updateHighlight, { passive: true });
-    return () => window.removeEventListener("scroll", updateHighlight);
-  }, [reducedMotion]);
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  // Scroll reveal: [data-reveal] items rise out of a soft blur once they are well
+  // inside the viewport, staggered left-to-right / top-to-bottom. Anything already
+  // on screen at load is never hidden, and reduced motion skips it entirely.
+  useEffect(() => {
+    if (prefersReducedMotion() || !("IntersectionObserver" in window)) return;
+    const root = document.documentElement;
+    const items = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-reveal]")
+    );
+    const vh = window.innerHeight;
+    const pending = items.filter((el) => {
+      const inView = el.getBoundingClientRect().top < vh;
+      if (inView) el.classList.add("rv-in");
+      return !inView;
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries
+          .filter((e) => e.isIntersecting)
+          .sort(
+            (a, b) =>
+              a.boundingClientRect.top - b.boundingClientRect.top ||
+              a.boundingClientRect.left - b.boundingClientRect.left
+          )
+          .forEach((e, k) => {
+            const el = e.target as HTMLElement;
+            el.style.setProperty("--rv-i", String(k));
+            el.classList.add("rv-in");
+            io.unobserve(el);
+          });
+      },
+      { rootMargin: "0px 0px -18% 0px", threshold: 0 }
+    );
+
+    root.classList.add("rv-ready");
+    pending.forEach((el) => io.observe(el));
+    return () => {
+      io.disconnect();
+      root.classList.remove("rv-ready");
+    };
+  }, []);
 
   // Focus inline name input when editing
   useEffect(() => {
@@ -225,7 +316,7 @@ export function PortfolioApp() {
         onClose={() => setCommandOpen(false)}
       />
 
-      <main className="flex-1">
+      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         {/* 1. Hero / Index */}
         <section
           id="home"
@@ -236,7 +327,7 @@ export function PortfolioApp() {
             <span>Available for work · Jakarta, ID (GMT+7)</span>
           </div>
 
-          <h1 className="text-center text-3xl sm:text-5xl font-medium tracking-tight text-[#f4f4f5]">
+          <h1 className="font-display text-center text-[2.5rem] sm:text-6xl leading-[1.02] tracking-[-0.035em] text-[#f4f4f5]">
             <span>Hi, I&apos;m </span>
             {editingName ? (
               <input
@@ -274,12 +365,19 @@ export function PortfolioApp() {
                 {displayName}
               </button>
             )}
+            <span>,</span>
+            <span className="block text-[#71717a] italic">
+              full-stack engineer.
+            </span>
           </h1>
 
-          <p className="mt-3 text-center text-sm sm:text-base text-[#a1a1aa] max-w-xl">
-            Final-year Informatics engineer shipping Next.js, PostgreSQL, and
-            macOS software
+          <p className="mt-4 text-center text-sm sm:text-base text-[#a1a1aa] max-w-xl text-pretty">
+            I build production web systems from Figma to PostgreSQL with
+            Next.js, TypeScript and Node.js, plus native macOS apps.
+            Final-year Informatics at UPNVJ.
           </p>
+
+          <PrimaryCtas className="mt-6 justify-center" />
 
           <div className="mt-8 w-full max-w-[1040px]">
             <PortfolioConsole
@@ -288,14 +386,22 @@ export function PortfolioApp() {
             />
           </div>
 
-          <button
-            type="button"
-            onClick={() => scrollToSection("about")}
-            className="mt-8 inline-flex items-center gap-2 font-mono text-xs text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded px-2 py-1"
-          >
-            <span>Manifesto</span>
-            <ArrowDown className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          <div className="mt-8 flex items-center gap-6 font-mono text-xs">
+            <a
+              href="#work"
+              className="inline-flex items-center gap-2 text-[#d4d4d8] hover:text-[#f4f4f5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded px-2 py-1"
+            >
+              <span>Selected work</span>
+              <ArrowDown className="w-4 h-4" strokeWidth={1.5} />
+            </a>
+            <a
+              href="#about"
+              className="inline-flex items-center gap-2 text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded px-2 py-1"
+            >
+              <span>Manifesto</span>
+              <ArrowDown className="w-4 h-4" strokeWidth={1.5} />
+            </a>
+          </div>
         </section>
 
         {/* Calm Static Credibility Strip */}
@@ -328,21 +434,23 @@ export function PortfolioApp() {
               01 / Manifesto
             </div>
 
-            <h2 className="max-w-5xl text-3xl sm:text-5xl lg:text-[3.5rem] font-medium tracking-[-0.025em] leading-[1.12]">
-              {MANIFESTO_SENTENCES.map((sentence, idx) => {
-                const isLit = reducedMotion || activeSentence === idx;
-                return (
-                  <span
-                    key={sentence}
-                    className={`transition-colors duration-300 ${
-                      isLit ? "text-[#f4f4f5]" : "text-[#52525b]"
-                    }`}
-                  >
-                    {sentence}
-                    {idx < MANIFESTO_SENTENCES.length - 1 ? " " : ""}
-                  </span>
-                );
-              })}
+            <h2
+              ref={manifestoTextRef}
+              aria-label={MANIFESTO_SENTENCES.join(" ")}
+              style={{ "--n": MANIFESTO_WORDS.length } as React.CSSProperties}
+              className="manifesto-words font-display max-w-5xl text-[2rem] sm:text-5xl lg:text-[3.75rem] tracking-[-0.03em] leading-[1.08] text-[#f4f4f5]"
+            >
+              {MANIFESTO_WORDS.map((word, idx) => (
+                <span
+                  key={idx}
+                  aria-hidden="true"
+                  className="w"
+                  style={{ "--i": idx } as React.CSSProperties}
+                >
+                  {word}
+                  {idx < MANIFESTO_WORDS.length - 1 ? " " : ""}
+                </span>
+              ))}
             </h2>
 
             <div className="pt-8 border-t border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
@@ -370,6 +478,7 @@ export function PortfolioApp() {
                 {PROFILE.stats.map((stat) => (
                   <div
                     key={stat.label}
+                    data-reveal
                     className="rounded-xl border border-white/[0.09] bg-[#141417] p-4"
                   >
                     <div className="text-2xl sm:text-3xl font-medium font-mono tabular-nums text-[#f4f4f5]">
@@ -395,9 +504,12 @@ export function PortfolioApp() {
               <div className="font-mono text-xs text-[#71717a]">
                 02 / Career timeline
               </div>
-              <h2 className="text-4xl sm:text-6xl font-medium tracking-[-0.03em] md:text-right">
+              <h2
+                data-reveal
+                className="font-display text-4xl sm:text-6xl tracking-[-0.035em] md:text-right"
+              >
                 <span className="text-[#f4f4f5]">Work </span>
-                <span className="text-[#71717a] font-normal">Experience</span>
+                <span className="text-[#71717a] italic">Experience</span>
               </h2>
             </div>
 
@@ -416,6 +528,7 @@ export function PortfolioApp() {
                   return (
                     <div
                       key={exp.id}
+                      data-reveal
                       className="relative grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-0 items-start"
                     >
                       {/* Center Bullseye Node (Desktop) */}
@@ -504,6 +617,78 @@ export function PortfolioApp() {
 
         {/* 4. Selected Work Showcase (#work — Sticky Stacking Deck) */}
         <section id="work" className="relative scroll-mt-16">
+          {/* Work index: the whole list at a glance, each row jumps to its stage */}
+          <div className="border-t border-white/[0.08] py-20 sm:py-24">
+            <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div className="font-mono text-xs text-[#71717a]">
+                  03 / Selected work
+                </div>
+                <div data-reveal className="md:text-right">
+                  <h2 className="font-display text-4xl sm:text-6xl tracking-[-0.035em]">
+                    <span className="text-[#f4f4f5]">Selected </span>
+                    <span className="text-[#71717a] italic">Work</span>
+                  </h2>
+                  <p className="mt-3 font-mono text-xs sm:text-[13px] leading-relaxed text-[#a1a1aa] max-w-[56ch] md:ml-auto">
+                    Five projects at a glance: what I did, where it stands, and
+                    when. Jump to one, or scroll through them in order.
+                  </p>
+                </div>
+              </div>
+
+              <ol className="mt-12 border-t border-white/[0.08]">
+                {flagshipProjects.map((proj, idx) => (
+                  <li
+                    key={proj.id}
+                    data-reveal
+                    className="border-b border-white/[0.08]"
+                  >
+                    <a
+                      href={`#work-stage-${idx}`}
+                      className="group grid grid-cols-[2.5rem_1fr_auto] sm:grid-cols-12 gap-x-4 gap-y-1 items-baseline py-5 px-3 -mx-3 rounded-lg hover:bg-[#141417] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F]"
+                    >
+                      <span className="sm:col-span-1 font-mono text-xs tabular-nums text-[#71717a] group-hover:text-[#E4A5CA] transition-colors">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="sm:col-span-5 font-display text-xl sm:text-2xl tracking-[-0.02em] text-[#f4f4f5]">
+                        {proj.title}
+                      </span>
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="go-arrow sm:hidden w-4 h-4 text-[#E4A5CA] rotate-90"
+                        strokeWidth={1.5}
+                      />
+                      <span className="col-start-2 sm:col-start-auto sm:col-span-3 font-mono text-xs text-[#a1a1aa]">
+                        {proj.role ?? proj.category}
+                      </span>
+                      <span className="col-start-2 sm:col-start-auto sm:col-span-3 flex items-center sm:justify-end gap-3 font-mono text-xs tabular-nums text-[#71717a]">
+                        {proj.status && (
+                          <span className="inline-flex items-center gap-1.5 text-[#d4d4d8]">
+                            <span
+                              aria-hidden="true"
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                proj.status === "Live"
+                                  ? "bg-[#4cc38a]"
+                                  : "bg-[#F8A91F]"
+                              }`}
+                            />
+                            {proj.status}
+                          </span>
+                        )}
+                        <span>{proj.period}</span>
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="go-arrow hidden sm:block w-4 h-4 text-[#E4A5CA] rotate-90"
+                          strokeWidth={1.5}
+                        />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+
           {flagshipProjects.map((proj, idx) => {
             const bgClass = idx % 2 === 0 ? "bg-[#111113]" : "bg-[#141417]";
             const shots = proj.screenshots || [];
@@ -523,9 +708,16 @@ export function PortfolioApp() {
                 : "Foundation & specs";
 
             return (
-              <article
-                key={proj.id}
+              <React.Fragment key={proj.id}>
+              {/* Anchor target in normal flow: a sticky element reports its stuck
+                  position, so jumping to the article itself can land short. */}
+              <div
                 id={`work-stage-${idx}`}
+                aria-hidden="true"
+                className="scroll-mt-16 lg:scroll-mt-[61px]"
+              />
+              <article
+                aria-label={proj.title}
                 style={{ zIndex: 10 + idx }}
                 className={`relative scroll-mt-16 lg:sticky lg:top-[61px] lg:h-[calc(100vh-61px)] border-t border-white/12 ${bgClass} flex flex-col lg:flex-row`}
               >
@@ -541,30 +733,42 @@ export function PortfolioApp() {
                       </span>
                     </div>
                     <div className="flex items-center gap-4 text-xs text-[#a1a1aa]">
-                      <button
-                        type="button"
-                        onClick={() => scrollToSection("about")}
-                        className="hover:text-[#f4f4f5] transition-colors cursor-pointer"
+                      <a
+                        href="#work"
+                        className="hover:text-[#f4f4f5] transition-colors"
                       >
-                        Manifesto
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => scrollToSection("journey")}
-                        className="hover:text-[#f4f4f5] transition-colors cursor-pointer"
+                        All work
+                      </a>
+                      <a
+                        href="#contact"
+                        className="hover:text-[#f4f4f5] transition-colors"
                       >
-                        Journey
-                      </button>
+                        Contact
+                      </a>
                     </div>
                   </div>
 
                   <div className="py-6 lg:py-0">
-                    <h3 className="text-2xl sm:text-4xl font-medium tracking-tight text-[#f4f4f5]">
+                    <h3 className="font-display text-3xl sm:text-[2.75rem] leading-[1.05] tracking-[-0.03em] text-[#f4f4f5]">
                       {proj.title}
                     </h3>
                     <div className="mt-2 font-mono text-xs text-[#E4A5CA]">
                       {proj.category}
                     </div>
+                    <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-[#a1a1aa]">
+                      {proj.role && (
+                        <div className="flex gap-1.5">
+                          <dt className="text-[#71717a]">Role</dt>
+                          <dd className="text-[#d4d4d8]">{proj.role}</dd>
+                        </div>
+                      )}
+                      {proj.status && (
+                        <div className="flex gap-1.5">
+                          <dt className="text-[#71717a]">Status</dt>
+                          <dd className="text-[#d4d4d8]">{proj.status}</dd>
+                        </div>
+                      )}
+                    </dl>
                     <p className="mt-4 text-sm sm:text-base text-[#a1a1aa] leading-relaxed">
                       {proj.description}
                     </p>
@@ -630,14 +834,13 @@ export function PortfolioApp() {
                     <span>
                       {proj.period} · {proj.metricValue}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection(nextTargetId)}
-                      className="inline-flex items-center gap-1.5 hover:text-[#f4f4f5] transition-colors cursor-pointer"
+                    <a
+                      href={`#${nextTargetId}`}
+                      className="inline-flex items-center gap-1.5 hover:text-[#f4f4f5] transition-colors"
                     >
                       <span>{nextLabel}</span>
                       <ArrowDown className="w-4 h-4" strokeWidth={1.5} />
-                    </button>
+                    </a>
                   </div>
                 </div>
 
@@ -716,6 +919,7 @@ export function PortfolioApp() {
                   )}
                 </div>
               </article>
+              </React.Fragment>
             );
           })}
 
@@ -735,10 +939,10 @@ export function PortfolioApp() {
                 </Link>
               </div>
 
-              <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
                 {additionalProjects.map((proj) => (
+                  <li key={proj.id} data-reveal>
                   <button
-                    key={proj.id}
                     type="button"
                     onClick={() => setSelectedProject(proj)}
                     className="w-full py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-center text-left hover:bg-[#141417] px-3 -mx-3 rounded-lg transition-colors cursor-pointer"
@@ -747,7 +951,7 @@ export function PortfolioApp() {
                       {proj.title}
                     </span>
                     <span className="sm:col-span-3 font-mono text-xs text-[#a1a1aa]">
-                      {proj.category}
+                      {proj.role ?? proj.category}
                     </span>
                     <span className="sm:col-span-2 font-mono text-xs text-[#d4d4d8] tabular-nums">
                       {proj.metricValue}
@@ -756,7 +960,22 @@ export function PortfolioApp() {
                       {proj.period}
                     </span>
                   </button>
+                  </li>
                 ))}
+              </ul>
+
+              {/* CTA right after the work, while interest is highest */}
+              <div
+                data-reveal
+                className="mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
+              >
+                <p className="font-display text-2xl sm:text-3xl tracking-[-0.02em] text-[#f4f4f5]">
+                  Like what you see?{" "}
+                  <span className="text-[#71717a] italic">
+                    Let&apos;s talk.
+                  </span>
+                </p>
+                <PrimaryCtas />
               </div>
             </div>
           </div>
@@ -842,18 +1061,31 @@ export function PortfolioApp() {
             />
 
             <div className="relative z-10 space-y-6">
-              <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#f4f4f5]">
+              <h2
+                data-reveal
+                className="font-display text-4xl sm:text-5xl tracking-[-0.035em] text-[#f4f4f5]"
+              >
                 Typography &amp; Credentials
               </h2>
               <p className="max-w-md text-xs sm:text-sm text-[#a1a1aa] leading-relaxed">
-                Interface copy uses Inter for legible hierarchy, paired with
-                JetBrains Mono for API figures and Courier New inside the
-                console display.
+                Headlines are set in Newsreader for an editorial voice,
+                interface copy in Inter for legible hierarchy, and JetBrains
+                Mono carries API figures and metadata. Courier New lives inside
+                the console display.
               </p>
 
               <div className="border-t border-white/[0.08] pt-5">
                 <div className="font-mono text-xs text-[#71717a]">
-                  Inter — Interface &amp; editorial
+                  Newsreader — Display headings
+                </div>
+                <div className="mt-1.5 font-display text-3xl sm:text-4xl tracking-[-0.03em] text-[#f4f4f5]">
+                  From Figma to <span className="italic">PostgreSQL</span>
+                </div>
+              </div>
+
+              <div className="border-t border-white/[0.08] pt-5">
+                <div className="font-mono text-xs text-[#71717a]">
+                  Inter — Interface &amp; body
                 </div>
                 <div className="mt-1.5 text-2xl sm:text-3xl font-medium tracking-tight text-[#f4f4f5]">
                   Full-Stack Engineer
@@ -922,53 +1154,54 @@ export function PortfolioApp() {
                 </div>
               </div>
 
-              <div className="md:col-span-6 flex flex-col items-start md:items-end space-y-2 text-base sm:text-lg text-[#a1a1aa]">
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("home")}
-                  className="hover:text-[#f4f4f5] transition-colors cursor-pointer"
+              <nav
+                aria-label="Footer"
+                className="md:col-span-6 flex flex-col items-start md:items-end space-y-2 text-base sm:text-lg text-[#a1a1aa]"
+              >
+                <a
+                  href="#home"
+                  className="hover:text-[#f4f4f5] transition-colors"
                 >
                   Index
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("about")}
-                  className="hover:text-[#f4f4f5] transition-colors cursor-pointer"
+                </a>
+                <a
+                  href="#about"
+                  className="hover:text-[#f4f4f5] transition-colors"
                 >
                   Manifesto
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("journey")}
-                  className="hover:text-[#f4f4f5] transition-colors cursor-pointer"
+                </a>
+                <a
+                  href="#journey"
+                  className="hover:text-[#f4f4f5] transition-colors"
                 >
                   Journey
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("work")}
-                  className="hover:text-[#f4f4f5] transition-colors cursor-pointer"
+                </a>
+                <a
+                  href="#work"
+                  className="hover:text-[#f4f4f5] transition-colors"
                 >
                   Work
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("specs")}
-                  className="hover:text-[#f4f4f5] transition-colors cursor-pointer"
+                </a>
+                <a
+                  href="#specs"
+                  className="hover:text-[#f4f4f5] transition-colors"
                 >
                   Specs
-                </button>
+                </a>
                 <Link
                   href="/archive"
                   className="hover:text-[#f4f4f5] transition-colors"
                 >
                   Archive
                 </Link>
-              </div>
+              </nav>
             </div>
 
             {/* Framed CTA Card with 4-Dot Side Rail */}
-            <div className="relative rounded-2xl border border-white/15 bg-[#141417] p-6 sm:p-10 lg:p-12">
+            <div
+              data-reveal
+              className="relative rounded-2xl border border-white/15 bg-[#141417] p-6 sm:p-10 lg:p-12"
+            >
               <div
                 aria-hidden="true"
                 className="hidden sm:flex flex-col gap-1.5 px-1.5 py-2.5 rounded-full border border-white/15 bg-[#111113] absolute -left-3 top-1/2 -translate-y-1/2"
@@ -984,16 +1217,18 @@ export function PortfolioApp() {
                   <div className="font-mono text-xs text-[#71717a]">
                     Work inquiries &amp; collaboration
                   </div>
-                  <h2 className="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.06]">
-                    <span className="text-[#f4f4f5]">Have a project</span>
+                  <h2 className="font-display mt-3 text-4xl sm:text-6xl tracking-[-0.035em] leading-[1.02]">
+                    <span className="text-[#f4f4f5]">Hiring, or have</span>
                     <br />
-                    <span className="text-[#71717a]">in mind?</span>
+                    <span className="text-[#71717a] italic">a project in mind?</span>
                   </h2>
                   <p className="mt-4 text-sm sm:text-base text-[#a1a1aa] max-w-md leading-relaxed">
                     Looking for a full-stack engineer to build web platforms,
-                    REST APIs, or product interfaces? Let&apos;s discuss your
-                    requirements.
+                    REST APIs, or product interfaces? Grab my CV or drop me a
+                    line.
                   </p>
+
+                  <PrimaryCtas className="mt-6" />
 
                   <div className="mt-6 pt-5 border-t border-white/[0.08] flex flex-wrap items-center gap-6 text-sm text-[#d4d4d8]">
                     <a
@@ -1024,23 +1259,6 @@ export function PortfolioApp() {
                       <span>Archive</span>
                       <ArrowUpRight className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
                     </Link>
-                    <a
-                      href={PROFILE.cvUrl}
-                      download="CV-Muhamad-Najwan.pdf"
-                      className="inline-flex items-center gap-2 hover:text-white transition-colors"
-                    >
-                      <Download className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
-                      <span>Resume</span>
-                      <ArrowDown className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
-                    </a>
-                    <a
-                      href={`mailto:${PROFILE.email}`}
-                      className="inline-flex items-center gap-2 hover:text-white transition-colors"
-                    >
-                      <Mail className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
-                      <span>Email</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
-                    </a>
                   </div>
                 </div>
 

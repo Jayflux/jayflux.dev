@@ -49,7 +49,7 @@ export default function ArchivePage() {
         onClose={() => setSelectedProject(null)}
       />
 
-      <main className="mx-auto max-w-5xl px-4 sm:px-6 pt-28 pb-24">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-5xl px-4 sm:px-6 pt-28 pb-24 focus:outline-none">
         <div className="mb-8">
           <Link
             href="/"
