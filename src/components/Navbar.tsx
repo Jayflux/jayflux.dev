@@ -48,7 +48,7 @@ export function Navbar({ onOpenCommand }: { onOpenCommand?: () => void }) {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#111113]/90 backdrop-blur-md border-b border-white/[0.08]">
+    <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-white/[0.08]">
       <nav
         aria-label="Main navigation"
         className="mx-auto max-w-[1320px] px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5"
@@ -57,10 +57,10 @@ export function Navbar({ onOpenCommand }: { onOpenCommand?: () => void }) {
         <Link
           href={isHome ? "#home" : "/"}
           aria-label="najwan — back to top"
-          className="inline-flex items-baseline text-lg sm:text-xl font-semibold tracking-tight text-[#f4f4f5] hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded"
+          className="inline-flex items-baseline text-lg sm:text-xl font-semibold tracking-tight text-foreground hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
         >
           <span>najwan</span>
-          <span className="text-[#EC6426]">.</span>
+          <span className="text-accent-orange">.</span>
         </Link>
 
         {/* Center Navigation (wraps cleanly to second row on narrow screens) */}
@@ -72,15 +72,15 @@ export function Navbar({ onOpenCommand }: { onOpenCommand?: () => void }) {
                 key={item.id}
                 href={hrefFor(item.id)}
                 aria-current={isActive ? "location" : undefined}
-                className={`group inline-flex items-baseline gap-1 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded px-1 py-0.5 ${
+                className={`group inline-flex items-baseline gap-1 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded px-1 py-0.5 ${
                   isActive
-                    ? "text-[#f4f4f5]"
-                    : "text-[#a1a1aa] hover:text-[#f4f4f5]"
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <span
                   className={`hidden md:inline font-mono text-[10px] tabular-nums transition-colors ${
-                    isActive ? "text-[#E4A5CA]" : "text-[#52525b] group-hover:text-[#71717a]"
+                    isActive ? "text-accent-pink" : "text-faint-foreground group-hover:text-subtle-foreground"
                   }`}
                 >
                   /{item.no}
@@ -88,7 +88,7 @@ export function Navbar({ onOpenCommand }: { onOpenCommand?: () => void }) {
                 <span
                   className={
                     isActive
-                      ? "underline underline-offset-4 decoration-[#E4A5CA]"
+                      ? "underline underline-offset-4 decoration-accent-pink"
                       : undefined
                   }
                 >
@@ -106,21 +106,21 @@ export function Navbar({ onOpenCommand }: { onOpenCommand?: () => void }) {
               type="button"
               onClick={onOpenCommand}
               aria-label="Open command palette"
-              className="hidden lg:inline-flex items-center px-2 py-1 rounded border border-white/10 bg-[#18181b] text-xs font-mono text-[#a1a1aa] hover:text-[#f4f4f5] hover:border-white/20 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F]"
+              className="hidden lg:inline-flex items-center px-2 py-1 rounded border border-white/10 bg-card text-xs font-mono text-muted-foreground hover:text-foreground hover:border-white/20 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               ⌘K
             </button>
           )}
           <a
             href={hrefFor("contact")}
-            className="hidden sm:inline text-sm font-medium text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded px-1 py-0.5"
+            className="hidden sm:inline text-sm font-medium text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded px-1 py-0.5"
           >
             Contact
           </a>
           <a
             href={PROFILE.cvUrl}
             download="CV-Muhamad-Najwan.pdf"
-            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-[#f4f4f5] bg-[#f4f4f5] text-[#111113] text-sm font-medium hover:bg-transparent hover:text-[#f4f4f5] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F]"
+            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-foreground bg-foreground text-background text-sm font-medium hover:bg-transparent hover:text-foreground transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             <Download className="w-3.5 h-3.5" strokeWidth={2} />
             <span>CV</span>

@@ -65,14 +65,14 @@ function PrimaryCtas({ className = "" }: { className?: string }) {
       <a
         href={PROFILE.cvUrl}
         download="CV-Muhamad-Najwan.pdf"
-        className="inline-flex items-center gap-2 h-10 px-4 rounded-lg border border-[#f4f4f5] bg-[#f4f4f5] text-[#111113] text-sm font-medium hover:bg-transparent hover:text-[#f4f4f5] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111113]"
+        className="inline-flex items-center gap-2 h-10 px-4 rounded-lg border border-foreground bg-foreground text-background text-sm font-medium hover:bg-transparent hover:text-foreground transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <Download className="w-4 h-4" strokeWidth={1.75} />
         <span>Download CV</span>
       </a>
       <a
         href={`mailto:${PROFILE.email}`}
-        className="inline-flex items-center gap-2 h-10 px-4 rounded-lg border border-white/20 text-sm font-medium text-[#f4f4f5] hover:border-[#f4f4f5] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111113]"
+        className="inline-flex items-center gap-2 h-10 px-4 rounded-lg border border-white/20 text-sm font-medium text-foreground hover:border-foreground transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <Mail className="w-4 h-4" strokeWidth={1.75} />
         <span>Email me</span>
@@ -86,8 +86,8 @@ const SWATCHES = [
     id: "graphite",
     name: "Graphite base",
     hex: "#111113",
-    bg: "#111113",
-    fg: "#f4f4f5",
+    bg: "var(--background)",
+    fg: "var(--foreground)",
     tall: true,
     bordered: true,
   },
@@ -95,8 +95,8 @@ const SWATCHES = [
     id: "orange",
     name: "Switch orange",
     hex: "#EC6426",
-    bg: "#EC6426",
-    fg: "#111113",
+    bg: "var(--accent-orange)",
+    fg: "var(--background)",
     tall: false,
     bordered: false,
   },
@@ -104,8 +104,8 @@ const SWATCHES = [
     id: "pink",
     name: "Console pink",
     hex: "#E4A5CA",
-    bg: "#E4A5CA",
-    fg: "#111113",
+    bg: "var(--accent-pink)",
+    fg: "var(--background)",
     tall: false,
     bordered: false,
   },
@@ -113,8 +113,8 @@ const SWATCHES = [
     id: "amber",
     name: "Terminal amber",
     hex: "#F8A91F",
-    bg: "#F8A91F",
-    fg: "#111113",
+    bg: "var(--gold)",
+    fg: "var(--background)",
     tall: true,
     bordered: false,
   },
@@ -308,7 +308,7 @@ export function PortfolioApp() {
       : `CV baseline (${PROFILE.handle})`;
 
   return (
-    <div className="min-h-screen bg-[#111113] text-[#f4f4f5] selection:bg-[#E4A5CA] selection:text-[#111113] flex flex-col">
+    <div className="min-h-screen bg-background text-foreground selection:bg-accent-pink selection:text-background flex flex-col">
       <Navbar onOpenCommand={() => setCommandOpen(true)} />
 
       <CommandPalette
@@ -322,12 +322,12 @@ export function PortfolioApp() {
           id="home"
           className="mx-auto max-w-[1320px] px-4 sm:px-8 pt-10 sm:pt-12 pb-12 sm:pb-16 flex flex-col items-center"
         >
-          <div className="inline-flex items-center gap-2 font-mono text-xs text-[#a1a1aa] mb-4">
-            <span className="h-2 w-2 rounded-full bg-[#4cc38a]" />
+          <div className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground mb-4">
+            <span className="h-2 w-2 rounded-full bg-success" />
             <span>Available for work · Jakarta, ID (GMT+7)</span>
           </div>
 
-          <h1 className="font-display text-center text-[2.5rem] sm:text-6xl leading-[1.02] tracking-[-0.035em] text-[#f4f4f5]">
+          <h1 className="font-display text-center text-[2.5rem] sm:text-6xl leading-[1.02] tracking-[-0.035em] text-foreground">
             <span>Hi, I&apos;m </span>
             {editingName ? (
               <input
@@ -349,7 +349,7 @@ export function PortfolioApp() {
                   }
                 }}
                 style={{ width: `${Math.max(4, draftName.length + 1)}ch` }}
-                className="inline-block bg-transparent text-[#E4A5CA] border-b-2 border-[#E4A5CA] text-center focus:outline-none"
+                className="inline-block bg-transparent text-accent-pink border-b-2 border-accent-pink text-center focus:outline-none"
               />
             ) : (
               <button
@@ -360,18 +360,18 @@ export function PortfolioApp() {
                 }}
                 title="Click to customize display name locally"
                 aria-label={`Display name ${displayName}. Click to edit locally.`}
-                className="text-[#E4A5CA] underline decoration-[#E4A5CA]/80 decoration-2 underline-offset-[6px] hover:decoration-[#E4A5CA] cursor-text focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded"
+                className="text-accent-pink underline decoration-accent-pink/80 decoration-2 underline-offset-[6px] hover:decoration-accent-pink cursor-text focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
               >
                 {displayName}
               </button>
             )}
             <span>,</span>
-            <span className="block text-[#71717a] italic">
+            <span className="block text-subtle-foreground italic">
               full-stack engineer.
             </span>
           </h1>
 
-          <p className="mt-4 text-center text-sm sm:text-base text-[#a1a1aa] max-w-xl text-pretty">
+          <p className="mt-4 text-center text-sm sm:text-base text-muted-foreground max-w-xl text-pretty">
             I build production web systems from Figma to PostgreSQL with
             Next.js, TypeScript and Node.js, plus native macOS apps.
             Final-year Informatics at UPNVJ.
@@ -389,14 +389,14 @@ export function PortfolioApp() {
           <div className="mt-8 flex items-center gap-6 font-mono text-xs">
             <a
               href="#work"
-              className="inline-flex items-center gap-2 text-[#d4d4d8] hover:text-[#f4f4f5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded px-2 py-1"
+              className="inline-flex items-center gap-2 text-foreground-dim hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded px-2 py-1"
             >
               <span>Selected work</span>
               <ArrowDown className="w-4 h-4" strokeWidth={1.5} />
             </a>
             <a
               href="#about"
-              className="inline-flex items-center gap-2 text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded px-2 py-1"
+              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded px-2 py-1"
             >
               <span>Manifesto</span>
               <ArrowDown className="w-4 h-4" strokeWidth={1.5} />
@@ -407,9 +407,9 @@ export function PortfolioApp() {
         {/* Calm Static Credibility Strip */}
         <div
           aria-label="Engineering milestones"
-          className="border-y border-white/[0.08] bg-[#141417]"
+          className="border-y border-white/[0.08] bg-surface"
         >
-          <div className="mx-auto max-w-[1320px] px-4 sm:px-8 py-4 flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-2 font-mono text-xs text-[#a1a1aa] tabular-nums">
+          <div className="mx-auto max-w-[1320px] px-4 sm:px-8 py-4 flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-2 font-mono text-xs text-muted-foreground tabular-nums">
             {CREDIBILITY_ITEMS.map((item, idx) => (
               <span key={item} className="inline-flex items-center gap-6">
                 <span>{item}</span>
@@ -430,7 +430,7 @@ export function PortfolioApp() {
           className="scroll-mt-16 min-h-[80vh] py-20 sm:py-28 border-b border-white/[0.08] flex items-center"
         >
           <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-8 flex flex-col justify-between gap-12">
-            <div className="font-mono text-xs text-[#71717a]">
+            <div className="font-mono text-xs text-subtle-foreground">
               01 / Manifesto
             </div>
 
@@ -438,7 +438,7 @@ export function PortfolioApp() {
               ref={manifestoTextRef}
               aria-label={MANIFESTO_SENTENCES.join(" ")}
               style={{ "--n": MANIFESTO_WORDS.length } as React.CSSProperties}
-              className="manifesto-words font-display max-w-5xl text-[2rem] sm:text-5xl lg:text-[3.75rem] tracking-[-0.03em] leading-[1.08] text-[#f4f4f5]"
+              className="manifesto-words font-display max-w-5xl text-[2rem] sm:text-5xl lg:text-[3.75rem] tracking-[-0.03em] leading-[1.08] text-foreground"
             >
               {MANIFESTO_WORDS.map((word, idx) => (
                 <span
@@ -455,18 +455,18 @@ export function PortfolioApp() {
 
             <div className="pt-8 border-t border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
               <div className="lg:col-span-7">
-                <div className="font-mono text-xs text-[#71717a] mb-3">
+                <div className="font-mono text-xs text-subtle-foreground mb-3">
                   Core stack &amp; tools
                 </div>
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
                   {CORE_STACK.map((item) => (
                     <span
                       key={item}
-                      className="inline-flex items-center gap-2 text-sm text-[#e4e4e7]"
+                      className="inline-flex items-center gap-2 text-sm text-foreground-soft"
                     >
                       <TechIcon
                         name={item}
-                        className="w-4 h-4 shrink-0 text-[#a1a1aa]"
+                        className="w-4 h-4 shrink-0 text-muted-foreground"
                       />
                       <span>{item}</span>
                     </span>
@@ -479,12 +479,12 @@ export function PortfolioApp() {
                   <div
                     key={stat.label}
                     data-reveal
-                    className="rounded-xl border border-white/[0.09] bg-[#141417] p-4"
+                    className="rounded-xl border border-white/[0.09] bg-surface p-4"
                   >
-                    <div className="text-2xl sm:text-3xl font-medium font-mono tabular-nums text-[#f4f4f5]">
+                    <div className="text-2xl sm:text-3xl font-medium font-mono tabular-nums text-foreground">
                       {stat.value}
                     </div>
-                    <div className="mt-1 text-xs text-[#a1a1aa]">
+                    <div className="mt-1 text-xs text-muted-foreground">
                       {stat.label}
                     </div>
                   </div>
@@ -501,15 +501,15 @@ export function PortfolioApp() {
         >
           <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="font-mono text-xs text-[#71717a]">
+              <div className="font-mono text-xs text-subtle-foreground">
                 02 / Career timeline
               </div>
               <h2
                 data-reveal
                 className="font-display text-4xl sm:text-6xl tracking-[-0.035em] md:text-right"
               >
-                <span className="text-[#f4f4f5]">Work </span>
-                <span className="text-[#71717a] italic">Experience</span>
+                <span className="text-foreground">Work </span>
+                <span className="text-subtle-foreground italic">Experience</span>
               </h2>
             </div>
 
@@ -534,12 +534,14 @@ export function PortfolioApp() {
                       {/* Center Bullseye Node (Desktop) */}
                       <div
                         aria-hidden="true"
-                        className="hidden md:flex absolute left-1/2 top-2 -translate-x-1/2 w-5 h-5 rounded-full border border-white/30 bg-[#111113] items-center justify-center z-10"
+                        className="hidden md:flex absolute left-1/2 top-2 -translate-x-1/2 w-5 h-5 rounded-full border border-white/30 bg-background items-center justify-center z-10"
                       >
                         <span
                           className="w-2 h-2 rounded-full"
                           style={{
-                            backgroundColor: isOngoing ? "#EC6426" : "#a1a1aa",
+                            backgroundColor: isOngoing
+                            ? "var(--accent-orange)"
+                            : "var(--muted-foreground)",
                           }}
                         />
                       </div>
@@ -547,9 +549,11 @@ export function PortfolioApp() {
                       {/* Mobile Left Rail Dot */}
                       <div
                         aria-hidden="true"
-                        className="md:hidden absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full border border-[#111113]"
+                        className="md:hidden absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full border border-background"
                         style={{
-                          backgroundColor: isOngoing ? "#EC6426" : "#a1a1aa",
+                          backgroundColor: isOngoing
+                            ? "var(--accent-orange)"
+                            : "var(--muted-foreground)",
                         }}
                       />
 
@@ -560,25 +564,25 @@ export function PortfolioApp() {
                             : "md:col-start-2 md:pl-12 md:text-left"
                         }
                       >
-                        <div className="font-mono text-xs text-[#a1a1aa] tabular-nums">
+                        <div className="font-mono text-xs text-muted-foreground tabular-nums">
                           {exp.period} · {exp.duration}
                         </div>
-                        <h3 className="mt-2 text-xl sm:text-2xl font-medium text-[#f4f4f5]">
+                        <h3 className="mt-2 text-xl sm:text-2xl font-medium text-foreground">
                           {exp.role}
                         </h3>
-                        <div className="mt-1 text-sm text-[#E4A5CA]">
+                        <div className="mt-1 text-sm text-accent-pink">
                           {exp.organization} · {exp.location}
                         </div>
-                        <p className="mt-3 text-sm text-[#a1a1aa] leading-relaxed">
+                        <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
                           {exp.summary}
                         </p>
 
                         {idx === 0 && (
                           <div className="mt-4 pt-4 border-t border-white/[0.08] space-y-2">
-                            <div className="font-mono text-xs text-[#71717a]">
+                            <div className="font-mono text-xs text-subtle-foreground">
                               Shipped deliverables
                             </div>
-                            <ul className="space-y-1.5 text-xs text-[#d4d4d8] leading-relaxed">
+                            <ul className="space-y-1.5 text-xs text-foreground-dim leading-relaxed">
                               {exp.highlights.slice(0, 3).map((hl) => (
                                 <li key={hl}>{hl}</li>
                               ))}
@@ -593,7 +597,7 @@ export function PortfolioApp() {
             </div>
 
             <div className="mt-16 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="font-mono text-xs text-[#a1a1aa]">
+              <div className="font-mono text-xs text-muted-foreground">
                 Education · {EDUCATION.degree} — {EDUCATION.institution} (
                 {EDUCATION.period} · GPA {EDUCATION.gpa})
               </div>
@@ -601,14 +605,14 @@ export function PortfolioApp() {
                 <a
                   href={PROFILE.cvUrl}
                   download="CV-Muhamad-Najwan.pdf"
-                  className="inline-flex items-center gap-2 font-mono text-xs text-[#d4d4d8] hover:text-[#f4f4f5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded"
+                  className="inline-flex items-center gap-2 font-mono text-xs text-foreground-dim hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
                 >
-                  <Download className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
+                  <Download className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
                   <span>Download CV</span>
                 </a>
-                <div className="text-2xl font-semibold tracking-tight text-[#f4f4f5]">
+                <div className="text-2xl font-semibold tracking-tight text-foreground">
                   <span>najwan</span>
-                  <span className="text-[#EC6426]">.</span>
+                  <span className="text-accent-orange">.</span>
                 </div>
               </div>
             </div>
@@ -621,15 +625,15 @@ export function PortfolioApp() {
           <div className="border-t border-white/[0.08] py-20 sm:py-24">
             <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div className="font-mono text-xs text-[#71717a]">
+                <div className="font-mono text-xs text-subtle-foreground">
                   03 / Selected work
                 </div>
                 <div data-reveal className="md:text-right">
                   <h2 className="font-display text-4xl sm:text-6xl tracking-[-0.035em]">
-                    <span className="text-[#f4f4f5]">Selected </span>
-                    <span className="text-[#71717a] italic">Work</span>
+                    <span className="text-foreground">Selected </span>
+                    <span className="text-subtle-foreground italic">Work</span>
                   </h2>
-                  <p className="mt-3 font-mono text-xs sm:text-[13px] leading-relaxed text-[#a1a1aa] max-w-[56ch] md:ml-auto">
+                  <p className="mt-3 font-mono text-xs sm:text-[13px] leading-relaxed text-muted-foreground max-w-[56ch] md:ml-auto">
                     Five projects at a glance: what I did, where it stands, and
                     when. Jump to one, or scroll through them in order.
                   </p>
@@ -645,31 +649,31 @@ export function PortfolioApp() {
                   >
                     <a
                       href={`#work-stage-${idx}`}
-                      className="group grid grid-cols-[2.5rem_1fr_auto] sm:grid-cols-12 gap-x-4 gap-y-1 items-baseline py-5 px-3 -mx-3 rounded-lg hover:bg-[#141417] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F]"
+                      className="group grid grid-cols-[2.5rem_1fr_auto] sm:grid-cols-12 gap-x-4 gap-y-1 items-baseline py-5 px-3 -mx-3 rounded-lg hover:bg-surface transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                     >
-                      <span className="sm:col-span-1 font-mono text-xs tabular-nums text-[#71717a] group-hover:text-[#E4A5CA] transition-colors">
+                      <span className="sm:col-span-1 font-mono text-xs tabular-nums text-subtle-foreground group-hover:text-accent-pink transition-colors">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <span className="sm:col-span-5 font-display text-xl sm:text-2xl tracking-[-0.02em] text-[#f4f4f5]">
+                      <span className="sm:col-span-5 font-display text-xl sm:text-2xl tracking-[-0.02em] text-foreground">
                         {proj.title}
                       </span>
                       <ArrowUpRight
                         aria-hidden="true"
-                        className="go-arrow sm:hidden w-4 h-4 text-[#E4A5CA] rotate-90"
+                        className="go-arrow sm:hidden w-4 h-4 text-accent-pink rotate-90"
                         strokeWidth={1.5}
                       />
-                      <span className="col-start-2 sm:col-start-auto sm:col-span-3 font-mono text-xs text-[#a1a1aa]">
+                      <span className="col-start-2 sm:col-start-auto sm:col-span-3 font-mono text-xs text-muted-foreground">
                         {proj.role ?? proj.category}
                       </span>
-                      <span className="col-start-2 sm:col-start-auto sm:col-span-3 flex items-center sm:justify-end gap-3 font-mono text-xs tabular-nums text-[#71717a]">
+                      <span className="col-start-2 sm:col-start-auto sm:col-span-3 flex items-center sm:justify-end gap-3 font-mono text-xs tabular-nums text-subtle-foreground">
                         {proj.status && (
-                          <span className="inline-flex items-center gap-1.5 text-[#d4d4d8]">
+                          <span className="inline-flex items-center gap-1.5 text-foreground-dim">
                             <span
                               aria-hidden="true"
                               className={`h-1.5 w-1.5 rounded-full ${
                                 proj.status === "Live"
-                                  ? "bg-[#4cc38a]"
-                                  : "bg-[#F8A91F]"
+                                  ? "bg-success"
+                                  : "bg-gold"
                               }`}
                             />
                             {proj.status}
@@ -678,7 +682,7 @@ export function PortfolioApp() {
                         <span>{proj.period}</span>
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="go-arrow hidden sm:block w-4 h-4 text-[#E4A5CA] rotate-90"
+                          className="go-arrow hidden sm:block w-4 h-4 text-accent-pink rotate-90"
                           strokeWidth={1.5}
                         />
                       </span>
@@ -690,7 +694,7 @@ export function PortfolioApp() {
           </div>
 
           {flagshipProjects.map((proj, idx) => {
-            const bgClass = idx % 2 === 0 ? "bg-[#111113]" : "bg-[#141417]";
+            const bgClass = idx % 2 === 0 ? "bg-background" : "bg-surface";
             const shots = proj.screenshots || [];
             const primaryShot = shots[0]?.src || proj.videoPoster || null;
             const secondaryShot = shots[1]?.src || null;
@@ -725,23 +729,23 @@ export function PortfolioApp() {
                 <div className="lg:w-[38%] flex flex-col justify-between p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-white/[0.08]">
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
-                      <span className="text-sm font-semibold tracking-tight text-[#f4f4f5]">
-                        najwan<span className="text-[#EC6426]">.</span>
+                      <span className="text-sm font-semibold tracking-tight text-foreground">
+                        najwan<span className="text-accent-orange">.</span>
                       </span>
-                      <span className="font-mono text-xs tabular-nums text-[#71717a]">
+                      <span className="font-mono text-xs tabular-nums text-subtle-foreground">
                         {indexLabel}
                       </span>
                     </div>
-                    <div className="flex items-center gap-4 text-xs text-[#a1a1aa]">
+                    <div className="flex items-center gap-4 text-xs text-muted-foreground">
                       <a
                         href="#work"
-                        className="hover:text-[#f4f4f5] transition-colors"
+                        className="hover:text-foreground transition-colors"
                       >
                         All work
                       </a>
                       <a
                         href="#contact"
-                        className="hover:text-[#f4f4f5] transition-colors"
+                        className="hover:text-foreground transition-colors"
                       >
                         Contact
                       </a>
@@ -749,31 +753,31 @@ export function PortfolioApp() {
                   </div>
 
                   <div className="py-6 lg:py-0">
-                    <h3 className="font-display text-3xl sm:text-[2.75rem] leading-[1.05] tracking-[-0.03em] text-[#f4f4f5]">
+                    <h3 className="font-display text-3xl sm:text-[2.75rem] leading-[1.05] tracking-[-0.03em] text-foreground">
                       {proj.title}
                     </h3>
-                    <div className="mt-2 font-mono text-xs text-[#E4A5CA]">
+                    <div className="mt-2 font-mono text-xs text-accent-pink">
                       {proj.category}
                     </div>
-                    <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-[#a1a1aa]">
+                    <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground">
                       {proj.role && (
                         <div className="flex gap-1.5">
-                          <dt className="text-[#71717a]">Role</dt>
-                          <dd className="text-[#d4d4d8]">{proj.role}</dd>
+                          <dt className="text-subtle-foreground">Role</dt>
+                          <dd className="text-foreground-dim">{proj.role}</dd>
                         </div>
                       )}
                       {proj.status && (
                         <div className="flex gap-1.5">
-                          <dt className="text-[#71717a]">Status</dt>
-                          <dd className="text-[#d4d4d8]">{proj.status}</dd>
+                          <dt className="text-subtle-foreground">Status</dt>
+                          <dd className="text-foreground-dim">{proj.status}</dd>
                         </div>
                       )}
                     </dl>
-                    <p className="mt-4 text-sm sm:text-base text-[#a1a1aa] leading-relaxed">
+                    <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
                       {proj.description}
                     </p>
 
-                    <ul className="mt-4 space-y-1.5 text-xs sm:text-sm text-[#d4d4d8]">
+                    <ul className="mt-4 space-y-1.5 text-xs sm:text-sm text-foreground-dim">
                       {proj.highlights.slice(0, 2).map((hl) => (
                         <li key={hl} className="leading-relaxed">
                           — {hl}
@@ -782,18 +786,18 @@ export function PortfolioApp() {
                     </ul>
 
                     <div className="mt-5">
-                      <div className="font-mono text-xs text-[#71717a] mb-2">
+                      <div className="font-mono text-xs text-subtle-foreground mb-2">
                         Tech used
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {proj.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md border border-white/10 bg-[#18181b] font-mono text-xs text-[#d4d4d8]"
+                            className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md border border-white/10 bg-card font-mono text-xs text-foreground-dim"
                           >
                             <TechIcon
                               name={tag}
-                              className="w-4 h-4 shrink-0 text-[#a1a1aa]"
+                              className="w-4 h-4 shrink-0 text-muted-foreground"
                             />
                             <span>{tag}</span>
                           </span>
@@ -805,7 +809,7 @@ export function PortfolioApp() {
                       <button
                         type="button"
                         onClick={() => setSelectedProject(proj)}
-                        className="inline-flex items-center gap-2 rounded-lg bg-[#f4f4f5] text-[#111113] px-4 py-2 text-sm font-medium hover:bg-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F]"
+                        className="inline-flex items-center gap-2 rounded-lg bg-foreground text-background px-4 py-2 text-sm font-medium hover:bg-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                       >
                         <span>
                           {proj.videoSrc
@@ -821,7 +825,7 @@ export function PortfolioApp() {
                           href={proj.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-[#18181b] px-4 py-2 text-sm text-[#f4f4f5] hover:border-white/25 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F]"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-card px-4 py-2 text-sm text-foreground hover:border-white/25 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                         >
                           <span>Visit site</span>
                           <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
@@ -830,13 +834,13 @@ export function PortfolioApp() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-4 font-mono text-xs text-[#a1a1aa] tabular-nums">
+                  <div className="flex items-center justify-between gap-4 font-mono text-xs text-muted-foreground tabular-nums">
                     <span>
                       {proj.period} · {proj.metricValue}
                     </span>
                     <a
                       href={`#${nextTargetId}`}
-                      className="inline-flex items-center gap-1.5 hover:text-[#f4f4f5] transition-colors"
+                      className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
                     >
                       <span>{nextLabel}</span>
                       <ArrowDown className="w-4 h-4" strokeWidth={1.5} />
@@ -845,7 +849,7 @@ export function PortfolioApp() {
                 </div>
 
                 {/* Right Visual Canvas (62%) */}
-                <div className="lg:w-[62%] bg-[#161619] p-6 sm:p-10 lg:p-12 flex items-center justify-center overflow-hidden">
+                <div className="lg:w-[62%] bg-surface-2 p-6 sm:p-10 lg:p-12 flex items-center justify-center overflow-hidden">
                   {proj.videoSrc && shots.length === 0 ? (
                     <div className="w-full max-w-4xl">
                       <div className="rounded-xl border border-white/12 bg-black overflow-hidden shadow-2xl">
@@ -865,11 +869,11 @@ export function PortfolioApp() {
                       type="button"
                       onClick={() => setSelectedProject(proj)}
                       aria-label={`Inspect ${proj.title}`}
-                      className="group relative w-full max-w-4xl text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded-xl"
+                      className="group relative w-full max-w-4xl text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-xl"
                     >
                       {secondaryShot && primaryShot ? (
                         <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-                          <div className="relative sm:col-span-7 rounded-xl border border-white/12 bg-[#111113] overflow-hidden shadow-2xl">
+                          <div className="relative sm:col-span-7 rounded-xl border border-white/12 bg-background overflow-hidden shadow-2xl">
                             <img
                               src={primaryShot}
                               alt={shots[0]?.caption || proj.title}
@@ -877,7 +881,7 @@ export function PortfolioApp() {
                             />
                             {proj.videoSrc && (
                               <span className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/40 transition-colors">
-                                <span className="w-12 h-12 rounded-full bg-[#f4f4f5] text-[#111113] flex items-center justify-center">
+                                <span className="w-12 h-12 rounded-full bg-foreground text-background flex items-center justify-center">
                                   <Play
                                     className="w-4 h-4 fill-current ml-0.5"
                                     strokeWidth={1.5}
@@ -886,7 +890,7 @@ export function PortfolioApp() {
                               </span>
                             )}
                           </div>
-                          <div className="sm:col-span-5 rounded-xl border border-white/12 bg-[#111113] overflow-hidden shadow-2xl">
+                          <div className="sm:col-span-5 rounded-xl border border-white/12 bg-background overflow-hidden shadow-2xl">
                             <img
                               src={secondaryShot}
                               alt={shots[1]?.caption || proj.title}
@@ -896,7 +900,7 @@ export function PortfolioApp() {
                         </div>
                       ) : (
                         primaryShot && (
-                          <div className="relative rounded-xl border border-white/12 bg-[#111113] overflow-hidden shadow-2xl">
+                          <div className="relative rounded-xl border border-white/12 bg-background overflow-hidden shadow-2xl">
                             <img
                               src={primaryShot}
                               alt={shots[0]?.caption || proj.title}
@@ -904,7 +908,7 @@ export function PortfolioApp() {
                             />
                             {proj.videoSrc && (
                               <span className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/40 transition-colors">
-                                <span className="w-12 h-12 rounded-full bg-[#f4f4f5] text-[#111113] flex items-center justify-center">
+                                <span className="w-12 h-12 rounded-full bg-foreground text-background flex items-center justify-center">
                                   <Play
                                     className="w-4 h-4 fill-current ml-0.5"
                                     strokeWidth={1.5}
@@ -924,15 +928,15 @@ export function PortfolioApp() {
           })}
 
           {/* Additional Shipped Systems Strip */}
-          <div className="relative z-20 bg-[#111113] border-t border-white/[0.08] py-16">
+          <div className="relative z-20 bg-background border-t border-white/[0.08] py-16">
             <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
               <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-                <div className="font-mono text-xs text-[#71717a]">
+                <div className="font-mono text-xs text-subtle-foreground">
                   Additional shipped systems
                 </div>
                 <Link
                   href="/archive"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-[#E4A5CA] hover:underline"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-accent-pink hover:underline"
                 >
                   <span>View full archive</span>
                   <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
@@ -945,18 +949,18 @@ export function PortfolioApp() {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(proj)}
-                    className="w-full py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-center text-left hover:bg-[#141417] px-3 -mx-3 rounded-lg transition-colors cursor-pointer"
+                    className="w-full py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-center text-left hover:bg-surface px-3 -mx-3 rounded-lg transition-colors cursor-pointer"
                   >
-                    <span className="sm:col-span-5 text-sm font-medium text-[#f4f4f5]">
+                    <span className="sm:col-span-5 text-sm font-medium text-foreground">
                       {proj.title}
                     </span>
-                    <span className="sm:col-span-3 font-mono text-xs text-[#a1a1aa]">
+                    <span className="sm:col-span-3 font-mono text-xs text-muted-foreground">
                       {proj.role ?? proj.category}
                     </span>
-                    <span className="sm:col-span-2 font-mono text-xs text-[#d4d4d8] tabular-nums">
+                    <span className="sm:col-span-2 font-mono text-xs text-foreground-dim tabular-nums">
                       {proj.metricValue}
                     </span>
-                    <span className="sm:col-span-2 font-mono text-xs text-[#71717a] sm:text-right tabular-nums">
+                    <span className="sm:col-span-2 font-mono text-xs text-subtle-foreground sm:text-right tabular-nums">
                       {proj.period}
                     </span>
                   </button>
@@ -969,9 +973,9 @@ export function PortfolioApp() {
                 data-reveal
                 className="mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
               >
-                <p className="font-display text-2xl sm:text-3xl tracking-[-0.02em] text-[#f4f4f5]">
+                <p className="font-display text-2xl sm:text-3xl tracking-[-0.02em] text-foreground">
                   Like what you see?{" "}
-                  <span className="text-[#71717a] italic">
+                  <span className="text-subtle-foreground italic">
                     Let&apos;s talk.
                   </span>
                 </p>
@@ -987,8 +991,8 @@ export function PortfolioApp() {
           className="scroll-mt-16 border-t border-white/[0.08] grid grid-cols-1 lg:grid-cols-12"
         >
           {/* Left Panel: Staggered Color Swatches */}
-          <div className="lg:col-span-6 bg-[#141417] p-6 sm:p-10 lg:p-16 border-b lg:border-b-0 lg:border-r border-white/[0.08] flex flex-col justify-center">
-            <div className="font-mono text-xs text-[#71717a] mb-8">
+          <div className="lg:col-span-6 bg-surface p-6 sm:p-10 lg:p-16 border-b lg:border-b-0 lg:border-r border-white/[0.08] flex flex-col justify-center">
+            <div className="font-mono text-xs text-subtle-foreground mb-8">
               04 / Core palette &amp; specs
             </div>
 
@@ -1007,7 +1011,7 @@ export function PortfolioApp() {
                         sw.tall ? "h-48 sm:h-56" : "h-32 sm:h-36"
                       } rounded-2xl ${
                         sw.bordered ? "border border-white/12" : ""
-                      } p-4 flex flex-col justify-end text-left transition-opacity duration-200 hover:opacity-90 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F]`}
+                      } p-4 flex flex-col justify-end text-left transition-opacity duration-200 hover:opacity-90 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold`}
                     >
                       <span className="font-mono text-xs opacity-80">
                         {sw.name}
@@ -1022,7 +1026,7 @@ export function PortfolioApp() {
 
               {/* Column 2 */}
               <div className="space-y-4">
-                <p className="text-xs sm:text-sm text-[#a1a1aa] leading-relaxed pb-1">
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed pb-1">
                   Anodized dark graphite surfaces paired with hardware switch
                   accents keep navigation quiet while spotlighting real shipped
                   work.
@@ -1038,7 +1042,7 @@ export function PortfolioApp() {
                       style={{ backgroundColor: sw.bg, color: sw.fg }}
                       className={`w-full ${
                         sw.tall ? "h-48 sm:h-56" : "h-32 sm:h-36"
-                      } rounded-2xl p-4 flex flex-col justify-end text-left transition-opacity duration-200 hover:opacity-90 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F]`}
+                      } rounded-2xl p-4 flex flex-col justify-end text-left transition-opacity duration-200 hover:opacity-90 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold`}
                     >
                       <span className="font-mono text-xs opacity-80">
                         {sw.name}
@@ -1054,7 +1058,7 @@ export function PortfolioApp() {
           </div>
 
           {/* Right Panel: Typography & Credentials */}
-          <div className="lg:col-span-6 bg-[#111113] p-6 sm:p-10 lg:p-16 relative overflow-hidden flex flex-col justify-between gap-8">
+          <div className="lg:col-span-6 bg-background p-6 sm:p-10 lg:p-16 relative overflow-hidden flex flex-col justify-between gap-8">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full border border-white/[0.05]"
@@ -1063,11 +1067,11 @@ export function PortfolioApp() {
             <div className="relative z-10 space-y-6">
               <h2
                 data-reveal
-                className="font-display text-4xl sm:text-5xl tracking-[-0.035em] text-[#f4f4f5]"
+                className="font-display text-4xl sm:text-5xl tracking-[-0.035em] text-foreground"
               >
                 Typography &amp; Credentials
               </h2>
-              <p className="max-w-md text-xs sm:text-sm text-[#a1a1aa] leading-relaxed">
+              <p className="max-w-md text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Headlines are set in Newsreader for an editorial voice,
                 interface copy in Inter for legible hierarchy, and JetBrains
                 Mono carries API figures and metadata. Courier New lives inside
@@ -1075,38 +1079,38 @@ export function PortfolioApp() {
               </p>
 
               <div className="border-t border-white/[0.08] pt-5">
-                <div className="font-mono text-xs text-[#71717a]">
+                <div className="font-mono text-xs text-subtle-foreground">
                   Newsreader — Display headings
                 </div>
-                <div className="mt-1.5 font-display text-3xl sm:text-4xl tracking-[-0.03em] text-[#f4f4f5]">
+                <div className="mt-1.5 font-display text-3xl sm:text-4xl tracking-[-0.03em] text-foreground">
                   From Figma to <span className="italic">PostgreSQL</span>
                 </div>
               </div>
 
               <div className="border-t border-white/[0.08] pt-5">
-                <div className="font-mono text-xs text-[#71717a]">
+                <div className="font-mono text-xs text-subtle-foreground">
                   Inter — Interface &amp; body
                 </div>
-                <div className="mt-1.5 text-2xl sm:text-3xl font-medium tracking-tight text-[#f4f4f5]">
+                <div className="mt-1.5 text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
                   Full-Stack Engineer
                 </div>
               </div>
 
               <div className="border-t border-white/[0.08] pt-5">
-                <div className="font-mono text-xs text-[#71717a]">
+                <div className="font-mono text-xs text-subtle-foreground">
                   JetBrains Mono — Primary stack
                 </div>
-                <div className="mt-1.5 text-base sm:text-xl font-mono text-[#FDE3CF]">
+                <div className="mt-1.5 text-base sm:text-xl font-mono text-cream">
                   Next.js 16 / TypeScript / PostgreSQL
                 </div>
               </div>
 
               <div className="border-t border-white/[0.08] pt-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span className="font-mono text-xs text-[#71717a]">
+                  <span className="font-mono text-xs text-subtle-foreground">
                     Awards, Certifications &amp; GitHub
                   </span>
-                  <span className="font-mono text-xs text-[#a1a1aa] tabular-nums">
+                  <span className="font-mono text-xs text-muted-foreground tabular-nums">
                     {githubStatusLabel}
                   </span>
                 </div>
@@ -1116,10 +1120,10 @@ export function PortfolioApp() {
                       key={cred.id}
                       className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-xs"
                     >
-                      <span className="text-[#f4f4f5] font-medium">
+                      <span className="text-foreground font-medium">
                         {cred.title}
                       </span>
-                      <span className="font-mono text-[#71717a] shrink-0">
+                      <span className="font-mono text-subtle-foreground shrink-0">
                         {cred.issuer}
                       </span>
                     </div>
@@ -1128,10 +1132,10 @@ export function PortfolioApp() {
               </div>
             </div>
 
-            <div className="relative z-10 border-t border-white/[0.08] pt-4 flex items-center justify-between font-mono text-xs text-[#71717a]">
+            <div className="relative z-10 border-t border-white/[0.08] pt-4 flex items-center justify-between font-mono text-xs text-subtle-foreground">
               <span>Foundation &amp; specs</span>
-              <span className="text-[#f4f4f5] font-semibold">
-                najwan<span className="text-[#EC6426]">.</span>
+              <span className="text-foreground font-semibold">
+                najwan<span className="text-accent-orange">.</span>
               </span>
             </div>
           </div>
@@ -1140,57 +1144,57 @@ export function PortfolioApp() {
         {/* 6. Contact & Footer (#contact — Framed Swiss CTA Card) */}
         <footer
           id="contact"
-          className="scroll-mt-16 border-t border-white/[0.08] bg-[#111113] py-20 sm:py-28"
+          className="scroll-mt-16 border-t border-white/[0.08] bg-background py-20 sm:py-28"
         >
           <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
               <div className="md:col-span-6">
-                <div className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#f4f4f5]">
+                <div className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
                   <span>najwan</span>
-                  <span className="text-[#EC6426]">.</span>
+                  <span className="text-accent-orange">.</span>
                 </div>
-                <div className="mt-2 font-mono text-xs text-[#71717a]">
+                <div className="mt-2 font-mono text-xs text-subtle-foreground">
                   {PROFILE.location}
                 </div>
               </div>
 
               <nav
                 aria-label="Footer"
-                className="md:col-span-6 flex flex-col items-start md:items-end space-y-2 text-base sm:text-lg text-[#a1a1aa]"
+                className="md:col-span-6 flex flex-col items-start md:items-end space-y-2 text-base sm:text-lg text-muted-foreground"
               >
                 <a
                   href="#home"
-                  className="hover:text-[#f4f4f5] transition-colors"
+                  className="hover:text-foreground transition-colors"
                 >
                   Index
                 </a>
                 <a
                   href="#about"
-                  className="hover:text-[#f4f4f5] transition-colors"
+                  className="hover:text-foreground transition-colors"
                 >
                   Manifesto
                 </a>
                 <a
                   href="#journey"
-                  className="hover:text-[#f4f4f5] transition-colors"
+                  className="hover:text-foreground transition-colors"
                 >
                   Journey
                 </a>
                 <a
                   href="#work"
-                  className="hover:text-[#f4f4f5] transition-colors"
+                  className="hover:text-foreground transition-colors"
                 >
                   Work
                 </a>
                 <a
                   href="#specs"
-                  className="hover:text-[#f4f4f5] transition-colors"
+                  className="hover:text-foreground transition-colors"
                 >
                   Specs
                 </a>
                 <Link
                   href="/archive"
-                  className="hover:text-[#f4f4f5] transition-colors"
+                  className="hover:text-foreground transition-colors"
                 >
                   Archive
                 </Link>
@@ -1200,29 +1204,29 @@ export function PortfolioApp() {
             {/* Framed CTA Card with 4-Dot Side Rail */}
             <div
               data-reveal
-              className="relative rounded-2xl border border-white/15 bg-[#141417] p-6 sm:p-10 lg:p-12"
+              className="relative rounded-2xl border border-white/15 bg-surface p-6 sm:p-10 lg:p-12"
             >
               <div
                 aria-hidden="true"
-                className="hidden sm:flex flex-col gap-1.5 px-1.5 py-2.5 rounded-full border border-white/15 bg-[#111113] absolute -left-3 top-1/2 -translate-y-1/2"
+                className="hidden sm:flex flex-col gap-1.5 px-1.5 py-2.5 rounded-full border border-white/15 bg-background absolute -left-3 top-1/2 -translate-y-1/2"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#EC6426]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#71717a]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#71717a]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#71717a]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-accent-orange" />
+                <span className="w-1.5 h-1.5 rounded-full bg-subtle-foreground" />
+                <span className="w-1.5 h-1.5 rounded-full bg-subtle-foreground" />
+                <span className="w-1.5 h-1.5 rounded-full bg-subtle-foreground" />
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
                 <div className="lg:col-span-7">
-                  <div className="font-mono text-xs text-[#71717a]">
+                  <div className="font-mono text-xs text-subtle-foreground">
                     Work inquiries &amp; collaboration
                   </div>
                   <h2 className="font-display mt-3 text-4xl sm:text-6xl tracking-[-0.035em] leading-[1.02]">
-                    <span className="text-[#f4f4f5]">Hiring, or have</span>
+                    <span className="text-foreground">Hiring, or have</span>
                     <br />
-                    <span className="text-[#71717a] italic">a project in mind?</span>
+                    <span className="text-subtle-foreground italic">a project in mind?</span>
                   </h2>
-                  <p className="mt-4 text-sm sm:text-base text-[#a1a1aa] max-w-md leading-relaxed">
+                  <p className="mt-4 text-sm sm:text-base text-muted-foreground max-w-md leading-relaxed">
                     Looking for a full-stack engineer to build web platforms,
                     REST APIs, or product interfaces? Grab my CV or drop me a
                     line.
@@ -1230,16 +1234,16 @@ export function PortfolioApp() {
 
                   <PrimaryCtas className="mt-6" />
 
-                  <div className="mt-6 pt-5 border-t border-white/[0.08] flex flex-wrap items-center gap-6 text-sm text-[#d4d4d8]">
+                  <div className="mt-6 pt-5 border-t border-white/[0.08] flex flex-wrap items-center gap-6 text-sm text-foreground-dim">
                     <a
                       href={PROFILE.github}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 hover:text-white transition-colors"
                     >
-                      <GithubIcon className="w-4 h-4 text-[#a1a1aa]" />
+                      <GithubIcon className="w-4 h-4 text-muted-foreground" />
                       <span>GitHub</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
+                      <ArrowUpRight className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
                     </a>
                     <a
                       href={PROFILE.linkedin}
@@ -1247,58 +1251,58 @@ export function PortfolioApp() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 hover:text-white transition-colors"
                     >
-                      <LinkedinIcon className="w-4 h-4 text-[#a1a1aa]" />
+                      <LinkedinIcon className="w-4 h-4 text-muted-foreground" />
                       <span>LinkedIn</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
+                      <ArrowUpRight className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
                     </a>
                     <Link
                       href="/archive"
                       className="inline-flex items-center gap-2 hover:text-white transition-colors"
                     >
-                      <FileText className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
+                      <FileText className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
                       <span>Archive</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
+                      <ArrowUpRight className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
                     </Link>
                   </div>
                 </div>
 
                 <div className="lg:col-span-5 lg:text-right space-y-6">
                   <div>
-                    <div className="font-mono text-xs text-[#71717a] mb-1">
+                    <div className="font-mono text-xs text-subtle-foreground mb-1">
                       Direct line
                     </div>
                     <button
                       type="button"
                       onClick={() => copyValue(PROFILE.phone, "phone")}
-                      className="inline-flex items-center gap-2.5 font-mono text-lg sm:text-2xl font-medium tabular-nums text-[#f4f4f5] hover:text-[#E4A5CA] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2.5 font-mono text-lg sm:text-2xl font-medium tabular-nums text-foreground hover:text-accent-pink transition-colors cursor-pointer"
                     >
                       <span>
                         {copiedKey === "phone" ? "Copied" : PROFILE.phone}
                       </span>
                       {copiedKey === "phone" ? (
-                        <Check className="w-4 h-4 text-[#4cc38a]" strokeWidth={1.5} />
+                        <Check className="w-4 h-4 text-success" strokeWidth={1.5} />
                       ) : (
-                        <Copy className="w-4 h-4 text-[#a1a1aa]" strokeWidth={1.5} />
+                        <Copy className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
                       )}
                     </button>
                   </div>
 
                   <div>
-                    <div className="font-mono text-xs text-[#71717a] mb-1">
+                    <div className="font-mono text-xs text-subtle-foreground mb-1">
                       Email address
                     </div>
                     <button
                       type="button"
                       onClick={() => copyValue(PROFILE.email, "email")}
-                      className="inline-flex items-center gap-2.5 text-lg sm:text-2xl font-medium text-[#f4f4f5] underline decoration-[#E4A5CA] decoration-2 underline-offset-[6px] hover:text-[#E4A5CA] transition-colors break-all cursor-pointer text-left lg:text-right"
+                      className="inline-flex items-center gap-2.5 text-lg sm:text-2xl font-medium text-foreground underline decoration-accent-pink decoration-2 underline-offset-[6px] hover:text-accent-pink transition-colors break-all cursor-pointer text-left lg:text-right"
                     >
                       <span>
                         {copiedKey === "email" ? "Copied" : PROFILE.email}
                       </span>
                       {copiedKey === "email" ? (
-                        <Check className="w-4 h-4 text-[#4cc38a] shrink-0" strokeWidth={1.5} />
+                        <Check className="w-4 h-4 text-success shrink-0" strokeWidth={1.5} />
                       ) : (
-                        <Copy className="w-4 h-4 text-[#a1a1aa] shrink-0" strokeWidth={1.5} />
+                        <Copy className="w-4 h-4 text-muted-foreground shrink-0" strokeWidth={1.5} />
                       )}
                     </button>
                   </div>
@@ -1306,7 +1310,7 @@ export function PortfolioApp() {
               </div>
             </div>
 
-            <div className="mt-12 text-center font-mono text-xs text-[#71717a]">
+            <div className="mt-12 text-center font-mono text-xs text-subtle-foreground">
               © 2026 {PROFILE.fullName} · {PROFILE.brand}
             </div>
           </div>

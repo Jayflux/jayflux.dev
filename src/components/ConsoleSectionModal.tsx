@@ -43,28 +43,28 @@ const SECTION_META: Record<
     title: "Selected Work",
     subtitle:
       "Production web applications, macOS tools, and data-intensive products built from Figma prototypes to PostgreSQL.",
-    accent: "#EC6426",
+    accent: "var(--accent-orange)",
   },
   about: {
     kicker: "02 / ABOUT ME",
     title: "About Muhamad Najwan",
     subtitle:
       "Final-year Informatics undergraduate at UPN \"Veteran\" Jakarta (GPA 3.90/4.00) shipping end-to-end systems.",
-    accent: "#F8A91F",
+    accent: "var(--gold)",
   },
   process: {
     kicker: "03 / MY PROCESS",
     title: "From Architecture to Ship",
     subtitle:
       "Structured engineering workflow grounded in PRD/ERD clarity, responsive UI craft, and atomic database integrity.",
-    accent: "#FDE3CF",
+    accent: "var(--terminal-cream)",
   },
   services: {
     kicker: "04 / WHAT I DO",
     title: "Capabilities & Stack",
     subtitle:
       "Full-stack product engineering, backend API architecture, UI/UX translation, and workflow automation.",
-    accent: "#72AC43",
+    accent: "var(--accent-green)",
   },
 };
 
@@ -216,12 +216,12 @@ export function ConsoleSectionModal({
       <div
         ref={dialogRef}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-4xl max-h-[88vh] overflow-y-auto rounded-2xl border border-white/12 bg-[#161619] text-[#f4f4f5] shadow-2xl"
+        className="w-full max-w-4xl max-h-[88vh] overflow-y-auto rounded-2xl border border-white/12 bg-surface-2 text-foreground shadow-2xl"
       >
         {/* Sticky Header */}
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 px-5 sm:px-7 py-5 border-b border-white/10 bg-[#161619]/95 backdrop-blur-md">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 px-5 sm:px-7 py-5 border-b border-white/10 bg-surface-2/95 backdrop-blur-md">
           <div>
-            <div className="flex items-center gap-2 font-mono text-xs tracking-wider text-[#a1a1aa]">
+            <div className="flex items-center gap-2 font-mono text-xs tracking-wider text-muted-foreground">
               <span
                 className="inline-block w-2 h-2 rounded-full"
                 style={{ backgroundColor: meta.accent }}
@@ -234,7 +234,7 @@ export function ConsoleSectionModal({
             >
               {meta.title}
             </h2>
-            <p className="mt-1 text-sm text-[#a1a1aa] max-w-2xl">
+            <p className="mt-1 text-sm text-muted-foreground max-w-2xl">
               {meta.subtitle}
             </p>
           </div>
@@ -244,7 +244,7 @@ export function ConsoleSectionModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/12 bg-[#1e1e22] text-xs font-mono text-[#d4d4d8] hover:text-white hover:border-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] cursor-pointer shrink-0 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/12 bg-secondary text-xs font-mono text-foreground-dim hover:text-white hover:border-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer shrink-0 transition-colors"
           >
             <span>Close</span>
             <X className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -263,14 +263,14 @@ export function ConsoleSectionModal({
                   return (
                     <article
                       key={proj.id}
-                      className="rounded-xl border border-white/10 bg-[#111113] overflow-hidden flex flex-col justify-between hover:border-white/20 transition-colors"
+                      className="rounded-xl border border-white/10 bg-background overflow-hidden flex flex-col justify-between hover:border-white/20 transition-colors"
                     >
                       {thumbSrc && (
                         <button
                           type="button"
                           onClick={() => onSelectProject(proj)}
                           aria-label={`Preview ${proj.title}`}
-                          className="relative w-full aspect-[16/10] border-b border-white/10 bg-[#18181b] overflow-hidden cursor-pointer group/thumb text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F8A91F]"
+                          className="relative w-full aspect-[16/10] border-b border-white/10 bg-card overflow-hidden cursor-pointer group/thumb text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold"
                         >
                           <img
                             src={thumbSrc}
@@ -279,7 +279,7 @@ export function ConsoleSectionModal({
                           />
                           {proj.videoSrc ? (
                             <span className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover/thumb:bg-black/45 transition-colors">
-                              <span className="w-10 h-10 rounded-lg bg-white text-[#111113] flex items-center justify-center">
+                              <span className="w-10 h-10 rounded-lg bg-white text-background flex items-center justify-center">
                                 <Play
                                   className="w-4 h-4 fill-current ml-0.5"
                                   strokeWidth={1.5}
@@ -287,7 +287,7 @@ export function ConsoleSectionModal({
                               </span>
                             </span>
                           ) : (
-                            <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-[#111113]/90 border border-white/15 font-mono text-[11px] text-white opacity-0 group-hover/thumb:opacity-100 transition-opacity">
+                            <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-background/90 border border-white/15 font-mono text-[11px] text-white opacity-0 group-hover/thumb:opacity-100 transition-opacity">
                               View preview
                             </span>
                           )}
@@ -296,14 +296,14 @@ export function ConsoleSectionModal({
 
                       <div className="p-5 flex-1 flex flex-col justify-between">
                         <div>
-                          <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#a1a1aa]">
+                          <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
                             <span>{proj.category}</span>
                             <span>{proj.period}</span>
                           </div>
                           <h3 className="mt-1.5 text-base font-semibold text-white">
                             {proj.title}
                           </h3>
-                          <p className="mt-2 text-sm text-[#a1a1aa] leading-relaxed line-clamp-3">
+                          <p className="mt-2 text-sm text-muted-foreground leading-relaxed line-clamp-3">
                             {proj.description}
                           </p>
                         </div>
@@ -313,7 +313,7 @@ export function ConsoleSectionModal({
                             {proj.tags.map((tag) => (
                               <span
                                 key={tag}
-                                className="px-2 py-0.5 rounded-md border border-white/10 bg-[#18181b] font-mono text-[11px] text-[#d4d4d8]"
+                                className="px-2 py-0.5 rounded-md border border-white/10 bg-card font-mono text-[11px] text-foreground-dim"
                               >
                                 {tag}
                               </span>
@@ -323,7 +323,7 @@ export function ConsoleSectionModal({
                             <button
                               type="button"
                               onClick={() => onSelectProject(proj)}
-                              className="text-[#E4A5CA] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded cursor-pointer"
+                              className="text-accent-pink hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded cursor-pointer"
                             >
                               {proj.videoSrc
                                 ? "Watch & details"
@@ -340,7 +340,7 @@ export function ConsoleSectionModal({
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   aria-label={`Open ${proj.title}`}
-                                  className="p-1.5 rounded-md border border-white/10 hover:bg-[#1e1e22] text-[#a1a1aa] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] transition-colors"
+                                  className="p-1.5 rounded-md border border-white/10 hover:bg-secondary text-muted-foreground hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gold transition-colors"
                                 >
                                   <ArrowUpRight
                                     className="w-3.5 h-3.5"
@@ -357,11 +357,11 @@ export function ConsoleSectionModal({
                 })}
               </div>
 
-              <div className="pt-2 flex items-center justify-between border-t border-white/10 text-xs font-mono text-[#a1a1aa]">
+              <div className="pt-2 flex items-center justify-between border-t border-white/10 text-xs font-mono text-muted-foreground">
                 <span>{PROJECTS.length} documented projects</span>
                 <Link
                   href="/archive"
-                  className="inline-flex items-center gap-1.5 text-[#F8A91F] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] rounded"
+                  className="inline-flex items-center gap-1.5 text-gold hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
                 >
                   <span>Open full /archive index</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -376,13 +376,13 @@ export function ConsoleSectionModal({
                 <h3 className="text-lg font-semibold text-white">
                   {PROFILE.aboutHeadline}
                 </h3>
-                <p className="text-sm text-[#d4d4d8] leading-relaxed">
+                <p className="text-sm text-foreground-dim leading-relaxed">
                   {PROFILE.aboutNarrative}
                 </p>
-                <p className="text-sm text-[#a1a1aa] leading-relaxed">
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   {PROFILE.aboutNarrativeSecondary}
                 </p>
-                <blockquote className="border-l-2 border-[#F8A91F]/60 pl-4 font-mono text-xs text-[#FDE3CF]">
+                <blockquote className="border-l-2 border-gold/60 pl-4 font-mono text-xs text-cream">
                   {PROFILE.aboutQuote}
                 </blockquote>
                 <div>
@@ -390,7 +390,7 @@ export function ConsoleSectionModal({
                     href={PROFILE.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-xs text-[#a1a1aa] hover:text-white transition-colors"
+                    className="font-mono text-xs text-muted-foreground hover:text-white transition-colors"
                   >
                     {PROFILE.handle} · {PROFILE.location}
                   </a>
@@ -401,35 +401,35 @@ export function ConsoleSectionModal({
                 {PROFILE.stats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-xl border border-white/10 bg-[#111113] p-4"
+                    className="rounded-xl border border-white/10 bg-background p-4"
                   >
                     <div className="text-2xl font-semibold font-mono tabular-nums text-white">
                       {stat.value}
                     </div>
-                    <div className="mt-1 font-mono text-xs text-[#a1a1aa]">
+                    <div className="mt-1 font-mono text-xs text-muted-foreground">
                       {stat.label}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-[#111113] p-5">
+              <div className="rounded-xl border border-white/10 bg-background p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-2 font-mono text-xs text-[#F8A91F]">
+                  <div className="inline-flex items-center gap-2 font-mono text-xs text-gold">
                     <GraduationCap className="w-4 h-4" />
                     <span>{EDUCATION.institution}</span>
                   </div>
-                  <span className="font-mono text-xs text-[#a1a1aa]">
+                  <span className="font-mono text-xs text-muted-foreground">
                     {EDUCATION.period} · GPA {EDUCATION.gpa}
                   </span>
                 </div>
-                <p className="mt-2.5 text-sm text-[#a1a1aa] leading-relaxed">
+                <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">
                   {EDUCATION.summary}
                 </p>
               </div>
 
               <div>
-                <div className="font-mono text-xs text-[#a1a1aa] mb-3">
+                <div className="font-mono text-xs text-muted-foreground mb-3">
                   Awards, Scholarships &amp; Certifications
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -443,10 +443,10 @@ export function ConsoleSectionModal({
                     return (
                       <div
                         key={cred.id}
-                        className="rounded-xl border border-white/10 bg-[#111113] p-4"
+                        className="rounded-xl border border-white/10 bg-background p-4"
                       >
-                        <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#a1a1aa]">
-                          <span className="inline-flex items-center gap-1.5 text-[#E4A5CA]">
+                        <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
+                          <span className="inline-flex items-center gap-1.5 text-accent-pink">
                             <Icon className="w-3.5 h-3.5" />
                             {cred.type}
                           </span>
@@ -455,7 +455,7 @@ export function ConsoleSectionModal({
                         <div className="mt-1.5 text-sm font-medium text-white">
                           {cred.title}
                         </div>
-                        <div className="mt-0.5 font-mono text-[11px] text-[#a1a1aa]">
+                        <div className="mt-0.5 font-mono text-[11px] text-muted-foreground">
                           {cred.issuer}
                         </div>
                       </div>
@@ -466,11 +466,11 @@ export function ConsoleSectionModal({
 
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="font-mono text-xs text-[#a1a1aa]">
+                  <span className="font-mono text-xs text-muted-foreground">
                     Recent GitHub &amp; Engineering Activity ({PROFILE.handle})
                   </span>
                   {githubData && (
-                    <span className="font-mono text-[11px] px-2 py-0.5 rounded border border-white/10 bg-[#111113] text-[#a1a1aa]">
+                    <span className="font-mono text-[11px] px-2 py-0.5 rounded border border-white/10 bg-background text-muted-foreground">
                       {githubData.source === "github-graphql"
                         ? `${githubData.totalContributions ?? 0} contributions`
                         : githubData.source === "github-rest"
@@ -492,13 +492,13 @@ export function ConsoleSectionModal({
                       }
                       className="py-2.5 flex items-center justify-between gap-3 text-xs hover:bg-white/[0.03] px-2 -mx-2 rounded transition-colors"
                     >
-                      <span className="truncate text-[#e4e4e7]">
-                        <span className="font-mono text-[#F8A91F] mr-2">
+                      <span className="truncate text-foreground-soft">
+                        <span className="font-mono text-gold mr-2">
                           {item.action}
                         </span>
                         {item.target}
                       </span>
-                      <span className="font-mono text-[#a1a1aa] shrink-0">
+                      <span className="font-mono text-muted-foreground shrink-0">
                         {item.time}
                       </span>
                     </a>
@@ -514,15 +514,15 @@ export function ConsoleSectionModal({
                 {PROCESS_STEPS.map((item) => (
                   <div
                     key={item.step}
-                    className="rounded-xl border border-white/10 bg-[#111113] p-5"
+                    className="rounded-xl border border-white/10 bg-background p-5"
                   >
-                    <div className="font-mono text-xs text-[#F8A91F]">
+                    <div className="font-mono text-xs text-gold">
                       Phase {item.step}
                     </div>
                     <h3 className="mt-1.5 text-base font-semibold text-white">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm text-[#a1a1aa] leading-relaxed">
+                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                       {item.detail}
                     </p>
                   </div>
@@ -530,30 +530,30 @@ export function ConsoleSectionModal({
               </div>
 
               <div>
-                <div className="font-mono text-xs text-[#a1a1aa] mb-3">
+                <div className="font-mono text-xs text-muted-foreground mb-3">
                   Engineering Experience
                 </div>
                 <div className="space-y-3">
                   {EXPERIENCES.map((exp) => (
                     <div
                       key={exp.id}
-                      className="rounded-xl border border-white/10 bg-[#111113] p-5"
+                      className="rounded-xl border border-white/10 bg-background p-5"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#a1a1aa]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
                         <span className="inline-flex items-center gap-1.5 text-white">
-                          <Briefcase className="w-3.5 h-3.5 text-[#EC6426]" />
+                          <Briefcase className="w-3.5 h-3.5 text-accent-orange" />
                           {exp.role} · {exp.organization}
                         </span>
                         <span>{exp.period}</span>
                       </div>
-                      <p className="mt-2 text-sm text-[#a1a1aa] leading-relaxed">
+                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                         {exp.summary}
                       </p>
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {exp.tech.map((t) => (
                           <span
                             key={t}
-                            className="px-2 py-0.5 rounded border border-white/10 bg-[#18181b] font-mono text-[11px] text-[#d4d4d8]"
+                            className="px-2 py-0.5 rounded border border-white/10 bg-card font-mono text-[11px] text-foreground-dim"
                           >
                             {t}
                           </span>
@@ -565,16 +565,16 @@ export function ConsoleSectionModal({
               </div>
 
               <div>
-                <div className="font-mono text-xs text-[#a1a1aa] mb-3">
+                <div className="font-mono text-xs text-muted-foreground mb-3">
                   Milestone Timeline
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {JOURNEY_MILESTONES.map((m) => (
                     <div
                       key={m.id}
-                      className="rounded-lg border border-white/10 bg-[#111113] p-3.5"
+                      className="rounded-lg border border-white/10 bg-background p-3.5"
                     >
-                      <div className="flex items-center gap-2 font-mono text-[11px] text-[#a1a1aa]">
+                      <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
                         <span
                           className="w-2 h-2 rounded-full"
                           style={{ backgroundColor: m.color }}
@@ -584,7 +584,7 @@ export function ConsoleSectionModal({
                       <div className="mt-1 text-sm font-medium text-white">
                         {m.title}
                       </div>
-                      <div className="mt-0.5 text-xs text-[#a1a1aa]">
+                      <div className="mt-0.5 text-xs text-muted-foreground">
                         {m.subtitle}
                       </div>
                     </div>
@@ -602,15 +602,15 @@ export function ConsoleSectionModal({
                   return (
                     <div
                       key={cap.title}
-                      className="rounded-xl border border-white/10 bg-[#111113] p-5"
+                      className="rounded-xl border border-white/10 bg-background p-5"
                     >
-                      <div className="w-9 h-9 rounded-lg border border-white/10 bg-[#18181b] flex items-center justify-center mb-3.5 text-[#72AC43]">
+                      <div className="w-9 h-9 rounded-lg border border-white/10 bg-card flex items-center justify-center mb-3.5 text-accent-green">
                         <Icon className="w-4 h-4" strokeWidth={1.6} />
                       </div>
                       <h3 className="text-base font-semibold text-white">
                         {cap.title}
                       </h3>
-                      <p className="mt-1.5 text-sm text-[#a1a1aa] leading-relaxed">
+                      <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
                         {cap.description}
                       </p>
                     </div>
@@ -619,7 +619,7 @@ export function ConsoleSectionModal({
               </div>
 
               <div>
-                <div className="font-mono text-xs text-[#a1a1aa] mb-3 inline-flex items-center gap-1.5">
+                <div className="font-mono text-xs text-muted-foreground mb-3 inline-flex items-center gap-1.5">
                   <Layers className="w-3.5 h-3.5" />
                   <span>Technical Stack</span>
                 </div>
@@ -627,7 +627,7 @@ export function ConsoleSectionModal({
                   {FOCUS_AREAS.map((area) => (
                     <div
                       key={area.title}
-                      className="rounded-xl border border-white/10 bg-[#111113] p-4"
+                      className="rounded-xl border border-white/10 bg-background p-4"
                     >
                       <div className="text-sm font-medium text-white mb-2.5">
                         {area.title}
@@ -636,7 +636,7 @@ export function ConsoleSectionModal({
                         {area.skills.map((skill) => (
                           <span
                             key={skill}
-                            className="px-2 py-0.5 rounded border border-white/10 bg-[#18181b] font-mono text-[11px] text-[#d4d4d8]"
+                            className="px-2 py-0.5 rounded border border-white/10 bg-card font-mono text-[11px] text-foreground-dim"
                           >
                             {skill}
                           </span>
@@ -648,19 +648,19 @@ export function ConsoleSectionModal({
               </div>
 
               <div>
-                <div className="font-mono text-xs text-[#a1a1aa] mb-3">
+                <div className="font-mono text-xs text-muted-foreground mb-3">
                   Current Focus
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {NOW_ITEMS.map((item) => (
                     <div
                       key={item.label}
-                      className="rounded-xl border border-white/10 bg-[#111113] p-4"
+                      className="rounded-xl border border-white/10 bg-background p-4"
                     >
-                      <div className="font-mono text-[11px] uppercase tracking-wider text-[#E4A5CA]">
+                      <div className="font-mono text-[11px] uppercase tracking-wider text-accent-pink">
                         {item.label}
                       </div>
-                      <div className="mt-1 text-sm text-[#e4e4e7]">
+                      <div className="mt-1 text-sm text-foreground-soft">
                         {item.title}
                       </div>
                     </div>

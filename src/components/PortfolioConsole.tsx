@@ -381,7 +381,7 @@ export function PortfolioConsole({
           }}
           className="absolute flex flex-col justify-between px-[2.4cqw] py-[1.4cqw] overflow-hidden pointer-events-none"
         >
-          <div className="flex items-center justify-between text-[1.08cqw] tracking-[0.14em] uppercase text-[#F8A91F]/90">
+          <div className="flex items-center justify-between text-[1.08cqw] tracking-[0.14em] uppercase text-gold/90">
             <span>{cleanName.toUpperCase()} / CREATIVE INDEX</span>
             <span className="tabular-nums">
               {isTyping ? "TYPING" : "READY"}
@@ -390,7 +390,7 @@ export function PortfolioConsole({
 
           <div
             aria-label={targetTitle}
-            className="font-bold text-[#FDE3CF] leading-[1.1] tracking-tight truncate"
+            className="font-bold text-cream leading-[1.1] tracking-tight truncate"
             style={{
               fontSize: "3.35cqw",
               textShadow: "0 0 10px rgba(253, 227, 207, 0.2)",
@@ -399,7 +399,7 @@ export function PortfolioConsole({
             <span>{shownTitle}</span>
             <span
               aria-hidden="true"
-              className={`inline-block align-baseline ml-[0.25cqw] w-[0.5cqw] h-[2.75cqw] bg-[#F8A91F] ${
+              className={`inline-block align-baseline ml-[0.25cqw] w-[0.5cqw] h-[2.75cqw] bg-gold ${
                 reducedMotion ? "" : "console-caret-blink"
               }`}
             />
@@ -433,7 +433,7 @@ export function PortfolioConsole({
           };
 
           const commonClasses =
-            "group/key absolute cursor-pointer rounded-[1.1cqw] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8A91F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111113]";
+            "group/key absolute cursor-pointer rounded-[1.1cqw] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
           const innerKeycap = (
             <>

@@ -41,7 +41,7 @@ export function SasukeAsciiLogo({
     <div
       role="img"
       aria-label={`${PROFILE.fullName} — Sasuke ASCII Logo`}
-      className={`flex items-center justify-center rounded-xl border border-white/10 bg-[#161619] text-[#f4f4f5] select-none overflow-hidden ${className}`}
+      className={`flex items-center justify-center rounded-xl border border-white/10 bg-surface-2 text-foreground select-none overflow-hidden ${className}`}
     >
       <pre
         aria-hidden="true"

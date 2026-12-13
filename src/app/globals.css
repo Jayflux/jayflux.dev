@@ -30,6 +30,19 @@
   --accent-amber: #f8a91f;
   --terminal-cream: #fde3cf;
   --semantic-green: #4cc38a;
+
+  /* Text steps on graphite, brightest to faintest */
+  --foreground-soft: #e4e4e7;
+  --foreground-dim: #d4d4d8;
+  --subtle-foreground: #71717a;
+  --faint-foreground: #52525b;
+
+  /* Surfaces, darkest to lightest: background → surface → surface-2 → card → secondary */
+  --surface: #141417;
+  --surface-2: #161619;
+
+  /* Accent roles: pink = highlight/metadata, orange = brand mark, gold = focus */
+  --accent-green: #72ac43;
 }
 
 .dark {
@@ -80,6 +93,17 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-foreground-soft: var(--foreground-soft);
+  --color-foreground-dim: var(--foreground-dim);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-faint-foreground: var(--faint-foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-accent-pink: var(--accent-pink);
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-green: var(--accent-green);
+  --color-cream: var(--terminal-cream);
+  --color-success: var(--semantic-green);
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
   --color-destructive: var(--destructive);
@@ -119,8 +143,8 @@
   z-index: 100;
   padding: 8px 12px;
   border-radius: 6px;
-  background: #f4f4f5;
-  color: #111113;
+  background: var(--foreground);
+  color: var(--background);
   font-size: 0.875rem;
   font-weight: 500;
 }
