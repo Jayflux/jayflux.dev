@@ -530,12 +530,6 @@ export const PROJECTS: ProjectItem[] = [
     videoPoster: "/projects/creators-poster.png",
     videoLabel: "Pitch reel",
     videoUrl: "https://www.instagram.com/reel/DQUeqOPEgP_/",
-    screenshots: [
-      {
-        src: "/projects/creators-poster.png",
-        caption: "CREATORS — EBIFEST 2025 Pitch & Product Showcase Reel",
-      },
-    ],
   },
   {
     id: "hamilton-hare-payout",
