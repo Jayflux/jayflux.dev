@@ -483,8 +483,8 @@ export const PROJECTS: ProjectItem[] = [
     title: "Juki Fish Farm",
     category: "Agri-Tech Web Storefront",
     period: "2026 · UPNVJ Aksara Peduli",
-    role: "Full-stack developer · team of 2",
-    status: "Live",
+    role: "Lead developer · client project",
+    status: "Shipped",
     description:
       "Live stock, pricing, and direct WhatsApp ordering storefront for red tilapia aquaculture in Meruyung, Depok (10 ponds on ~2,000 m²), built with UPNVJ Aksara Peduli.",
     highlights: [
