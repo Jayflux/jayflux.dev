@@ -460,7 +460,8 @@ export const PROJECTS: ProjectItem[] = [
     title: "Use Me — macOS Screen Time Suite",
     category: "macOS Native App",
     period: "2026 · v1.0.0",
-    status: "Open source",
+    role: "Solo developer",
+    status: "Live",
     description:
       "Battery-friendly native macOS Sonoma & Sequoia Menu Bar companion and interactive desktop widget app for tracking app usage, Pomodoro deep work, and productivity trends.",
     highlights: [
@@ -482,10 +483,12 @@ export const PROJECTS: ProjectItem[] = [
     title: "Juki Fish Farm",
     category: "Agri-Tech Web Storefront",
     period: "2026 · UPNVJ Aksara Peduli",
+    role: "Full-stack developer · team of 2",
     status: "Live",
     description:
       "Live stock, pricing, and direct WhatsApp ordering storefront for red tilapia aquaculture in Meruyung, Depok (10 ponds on ~2,000 m²), built with UPNVJ Aksara Peduli.",
     highlights: [
+      "My part: PRD & architecture docs, public pages, partner auth, stock & price management, article editor, site settings, and product photo uploads.",
       "Real-time seller-updated tilapia stock (`1.000 kg`), unit price (`Rp35.000/kg`), and tiered bulk package pricing.",
       "Multi-page navigation (`Beranda`, `Produk`, `Artikel`, `Profil`, `Kontak`) with Google Maps & pre-filled WhatsApp checkout.",
       "Educational articles on pond aeration, fish health, and fresh tilapia selection.",
@@ -503,6 +506,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Quriosity — Conversation Card Games",
     category: "Interactive Web Game",
     period: "2026 · 13 Decks",
+    role: "Solo developer",
     status: "Live",
     description:
       "Zero-login conversation card game for couples, friends, and late-night hangouts featuring an animated WebGL shader backdrop, bilingual ID/EN support, and online room codes.",
