@@ -47,7 +47,7 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     baseColor: "#AD4017",
     inkColor: "#66271B",
     screenTitle: "Selected Work",
-    screenDesc: "Production web systems, Next.js 16 & PostgreSQL.",
+    screenDesc: "Production web systems, Next.js 16 & PostgreSQL",
     targetSection: "work",
   },
   {
@@ -63,7 +63,7 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     baseColor: "#BC7512",
     inkColor: "#66271B",
     screenTitle: "About Me",
-    screenDesc: "Informatics @ UPNVJ (3.90 GPA) · Full-Stack Engineer.",
+    screenDesc: "Informatics @ UPNVJ (3.90 GPA) · Full-stack engineer",
     targetSection: "about",
   },
   {
@@ -79,7 +79,7 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     baseColor: "#CAA58A",
     inkColor: "#66271B",
     screenTitle: "My Journey",
-    screenDesc: "Work experience, internships & leadership timeline.",
+    screenDesc: "Work experience, internships & leadership timeline",
     targetSection: "journey",
   },
   {
@@ -95,7 +95,7 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     baseColor: "#193A23",
     inkColor: "#FDE3CF",
     screenTitle: "Specs & Stack",
-    screenDesc: "Core palette, typography, credentials & GitHub live.",
+    screenDesc: "Capabilities, full tech stack, credentials & GitHub",
     targetSection: "specs",
   },
   {
@@ -111,7 +111,7 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     baseColor: "#487A26",
     inkColor: "#66271B",
     screenTitle: "Explore",
-    screenDesc: "TikTok Analytics, UseMe macOS, Juki Fish Farm & more.",
+    screenDesc: "TikTok Analytics, Use Me macOS, Juki Fish Farm & more",
     targetSection: "work",
   },
   // Lower row (5 smaller switches: O L I O ★ + long LET'S TALK bar)
@@ -128,7 +128,7 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     baseColor: "#B76F9B",
     inkColor: "#66271B",
     screenTitle: "Manifesto",
-    screenDesc: "EBIFEST 3rd Place, GenBi Awardee & CircleAnakUPN.",
+    screenDesc: "EBIFEST 3rd Place, GenBi Awardee & CircleAnakUPN",
     targetSection: "about",
   },
   {
@@ -144,7 +144,7 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     baseColor: "#40150E",
     inkColor: "#FDE3CF",
     screenTitle: "Experience",
-    screenDesc: "TikTok Analytics, Kimia Farma & CircleAnakUPN.",
+    screenDesc: "TikTok Analytics, Kimia Farma & CircleAnakUPN",
     targetSection: "journey",
   },
   {
@@ -160,7 +160,7 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     baseColor: "#AD4017",
     inkColor: "#66271B",
     screenTitle: "Core Stack",
-    screenDesc: "Type safety, query optimization & zero-discrepancy math.",
+    screenDesc: "Type safety, query optimization & zero-discrepancy math",
     targetSection: "specs",
   },
   {
@@ -176,7 +176,7 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     baseColor: "#BC7512",
     inkColor: "#66271B",
     screenTitle: "Say Hello",
-    screenDesc: "Open to full-stack engineering roles & collaborations.",
+    screenDesc: "Open to full-stack engineering roles & collaborations",
     targetSection: "contact",
     isContact: true,
   },
@@ -193,7 +193,7 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     baseColor: "#B76F9B",
     inkColor: "#66271B",
     screenTitle: "Explore my portfolio",
-    screenDesc: "Open selected case studies & production deployments.",
+    screenDesc: "Open selected case studies & production deployments",
     targetSection: "work",
   },
   {
@@ -209,14 +209,15 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     baseColor: "#101010",
     inkColor: "#FFFFFF",
     screenTitle: "Let's Talk",
-    screenDesc: "muhamadnajwan20@gmail.com · Start a conversation.",
+    screenDesc: "muhamadnajwan20@gmail.com · Start a conversation",
     targetSection: "contact",
     isContact: true,
     isWide: true,
   },
 ];
 
-const DEFAULT_SCREEN_DESC = "A curious mind. A world of possibilities.";
+const DEFAULT_SCREEN_DESC =
+  "Full-stack web systems, REST APIs & native macOS apps";
 
 export function PortfolioConsole({
   displayName,
@@ -367,15 +368,15 @@ export function PortfolioConsole({
         className="relative w-full aspect-[1536/1024]"
         style={{ containerType: "inline-size" }}
       >
-        {/* High-Resolution Device Reference Artwork */}
+        {/* High-Resolution Device Reference Artwork (transparent cutout) */}
         <img
           src="/device-reference.png"
           alt="Interactive Portfolio Console hardware"
           draggable={false}
-          className="w-full h-full object-contain pointer-events-none console-device-mask"
+          className="w-full h-full object-contain pointer-events-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
         />
 
-        {/* Lid Terminal Display (PDF Page 7 exact coordinates) */}
+        {/* Lid Terminal Display */}
         <div
           style={{
             left: "21.8%",
@@ -383,40 +384,39 @@ export function PortfolioConsole({
             width: "56.9%",
             height: "15.3%",
             transform: "rotate(-3deg) skewX(5deg)",
-            fontFamily: '"Courier New", Courier, monospace',
+            fontFamily: "var(--font-mono)",
           }}
           className="absolute flex flex-col justify-between px-[2.4cqw] py-[1.4cqw] overflow-hidden pointer-events-none"
         >
-          <div className="flex items-center justify-between text-[1.08cqw] tracking-[0.14em] uppercase text-gold/90">
-            <span>{cleanName.toUpperCase()} / CREATIVE INDEX</span>
+          <div className="flex items-center justify-between text-[1.08cqw] tracking-[0.04em] text-gold/90">
+            <span>{cleanName} / Creative index</span>
             <span className="tabular-nums">
-              {isTyping ? "TYPING" : "READY"}
+              {isTyping ? "Typing" : "Ready"}
             </span>
           </div>
 
           <div
             aria-label={targetTitle}
-            className="font-bold text-cream leading-[1.1] tracking-tight truncate"
+            className="font-semibold text-cream leading-[1.1] tracking-tight truncate"
             style={{
-              fontSize: "3.35cqw",
-              textShadow: "0 0 10px rgba(253, 227, 207, 0.2)",
+              fontSize: "3.2cqw",
             }}
           >
             <span>{shownTitle}</span>
             <span
               aria-hidden="true"
-              className={`inline-block align-baseline ml-[0.25cqw] w-[0.5cqw] h-[2.75cqw] bg-gold ${
+              className={`inline-block align-baseline ml-[0.25cqw] w-[0.48cqw] h-[2.6cqw] bg-gold ${
                 reducedMotion ? "" : "console-caret-blink"
               }`}
             />
           </div>
 
-          <div className="text-[1.22cqw] text-[#9ca3af] truncate">
+          <div className="text-[1.18cqw] text-muted-foreground truncate">
             {screenDesc}
           </div>
         </div>
 
-        {/* 11 Interactive Mechanical Keycaps (PDF Page 4, 5, 7) */}
+        {/* 11 Interactive Mechanical Keycaps */}
         {CONSOLE_KEYS.map((key, idx) => {
           const leftPct = ((key.cx - key.w / 2) / 1536) * 100;
           const topPct = ((key.cy - key.h / 2) / 1024) * 100;
@@ -439,7 +439,7 @@ export function PortfolioConsole({
           };
 
           const commonClasses =
-            "group/key absolute cursor-pointer rounded-[1.1cqw] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+            "group/key absolute cursor-pointer rounded-[1.1cqw] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
           const innerKeycap = (
             <>
@@ -467,23 +467,23 @@ export function PortfolioConsole({
               >
                 {key.isWide ? (
                   <span className="flex items-center justify-between w-full h-full px-[0.9cqw]">
-                    <span className="text-[2.1cqw] font-semibold leading-none">
+                    <span className="text-[2.1cqw] font-medium leading-none">
                       {key.label}
                     </span>
-                    <span className="font-mono text-[1.15cqw] font-bold tracking-[0.14em]">
+                    <span className="font-mono text-[1.15cqw] font-medium tracking-[0.12em]">
                       {key.sublabel}
                     </span>
                   </span>
                 ) : (
                   <>
                     <span
-                      className={`font-sans font-bold leading-none tracking-tight ${
+                      className={`font-sans font-semibold leading-none tracking-tight ${
                         key.w > 120 ? "text-[2.7cqw]" : "text-[1.95cqw]"
                       }`}
                     >
                       {key.label}
                     </span>
-                    <span className="font-mono text-[0.72cqw] font-semibold tracking-[0.04em] opacity-85 truncate">
+                    <span className="font-mono text-[0.72cqw] font-medium tracking-[0.04em] opacity-85 truncate">
                       {key.sublabel}
                     </span>
                   </>

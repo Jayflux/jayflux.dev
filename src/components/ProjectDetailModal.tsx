@@ -50,9 +50,9 @@ export function ProjectDetailModal({
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl border border-border bg-popover text-popover-foreground"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-5 py-4 border-b border-border bg-popover/95">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 border-b border-border bg-popover/95">
           <div className="min-w-0">
-            <div className="font-mono text-xs text-muted-foreground">
+            <div className="font-mono text-xs text-subtle-foreground">
               {project.category} · {project.period}
             </div>
             <h3 className="text-lg sm:text-xl font-medium truncate">
@@ -63,20 +63,20 @@ export function ProjectDetailModal({
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="w-8 h-8 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer shrink-0 transition-colors"
+            className="w-8 h-8 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink"
           >
             <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
         </div>
 
-        <div className="p-5 sm:p-6 space-y-6">
+        <div className="p-6 space-y-6">
           {/* Media Mode Toggle (if both video & screenshots exist) */}
           {hasVideo && screenshots.length > 0 && (
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setViewMode("video")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-mono border cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink ${
                   viewMode === "video"
                     ? "bg-primary text-primary-foreground border-primary"
                     : "border-border text-muted-foreground hover:text-foreground"
@@ -88,7 +88,7 @@ export function ProjectDetailModal({
               <button
                 type="button"
                 onClick={() => setViewMode("screenshots")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-mono border cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink ${
                   viewMode === "screenshots"
                     ? "bg-primary text-primary-foreground border-primary"
                     : "border-border text-muted-foreground hover:text-foreground"
@@ -150,13 +150,13 @@ export function ProjectDetailModal({
 
           {/* Description & Highlights */}
           <div className="space-y-4">
-            <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
+            <p className="text-sm sm:text-base text-foreground leading-relaxed">
               {project.description}
             </p>
             <ul className="space-y-2 text-sm text-muted-foreground">
               {project.highlights.map((h) => (
-                <li key={h} className="flex items-start gap-2.5 leading-relaxed">
-                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-green-500 shrink-0" />
+                <li key={h} className="flex items-start gap-2 leading-relaxed">
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-subtle-foreground shrink-0" />
                   <span>{h}</span>
                 </li>
               ))}
@@ -165,13 +165,13 @@ export function ProjectDetailModal({
 
           {/* Tags & External Links */}
           <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {project.tags.map((t) => (
                 <span
                   key={t}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md border border-border bg-card font-mono text-xs text-muted-foreground"
+                  className="inline-flex items-center gap-2 px-2 py-1 rounded-md border border-border bg-card font-mono text-xs text-muted-foreground"
                 >
-                  <TechIcon name={t} className="w-3.5 h-3.5 shrink-0" />
+                  <TechIcon name={t} className="w-4 h-4 shrink-0 text-subtle-foreground" />
                   <span>{t}</span>
                 </span>
               ))}
@@ -183,7 +183,7 @@ export function ProjectDetailModal({
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-primary text-primary-foreground px-4 py-2 text-xs font-mono font-medium hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-4 py-2 text-xs font-mono font-medium hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink"
                 >
                   <span>
                     {project.repoUrl

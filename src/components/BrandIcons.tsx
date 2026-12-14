@@ -1,12 +1,18 @@
 import React from "react";
 
-export function GithubIcon({ className = "w-4 h-4" }: { className?: string }) {
+export function GithubIcon({
+  className = "w-4 h-4",
+  strokeWidth = 1.5,
+}: {
+  className?: string;
+  strokeWidth?: number;
+}) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.5"
+      strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
@@ -18,13 +24,19 @@ export function GithubIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
-export function LinkedinIcon({ className = "w-4 h-4" }: { className?: string }) {
+export function LinkedinIcon({
+  className = "w-4 h-4",
+  strokeWidth = 1.5,
+}: {
+  className?: string;
+  strokeWidth?: number;
+}) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.5"
+      strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
@@ -117,6 +129,25 @@ export function TechIcon({
     );
   }
 
+  // Node.js (check before generic "js" so "node.js" matches Node icon)
+  if (key.includes("node")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M12 2.75 20 7.35v9.3L12 21.25 4 16.65v-9.3L12 2.75Z" />
+        <path d="M9.5 15V9l5 6V9" />
+      </svg>
+    );
+  }
+
   // Vanilla JS / JavaScript
   if (key.includes("js") || key.includes("javascript")) {
     return (
@@ -133,25 +164,6 @@ export function TechIcon({
         <rect x="3.5" y="3.5" width="17" height="17" rx="2.5" />
         <path d="M11 11.5v4c0 .9-.5 1.5-1.4 1.5-.6 0-1-.25-1.3-.65" />
         <path d="M16.5 12.2c-.35-.45-.9-.7-1.55-.7-.95 0-1.55.5-1.55 1.25 0 .75.6 1.1 1.6 1.35 1 .25 1.55.6 1.55 1.35 0 .85-.7 1.35-1.7 1.35-.75 0-1.4-.28-1.75-.8" />
-      </svg>
-    );
-  }
-
-  // Node.js
-  if (key.includes("node")) {
-    return (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={className}
-        aria-hidden="true"
-      >
-        <path d="M12 2.75 20 7.35v9.3L12 21.25 4 16.65v-9.3L12 2.75Z" />
-        <path d="M9.5 15V9l5 6V9" />
       </svg>
     );
   }
@@ -364,6 +376,301 @@ export function TechIcon({
       >
         <path d="M20.5 4.5 3.5 11.2l5.8 2.1 2.2 5.7 3.3-3.6 4.2 3.1 1.5-14Z" />
         <path d="m9.3 13.3 11.2-8.8" />
+      </svg>
+    );
+  }
+
+  // Laravel
+  if (key.includes("laravel")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M4.5 5.5 8 3.5l3.5 2v6.5l5-2.8 3 1.7v5.6L12 20.5l-7.5-4.2V5.5Z" />
+        <path d="m4.5 11.8 7 3.9 8-4.5" />
+        <path d="M11.5 12v8.2" />
+      </svg>
+    );
+  }
+
+  // Filament
+  if (key.includes("filament")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M9 18h6" />
+        <path d="M10 21h4" />
+        <path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2h5c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" />
+        <path d="M10 11c.5-1 1.2-1.5 2-1.5s1.5.5 2 1.5" />
+      </svg>
+    );
+  }
+
+  // MySQL
+  if (key.includes("mysql")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <ellipse cx="12" cy="6.5" rx="6.5" ry="2.5" />
+        <path d="M5.5 6.5v11c0 1.38 2.91 2.5 6.5 2.5s6.5-1.12 6.5-2.5v-11" />
+        <path d="M5.5 12c0 1.38 2.91 2.5 6.5 2.5s6.5-1.12 6.5-2.5" />
+        <circle cx="15.5" cy="9.5" r="0.6" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+
+  // Supabase
+  if (key.includes("supabase")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M13.2 3.5 5.5 13h6.3l-1 7.5 7.7-9.5h-6.3l1-7.5Z" />
+      </svg>
+    );
+  }
+
+  // Python
+  if (key.includes("python")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M12 3.5c-3 0-3.5 1.3-3.5 2.7v2h4v1H6.5C4.8 9.2 3.5 10.4 3.5 12.8c0 2.3 1.2 3.4 2.8 3.4H8v-2c0-1.6 1.3-2.9 3-2.9h4c1.4 0 2.5-1.1 2.5-2.5V6.2c0-1.5-1.2-2.7-5.5-2.7Z" />
+        <path d="M12 20.5c3 0 3.5-1.3 3.5-2.7v-2h-4v-1h6c1.7 0 3-1.2 3-3.6 0-2.3-1.2-3.4-2.8-3.4H16v2c0 1.6-1.3 2.9-3 2.9H9c-1.4 0-2.5 1.1-2.5 2.5v2.6c0 1.5 1.2 2.7 5.5 2.7Z" />
+      </svg>
+    );
+  }
+
+  // Dart
+  if (key.includes("dart")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M6.5 6.5 13.5 4l6.5 6.5v6.5h-3.5l-3.5 3.5H7.5L4 17V9.5l2.5-3Z" />
+        <path d="M6.5 6.5 16.5 16.5" />
+      </svg>
+    );
+  }
+
+  // Hive (check before Flutter so "Hive (Flutter)" matches Hive icon)
+  if (key.includes("hive")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M12 3.2 16.5 5.8v5.2L12 13.6 7.5 11V5.8L12 3.2Z" />
+        <path d="M7.5 11 12 13.6v5.2L7.5 21.4 3 18.8v-5.2L7.5 11Z" />
+        <path d="M16.5 11 21 13.6v5.2l-4.5 2.6-4.5-2.6v-5.2L16.5 11Z" />
+      </svg>
+    );
+  }
+
+  // Flutter
+  if (key.includes("flutter")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M13.5 3.5 5 12l2.7 2.7L18.8 3.5h-5.3Z" />
+        <path d="M13.5 12 9 16.5l4.5 4h5.3l-4.5-4.3 4.5-4.2h-5.3Z" />
+      </svg>
+    );
+  }
+
+  // RabbitMQ
+  if (key.includes("rabbitmq")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M5 10V4.5a1 1 0 0 1 1-1h1.5a1 1 0 0 1 1 1V10" />
+        <path d="M11 10V4.5a1 1 0 0 1 1-1h1.5a1 1 0 0 1 1 1V10" />
+        <rect x="4" y="10" width="16" height="10" rx="2" />
+        <rect x="13" y="13.5" width="3.5" height="3.5" rx="0.6" />
+      </svg>
+    );
+  }
+
+  // C++ (check exact / cpp before C)
+  if (key === "c++" || key === "cpp") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M11.5 7.5a5 5 0 1 0 0 9" />
+        <path d="M14 12h3M15.5 10.5v3" />
+        <path d="M18.5 12h3M20 10.5v3" />
+      </svg>
+    );
+  }
+
+  // C (exact match only so letters like "react" never collide)
+  if (key === "c") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M12 3 19.5 7.3v9.4L12 21l-7.5-4.3V7.3L12 3Z" />
+        <path d="M15 9.3a4 4 0 1 0 0 5.4" />
+      </svg>
+    );
+  }
+
+  // Claude Code
+  if (key.includes("claude")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 12" />
+      </svg>
+    );
+  }
+
+  // Antigravity
+  if (key.includes("antigravity")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="m12 4 7 15.5-7-3.5-7 3.5L12 4Z" />
+        <path d="M9 14h6" />
+      </svg>
+    );
+  }
+
+  // T3 Code
+  if (key.includes("t3 code") || key === "t3") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+        <path d="M7.5 10h4M9.5 10v5" />
+        <path d="M13.5 9.8h2.3a1.3 1.3 0 0 1 0 2.6h-1.3m1.3 0a1.3 1.3 0 0 1 0 2.6h-2.3" />
+      </svg>
+    );
+  }
+
+  // Codex
+  if (key.includes("codex")) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="m9.5 9.5-2.5 2.5 2.5 2.5" />
+        <path d="m14.5 9.5 2.5 2.5-2.5 2.5" />
+        <path d="m13 8.5-2 7" />
       </svg>
     );
   }

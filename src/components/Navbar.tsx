@@ -51,20 +51,20 @@ export function Navbar({ onOpenCommand }: { onOpenCommand?: () => void }) {
     <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-white/[0.08]">
       <nav
         aria-label="Main navigation"
-        className="mx-auto max-w-[1320px] px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5"
+        className="mx-auto max-w-[1320px] px-4 sm:px-8 py-3 sm:py-0 sm:h-16 flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
       >
         {/* Left Wordmark */}
         <Link
           href={isHome ? "#home" : "/"}
           aria-label="najwan — back to top"
-          className="inline-flex items-baseline text-lg sm:text-xl font-semibold tracking-tight text-foreground hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+          className="inline-flex items-baseline text-lg sm:text-xl font-semibold tracking-tight text-foreground hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink rounded"
         >
           <span>najwan</span>
           <span className="text-accent-orange">.</span>
         </Link>
 
         {/* Center Navigation (wraps cleanly to second row on narrow screens) */}
-        <div className="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-center gap-4 sm:gap-7 pt-1 sm:pt-0 border-t border-white/[0.06] sm:border-t-0">
+        <div className="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-center gap-4 sm:gap-7 pt-2 sm:pt-0 border-t border-white/[0.06] sm:border-t-0">
           {NAV_LINKS.map((item) => {
             const isActive = isHome && activeId === item.id;
             return (
@@ -72,15 +72,17 @@ export function Navbar({ onOpenCommand }: { onOpenCommand?: () => void }) {
                 key={item.id}
                 href={hrefFor(item.id)}
                 aria-current={isActive ? "location" : undefined}
-                className={`group inline-flex items-baseline gap-1 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded px-1 py-0.5 ${
+                className={`group inline-flex items-baseline gap-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink rounded px-1 py-1 ${
                   isActive
                     ? "text-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <span
-                  className={`hidden md:inline font-mono text-[10px] tabular-nums transition-colors ${
-                    isActive ? "text-accent-pink" : "text-faint-foreground group-hover:text-subtle-foreground"
+                  className={`hidden md:inline font-mono text-xs tabular-nums transition-colors ${
+                    isActive
+                      ? "text-accent-pink"
+                      : "text-subtle-foreground group-hover:text-muted-foreground"
                   }`}
                 >
                   /{item.no}
@@ -106,23 +108,23 @@ export function Navbar({ onOpenCommand }: { onOpenCommand?: () => void }) {
               type="button"
               onClick={onOpenCommand}
               aria-label="Open command palette"
-              className="hidden lg:inline-flex items-center px-2 py-1 rounded border border-white/10 bg-card text-xs font-mono text-muted-foreground hover:text-foreground hover:border-white/20 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="hidden lg:inline-flex items-center px-2 py-1 rounded-md border border-white/10 bg-card text-xs font-mono text-muted-foreground hover:text-foreground hover:border-white/20 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink"
             >
               ⌘K
             </button>
           )}
           <a
             href={hrefFor("contact")}
-            className="hidden sm:inline text-sm font-medium text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded px-1 py-0.5"
+            className="hidden sm:inline text-sm font-medium text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink rounded px-1 py-1"
           >
             Contact
           </a>
           <a
             href={PROFILE.cvUrl}
             download="CV-Muhamad-Najwan.pdf"
-            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-foreground bg-foreground text-background text-sm font-medium hover:bg-transparent hover:text-foreground transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="inline-flex items-center gap-2 h-9 px-3 rounded-lg border border-foreground bg-foreground text-background text-sm font-medium hover:bg-transparent hover:text-foreground transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink"
           >
-            <Download className="w-3.5 h-3.5" strokeWidth={2} />
+            <Download className="w-4 h-4" strokeWidth={1.5} />
             <span>CV</span>
           </a>
         </div>

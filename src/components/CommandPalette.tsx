@@ -9,11 +9,11 @@ import {
   Copy,
   Download,
   Home,
+  Layers,
   Mail,
   Map,
   Phone,
   Search,
-  Sparkles,
   User,
   X,
 } from "lucide-react";
@@ -25,7 +25,7 @@ interface CommandItem {
   group: "Navigate" | "Actions" | "Elsewhere";
   label: string;
   hint?: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   onSelect: () => void;
 }
 
@@ -76,7 +76,7 @@ export function CommandPalette({
       { id: "nav-about", group: "Navigate", label: "Manifesto", icon: User, onSelect: () => jumpTo("about") },
       { id: "nav-journey", group: "Navigate", label: "Work experience", icon: Map, onSelect: () => jumpTo("journey") },
       { id: "nav-work", group: "Navigate", label: "Selected work", icon: Briefcase, onSelect: () => jumpTo("work") },
-      { id: "nav-specs", group: "Navigate", label: "Foundation & specs", icon: Sparkles, onSelect: () => jumpTo("specs") },
+      { id: "nav-specs", group: "Navigate", label: "Stack & credentials", icon: Layers, onSelect: () => jumpTo("specs") },
       { id: "nav-contact", group: "Navigate", label: "Contact", icon: Mail, onSelect: () => jumpTo("contact") },
       {
         id: "nav-archive",
@@ -204,7 +204,7 @@ export function CommandPalette({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 py-3 border-b border-border">
-          <Search className="w-4 h-4 text-muted-foreground shrink-0" />
+          <Search className="w-4 h-4 text-subtle-foreground shrink-0" strokeWidth={1.5} />
           <input
             ref={inputRef}
             value={query}
@@ -216,16 +216,16 @@ export function CommandPalette({
             type="button"
             onClick={onClose}
             aria-label="Close command palette"
-            className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer"
+            className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
         </div>
 
         <div className="max-h-80 overflow-y-auto p-2 space-y-3">
           {filtered.length === 0 ? (
             <div className="py-8 text-center text-sm text-muted-foreground font-mono">
-              No matching commands found.
+              No matching commands
             </div>
           ) : (
             groups.map((group) => {
@@ -233,10 +233,10 @@ export function CommandPalette({
               if (!groupItems.length) return null;
               return (
                 <div key={group}>
-                  <div className="px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                  <div className="px-3 py-1 text-xs font-mono text-subtle-foreground">
                     {group}
                   </div>
-                  <div className="space-y-0.5">
+                  <div className="space-y-1">
                     {groupItems.map((item) => {
                       const idx = filtered.indexOf(item);
                       const Icon = item.icon;
@@ -254,11 +254,11 @@ export function CommandPalette({
                           }`}
                         >
                           <span className="flex items-center gap-3 min-w-0">
-                            <Icon className="w-4 h-4 shrink-0" />
+                            <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} />
                             <span className="truncate">{item.label}</span>
                           </span>
                           {item.hint && (
-                            <span className="text-[11px] font-mono text-muted-foreground shrink-0">
+                            <span className="text-xs font-mono text-subtle-foreground shrink-0">
                               {item.hint}
                             </span>
                           )}

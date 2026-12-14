@@ -13,9 +13,11 @@ import {
   Play,
 } from "lucide-react";
 import {
+  CAPABILITIES,
   CREDENTIALS,
   EDUCATION,
   EXPERIENCES,
+  FOCUS_AREAS,
   PROFILE,
   PROJECTS,
   type ProjectItem,
@@ -32,28 +34,36 @@ import { ProjectDetailModal } from "./ProjectDetailModal";
 const DISPLAY_NAME_KEY = "najwan-console-display-name";
 const DEFAULT_DISPLAY_NAME = "Najwan";
 
-const CREDIBILITY_ITEMS = [
-  "24+ REST APIs shipped",
-  "3.90 GPA · UPNVJ",
-  "~20 Brand partners",
-  "EBIFEST 3rd Place",
-  "GenBi Awardee",
-];
-
 const CORE_STACK = [
   "Next.js 16",
-  "React 19",
+  "React",
   "TypeScript",
   "Node.js",
+  "Laravel",
+  "Filament",
+  "Python",
+  "Dart",
+  "Flutter",
+  "Hive (Flutter)",
+  "C++",
+  "C",
   "PostgreSQL",
+  "MySQL",
+  "Supabase",
   "Prisma 6.19",
+  "RabbitMQ",
   "Tailwind CSS v4",
   "SwiftUI",
+  "Figma",
+  "Claude Code",
+  "Antigravity",
+  "T3 Code",
+  "Codex",
 ];
 
 const MANIFESTO_SENTENCES = [
   "Final-year Informatics undergraduate at UPN \"Veteran\" Jakarta with a 3.90 GPA.",
-  "I engineer production web systems using Next.js 16, React 19, TypeScript, Node.js, and PostgreSQL.",
+  "I engineer production web systems using Next.js 16, React, TypeScript, Node.js, and PostgreSQL.",
   "Translating Figma prototypes and structured PRD/ERD specs into atomic, reliable software.",
 ];
 
@@ -66,60 +76,21 @@ function PrimaryCtas({ className = "" }: { className?: string }) {
       <a
         href={PROFILE.cvUrl}
         download="CV-Muhamad-Najwan.pdf"
-        className="inline-flex items-center gap-2 h-10 px-4 rounded-lg border border-foreground bg-foreground text-background text-sm font-medium hover:bg-transparent hover:text-foreground transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="inline-flex items-center gap-2 h-11 px-4 rounded-lg border border-foreground bg-foreground text-background text-sm font-medium hover:bg-transparent hover:text-foreground transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
-        <Download className="w-4 h-4" strokeWidth={1.75} />
+        <Download className="w-4 h-4" strokeWidth={1.5} />
         <span>Download CV</span>
       </a>
       <a
         href={`mailto:${PROFILE.email}`}
-        className="inline-flex items-center gap-2 h-10 px-4 rounded-lg border border-white/20 text-sm font-medium text-foreground hover:border-foreground transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="inline-flex items-center gap-2 h-11 px-4 rounded-lg border border-white/15 bg-surface text-sm font-medium text-foreground hover:border-white/30 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
-        <Mail className="w-4 h-4" strokeWidth={1.75} />
+        <Mail className="w-4 h-4" strokeWidth={1.5} />
         <span>Email me</span>
       </a>
     </div>
   );
 }
-
-const SWATCHES = [
-  {
-    id: "graphite",
-    name: "Graphite base",
-    hex: "#111113",
-    bg: "var(--background)",
-    fg: "var(--foreground)",
-    tall: true,
-    bordered: true,
-  },
-  {
-    id: "orange",
-    name: "Switch orange",
-    hex: "#EC6426",
-    bg: "var(--accent-orange)",
-    fg: "var(--background)",
-    tall: false,
-    bordered: false,
-  },
-  {
-    id: "pink",
-    name: "Console pink",
-    hex: "#E4A5CA",
-    bg: "var(--accent-pink)",
-    fg: "var(--background)",
-    tall: false,
-    bordered: false,
-  },
-  {
-    id: "amber",
-    name: "Terminal amber",
-    hex: "#F8A91F",
-    bg: "var(--gold)",
-    fg: "var(--background)",
-    tall: true,
-    bordered: false,
-  },
-] as const;
 
 export function PortfolioApp() {
   const [commandOpen, setCommandOpen] = useState(false);
@@ -363,14 +334,14 @@ export function PortfolioApp() {
                 }}
                 title="Click to customize display name locally"
                 aria-label={`Display name ${displayName}. Click to edit locally.`}
-                className="text-accent-pink underline decoration-accent-pink/80 decoration-2 underline-offset-[6px] hover:decoration-accent-pink cursor-text focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+                className="text-accent-pink underline decoration-accent-pink/80 decoration-2 underline-offset-[6px] hover:decoration-accent-pink cursor-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink rounded"
               >
                 {displayName}
               </button>
             )}
             <span>,</span>
-            <span className="block text-subtle-foreground italic">
-              full-stack engineer.
+            <span className="block text-muted-foreground">
+              full-stack engineer
             </span>
           </h1>
 
@@ -388,50 +359,14 @@ export function PortfolioApp() {
               onNavigateSection={scrollToSection}
             />
           </div>
-
-          <div className="mt-8 flex items-center gap-6 font-mono text-xs">
-            <a
-              href="#work"
-              className="inline-flex items-center gap-2 text-foreground-dim hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded px-2 py-1"
-            >
-              <span>Selected work</span>
-              <ArrowDown className="w-4 h-4" strokeWidth={1.5} />
-            </a>
-            <a
-              href="#about"
-              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded px-2 py-1"
-            >
-              <span>Manifesto</span>
-              <ArrowDown className="w-4 h-4" strokeWidth={1.5} />
-            </a>
-          </div>
         </section>
-        </div>
-
-        {/* Calm Static Credibility Strip */}
-        <div
-          aria-label="Engineering milestones"
-          className="border-y border-white/[0.08] bg-surface"
-        >
-          <div className="mx-auto max-w-[1320px] px-4 sm:px-8 py-4 flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-2 font-mono text-xs text-muted-foreground tabular-nums">
-            {CREDIBILITY_ITEMS.map((item, idx) => (
-              <span key={item} className="inline-flex items-center gap-6">
-                <span>{item}</span>
-                {idx < CREDIBILITY_ITEMS.length - 1 && (
-                  <span aria-hidden="true" className="hidden sm:inline text-white/25">
-                    ·
-                  </span>
-                )}
-              </span>
-            ))}
-          </div>
         </div>
 
         {/* 2. Manifesto (#about) */}
         <section
           id="about"
           ref={manifestoRef}
-          className="scroll-mt-16 min-h-[80vh] py-20 sm:py-28 border-b border-white/[0.08] flex items-center"
+          className="scroll-mt-16 min-h-[80vh] py-20 sm:py-28 border-y border-white/[0.08] flex items-center"
         >
           <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-8 flex flex-col justify-between gap-12">
             <div className="font-mono text-xs text-subtle-foreground">
@@ -462,15 +397,15 @@ export function PortfolioApp() {
                 <div className="font-mono text-xs text-subtle-foreground mb-3">
                   Core stack &amp; tools
                 </div>
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                   {CORE_STACK.map((item) => (
                     <span
                       key={item}
-                      className="inline-flex items-center gap-2 text-sm text-foreground-soft"
+                      className="inline-flex items-center gap-2 text-sm text-foreground"
                     >
                       <TechIcon
                         name={item}
-                        className="w-4 h-4 shrink-0 text-muted-foreground"
+                        className="w-4 h-4 shrink-0 text-subtle-foreground"
                       />
                       <span>{item}</span>
                     </span>
@@ -483,7 +418,7 @@ export function PortfolioApp() {
                   <div
                     key={stat.label}
                     data-reveal
-                    className="rounded-xl border border-white/[0.09] bg-surface p-4"
+                    className="rounded-xl border border-white/[0.08] bg-surface p-4"
                   >
                     <div className="text-2xl sm:text-3xl font-medium font-mono tabular-nums text-foreground">
                       {stat.value}
@@ -513,7 +448,7 @@ export function PortfolioApp() {
                 className="font-display text-4xl sm:text-6xl tracking-[-0.035em] md:text-right"
               >
                 <span className="text-foreground">Work </span>
-                <span className="text-subtle-foreground italic">Experience</span>
+                <span className="text-muted-foreground">Experience</span>
               </h2>
             </div>
 
@@ -538,14 +473,14 @@ export function PortfolioApp() {
                       {/* Center Bullseye Node (Desktop) */}
                       <div
                         aria-hidden="true"
-                        className="hidden md:flex absolute left-1/2 top-2 -translate-x-1/2 w-5 h-5 rounded-full border border-white/30 bg-background items-center justify-center z-10"
+                        className="hidden md:flex absolute left-1/2 top-2 -translate-x-1/2 w-5 h-5 rounded-full border border-white/25 bg-background items-center justify-center z-10"
                       >
                         <span
                           className="w-2 h-2 rounded-full"
                           style={{
                             backgroundColor: isOngoing
-                            ? "var(--accent-orange)"
-                            : "var(--muted-foreground)",
+                              ? "var(--accent-orange)"
+                              : "var(--muted-foreground)",
                           }}
                         />
                       </div>
@@ -553,7 +488,7 @@ export function PortfolioApp() {
                       {/* Mobile Left Rail Dot */}
                       <div
                         aria-hidden="true"
-                        className="md:hidden absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full border border-background"
+                        className="md:hidden absolute -left-7 top-2 w-2 h-2 rounded-full"
                         style={{
                           backgroundColor: isOngoing
                             ? "var(--accent-orange)"
@@ -568,7 +503,7 @@ export function PortfolioApp() {
                             : "md:col-start-2 md:pl-12 md:text-left"
                         }
                       >
-                        <div className="font-mono text-xs text-muted-foreground tabular-nums">
+                        <div className="font-mono text-xs text-subtle-foreground tabular-nums">
                           {exp.period} · {exp.duration}
                         </div>
                         <h3 className="mt-2 text-xl sm:text-2xl font-medium text-foreground">
@@ -586,7 +521,7 @@ export function PortfolioApp() {
                             <div className="font-mono text-xs text-subtle-foreground">
                               Shipped deliverables
                             </div>
-                            <ul className="space-y-1.5 text-xs text-foreground-dim leading-relaxed">
+                            <ul className="space-y-2 text-xs text-muted-foreground leading-relaxed">
                               {exp.highlights.slice(0, 3).map((hl) => (
                                 <li key={hl}>{hl}</li>
                               ))}
@@ -609,9 +544,9 @@ export function PortfolioApp() {
                 <a
                   href={PROFILE.cvUrl}
                   download="CV-Muhamad-Najwan.pdf"
-                  className="inline-flex items-center gap-2 font-mono text-xs text-foreground-dim hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+                  className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink rounded"
                 >
-                  <Download className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
+                  <Download className="w-4 h-4 text-subtle-foreground" strokeWidth={1.5} />
                   <span>Download CV</span>
                 </a>
                 <div className="text-2xl font-semibold tracking-tight text-foreground">
@@ -635,9 +570,9 @@ export function PortfolioApp() {
                 <div data-reveal className="md:text-right">
                   <h2 className="font-display text-4xl sm:text-6xl tracking-[-0.035em]">
                     <span className="text-foreground">Selected </span>
-                    <span className="text-subtle-foreground italic">Work</span>
+                    <span className="text-muted-foreground">Work</span>
                   </h2>
-                  <p className="mt-3 font-mono text-xs sm:text-[13px] leading-relaxed text-muted-foreground max-w-[56ch] md:ml-auto">
+                  <p className="mt-3 font-mono text-xs leading-relaxed text-muted-foreground max-w-[56ch] md:ml-auto">
                     Five projects at a glance: what I did, where it stands, and
                     when. Jump to one, or scroll through them in order.
                   </p>
@@ -653,7 +588,7 @@ export function PortfolioApp() {
                   >
                     <a
                       href={`#work-stage-${idx}`}
-                      className="group grid grid-cols-[2.5rem_1fr_auto] sm:grid-cols-12 gap-x-4 gap-y-1 items-baseline py-5 px-3 -mx-3 rounded-lg hover:bg-surface transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                      className="group grid grid-cols-[2.5rem_1fr_auto] sm:grid-cols-12 gap-x-4 gap-y-1 items-baseline py-5 px-3 -mx-3 rounded-lg hover:bg-surface transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink"
                     >
                       <span className="sm:col-span-1 font-mono text-xs tabular-nums text-subtle-foreground group-hover:text-accent-pink transition-colors">
                         {String(idx + 1).padStart(2, "0")}
@@ -671,13 +606,13 @@ export function PortfolioApp() {
                       </span>
                       <span className="col-start-2 sm:col-start-auto sm:col-span-3 flex items-center sm:justify-end gap-3 font-mono text-xs tabular-nums text-subtle-foreground">
                         {proj.status && (
-                          <span className="inline-flex items-center gap-1.5 text-foreground-dim">
+                          <span className="inline-flex items-center gap-2 text-foreground">
                             <span
                               aria-hidden="true"
                               className={`h-1.5 w-1.5 rounded-full ${
                                 proj.status === "Live"
                                   ? "bg-success"
-                                  : "bg-gold"
+                                  : "bg-subtle-foreground"
                               }`}
                             />
                             {proj.status}
@@ -713,7 +648,7 @@ export function PortfolioApp() {
             const nextLabel =
               idx < flagshipProjects.length - 1
                 ? "Next work"
-                : "Foundation & specs";
+                : "Stack & credentials";
 
             return (
               <React.Fragment key={proj.id}>
@@ -722,12 +657,12 @@ export function PortfolioApp() {
               <div
                 id={`work-stage-${idx}`}
                 aria-hidden="true"
-                className="scroll-mt-16 lg:scroll-mt-[61px]"
+                className="scroll-mt-16"
               />
               <article
                 aria-label={proj.title}
                 style={{ zIndex: 10 + idx }}
-                className={`relative scroll-mt-16 lg:sticky lg:top-[61px] lg:h-[calc(100vh-61px)] border-t border-white/12 ${bgClass} flex flex-col lg:flex-row`}
+                className={`relative scroll-mt-16 lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] border-t border-white/10 ${bgClass} flex flex-col lg:flex-row`}
               >
                 {/* Left Sidebar (38%) */}
                 <div className="lg:w-[38%] flex flex-col justify-between p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-white/[0.08]">
@@ -765,15 +700,15 @@ export function PortfolioApp() {
                     </div>
                     <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground">
                       {proj.role && (
-                        <div className="flex gap-1.5">
+                        <div className="flex gap-2">
                           <dt className="text-subtle-foreground">Role</dt>
-                          <dd className="text-foreground-dim">{proj.role}</dd>
+                          <dd className="text-foreground">{proj.role}</dd>
                         </div>
                       )}
                       {proj.status && (
-                        <div className="flex gap-1.5">
+                        <div className="flex gap-2">
                           <dt className="text-subtle-foreground">Status</dt>
-                          <dd className="text-foreground-dim">{proj.status}</dd>
+                          <dd className="text-foreground">{proj.status}</dd>
                         </div>
                       )}
                     </dl>
@@ -781,7 +716,7 @@ export function PortfolioApp() {
                       {proj.description}
                     </p>
 
-                    <ul className="mt-4 space-y-1.5 text-xs sm:text-sm text-foreground-dim">
+                    <ul className="mt-4 space-y-2 text-xs sm:text-sm text-muted-foreground">
                       {proj.highlights.slice(0, 2).map((hl) => (
                         <li key={hl} className="leading-relaxed">
                           — {hl}
@@ -797,11 +732,11 @@ export function PortfolioApp() {
                         {proj.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md border border-white/10 bg-card font-mono text-xs text-foreground-dim"
+                            className="inline-flex items-center gap-2 px-2 py-1 rounded-md border border-white/10 bg-card font-mono text-xs text-muted-foreground"
                           >
                             <TechIcon
                               name={tag}
-                              className="w-4 h-4 shrink-0 text-muted-foreground"
+                              className="w-4 h-4 shrink-0 text-subtle-foreground"
                             />
                             <span>{tag}</span>
                           </span>
@@ -813,7 +748,7 @@ export function PortfolioApp() {
                       <button
                         type="button"
                         onClick={() => setSelectedProject(proj)}
-                        className="inline-flex items-center gap-2 rounded-lg bg-foreground text-background px-4 py-2 text-sm font-medium hover:bg-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                        className="inline-flex items-center gap-2 rounded-lg bg-foreground text-background px-4 py-2 text-sm font-medium hover:bg-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink"
                       >
                         <span>
                           {proj.videoSrc
@@ -829,7 +764,7 @@ export function PortfolioApp() {
                           href={proj.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-card px-4 py-2 text-sm text-foreground hover:border-white/25 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                          className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-card px-4 py-2 text-sm text-foreground hover:border-white/25 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink"
                         >
                           <span>Visit site</span>
                           <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
@@ -844,7 +779,7 @@ export function PortfolioApp() {
                     </span>
                     <a
                       href={`#${nextTargetId}`}
-                      className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
+                      className="inline-flex items-center gap-2 hover:text-foreground transition-colors"
                     >
                       <span>{nextLabel}</span>
                       <ArrowDown className="w-4 h-4" strokeWidth={1.5} />
@@ -856,7 +791,7 @@ export function PortfolioApp() {
                 <div className="lg:w-[62%] bg-surface-2 p-6 sm:p-10 lg:p-12 flex items-center justify-center overflow-hidden">
                   {proj.videoSrc && shots.length === 0 ? (
                     <div className="w-full max-w-4xl">
-                      <div className="rounded-xl border border-white/12 bg-black overflow-hidden shadow-2xl">
+                      <div className="rounded-xl border border-white/10 bg-black overflow-hidden">
                         <video
                           controls
                           playsInline
@@ -873,11 +808,11 @@ export function PortfolioApp() {
                       type="button"
                       onClick={() => setSelectedProject(proj)}
                       aria-label={`Inspect ${proj.title}`}
-                      className="group relative w-full max-w-4xl text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-xl"
+                      className="group relative w-full max-w-4xl text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink rounded-xl"
                     >
                       {secondaryShot && primaryShot ? (
                         <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-                          <div className="relative sm:col-span-7 rounded-xl border border-white/12 bg-background overflow-hidden shadow-2xl">
+                          <div className="relative sm:col-span-7 rounded-xl border border-white/10 bg-background overflow-hidden">
                             <img
                               src={primaryShot}
                               alt={shots[0]?.caption || proj.title}
@@ -894,7 +829,7 @@ export function PortfolioApp() {
                               </span>
                             )}
                           </div>
-                          <div className="sm:col-span-5 rounded-xl border border-white/12 bg-background overflow-hidden shadow-2xl">
+                          <div className="sm:col-span-5 rounded-xl border border-white/10 bg-background overflow-hidden">
                             <img
                               src={secondaryShot}
                               alt={shots[1]?.caption || proj.title}
@@ -904,7 +839,7 @@ export function PortfolioApp() {
                         </div>
                       ) : (
                         primaryShot && (
-                          <div className="relative rounded-xl border border-white/12 bg-background overflow-hidden shadow-2xl">
+                          <div className="relative rounded-xl border border-white/10 bg-background overflow-hidden">
                             <img
                               src={primaryShot}
                               alt={shots[0]?.caption || proj.title}
@@ -940,7 +875,7 @@ export function PortfolioApp() {
                 </div>
                 <Link
                   href="/archive"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-accent-pink hover:underline"
+                  className="inline-flex items-center gap-2 font-mono text-xs text-accent-pink hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink rounded"
                 >
                   <span>View full archive</span>
                   <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
@@ -953,7 +888,7 @@ export function PortfolioApp() {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(proj)}
-                    className="w-full py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-center text-left hover:bg-surface px-3 -mx-3 rounded-lg transition-colors cursor-pointer"
+                    className="w-full py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-center text-left hover:bg-surface px-3 -mx-3 rounded-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink"
                   >
                     <span className="sm:col-span-5 text-sm font-medium text-foreground">
                       {proj.title}
@@ -961,7 +896,7 @@ export function PortfolioApp() {
                     <span className="sm:col-span-3 font-mono text-xs text-muted-foreground">
                       {proj.role ?? proj.category}
                     </span>
-                    <span className="sm:col-span-2 font-mono text-xs text-foreground-dim tabular-nums">
+                    <span className="sm:col-span-2 font-mono text-xs text-muted-foreground tabular-nums">
                       {proj.metricValue}
                     </span>
                     <span className="sm:col-span-2 font-mono text-xs text-subtle-foreground sm:text-right tabular-nums">
@@ -979,8 +914,8 @@ export function PortfolioApp() {
               >
                 <p className="font-display text-2xl sm:text-3xl tracking-[-0.02em] text-foreground">
                   Like what you see?{" "}
-                  <span className="text-subtle-foreground italic">
-                    Let&apos;s talk.
+                  <span className="text-muted-foreground">
+                    Let&apos;s talk
                   </span>
                 </p>
                 <PrimaryCtas />
@@ -989,127 +924,49 @@ export function PortfolioApp() {
           </div>
         </section>
 
-        {/* 5. Foundation & Specs (#specs — 48% / 52% Split) */}
+        {/* 5. Stack & Credentials (#specs — Balanced 50 / 50 Split) */}
         <section
           id="specs"
           className="scroll-mt-16 border-t border-white/[0.08] grid grid-cols-1 lg:grid-cols-12"
         >
-          {/* Left Panel: Staggered Color Swatches */}
-          <div className="lg:col-span-6 bg-surface p-6 sm:p-10 lg:p-16 border-b lg:border-b-0 lg:border-r border-white/[0.08] flex flex-col justify-center">
-            <div className="font-mono text-xs text-subtle-foreground mb-8">
-              04 / Core palette &amp; specs
-            </div>
-
-            <div className="max-w-lg grid grid-cols-2 gap-4">
-              {/* Column 1 */}
-              <div className="space-y-4">
-                {[SWATCHES[0], SWATCHES[1]].map((sw) => {
-                  const isCopied = copiedKey === `swatch-${sw.id}`;
-                  return (
-                    <button
-                      key={sw.id}
-                      type="button"
-                      onClick={() => copyValue(sw.hex, `swatch-${sw.id}`)}
-                      style={{ backgroundColor: sw.bg, color: sw.fg }}
-                      className={`w-full ${
-                        sw.tall ? "h-48 sm:h-56" : "h-32 sm:h-36"
-                      } rounded-2xl ${
-                        sw.bordered ? "border border-white/12" : ""
-                      } p-4 flex flex-col justify-end text-left transition-opacity duration-200 hover:opacity-90 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold`}
-                    >
-                      <span className="font-mono text-xs opacity-80">
-                        {sw.name}
-                      </span>
-                      <span className="font-mono text-sm font-medium tabular-nums">
-                        {isCopied ? "Copied" : sw.hex}
-                      </span>
-                    </button>
-                  );
-                })}
+          {/* Left Panel: Engineering Capabilities & Credentials */}
+          <div className="lg:col-span-6 bg-surface p-6 sm:p-10 lg:p-16 border-b lg:border-b-0 lg:border-r border-white/[0.08] flex flex-col justify-between gap-8">
+            <div className="space-y-6">
+              <div className="font-mono text-xs text-subtle-foreground">
+                04 / Stack &amp; credentials
               </div>
 
-              {/* Column 2 */}
-              <div className="space-y-4">
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed pb-1">
-                  Anodized dark graphite surfaces paired with hardware switch
-                  accents keep navigation quiet while spotlighting real shipped
-                  work.
+              <div>
+                <h2
+                  data-reveal
+                  className="font-display text-4xl sm:text-5xl tracking-[-0.035em] text-foreground"
+                >
+                  Capabilities &amp; Credentials
+                </h2>
+                <p className="mt-3 max-w-md text-sm text-muted-foreground leading-relaxed">
+                  What I build end-to-end across web systems, databases and
+                  automation, paired with verified awards and certifications.
                 </p>
-
-                {[SWATCHES[2], SWATCHES[3]].map((sw) => {
-                  const isCopied = copiedKey === `swatch-${sw.id}`;
-                  return (
-                    <button
-                      key={sw.id}
-                      type="button"
-                      onClick={() => copyValue(sw.hex, `swatch-${sw.id}`)}
-                      style={{ backgroundColor: sw.bg, color: sw.fg }}
-                      className={`w-full ${
-                        sw.tall ? "h-48 sm:h-56" : "h-32 sm:h-36"
-                      } rounded-2xl p-4 flex flex-col justify-end text-left transition-opacity duration-200 hover:opacity-90 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold`}
-                    >
-                      <span className="font-mono text-xs opacity-80">
-                        {sw.name}
-                      </span>
-                      <span className="font-mono text-sm font-medium tabular-nums">
-                        {isCopied ? "Copied" : sw.hex}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Right Panel: Typography & Credentials */}
-          <div className="lg:col-span-6 bg-background p-6 sm:p-10 lg:p-16 relative overflow-hidden flex flex-col justify-between gap-8">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full border border-white/[0.05]"
-            />
-
-            <div className="relative z-10 space-y-6">
-              <h2
-                data-reveal
-                className="font-display text-4xl sm:text-5xl tracking-[-0.035em] text-foreground"
-              >
-                Typography &amp; Credentials
-              </h2>
-              <p className="max-w-md text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Headlines are set in Newsreader for an editorial voice,
-                interface copy in Inter for legible hierarchy, and JetBrains
-                Mono carries API figures and metadata. Courier New lives inside
-                the console display.
-              </p>
-
-              <div className="border-t border-white/[0.08] pt-5">
-                <div className="font-mono text-xs text-subtle-foreground">
-                  Newsreader — Display headings
-                </div>
-                <div className="mt-1.5 font-display text-3xl sm:text-4xl tracking-[-0.03em] text-foreground">
-                  From Figma to <span className="italic">PostgreSQL</span>
-                </div>
               </div>
 
-              <div className="border-t border-white/[0.08] pt-5">
-                <div className="font-mono text-xs text-subtle-foreground">
-                  Inter — Interface &amp; body
-                </div>
-                <div className="mt-1.5 text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
-                  Full-Stack Engineer
-                </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {CAPABILITIES.map((cap) => (
+                  <div
+                    key={cap.title}
+                    data-reveal
+                    className="rounded-xl border border-white/[0.08] bg-background p-4"
+                  >
+                    <h3 className="text-sm font-medium text-foreground">
+                      {cap.title}
+                    </h3>
+                    <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+                      {cap.description}
+                    </p>
+                  </div>
+                ))}
               </div>
 
-              <div className="border-t border-white/[0.08] pt-5">
-                <div className="font-mono text-xs text-subtle-foreground">
-                  JetBrains Mono — Primary stack
-                </div>
-                <div className="mt-1.5 text-base sm:text-xl font-mono text-cream">
-                  Next.js 16 / TypeScript / PostgreSQL
-                </div>
-              </div>
-
-              <div className="border-t border-white/[0.08] pt-5">
+              <div className="border-t border-white/[0.08] pt-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <span className="font-mono text-xs text-subtle-foreground">
                     Awards, Certifications &amp; GitHub
@@ -1118,7 +975,7 @@ export function PortfolioApp() {
                     {githubStatusLabel}
                   </span>
                 </div>
-                <div className="space-y-2.5">
+                <div className="space-y-3">
                   {CREDENTIALS.slice(0, 4).map((cred) => (
                     <div
                       key={cred.id}
@@ -1136,8 +993,66 @@ export function PortfolioApp() {
               </div>
             </div>
 
-            <div className="relative z-10 border-t border-white/[0.08] pt-4 flex items-center justify-between font-mono text-xs text-subtle-foreground">
-              <span>Foundation &amp; specs</span>
+            <div className="border-t border-white/[0.08] pt-4 flex items-center justify-between font-mono text-xs text-subtle-foreground">
+              <span>{CREDENTIALS.length} verified records</span>
+              <Link
+                href="/archive"
+                className="inline-flex items-center gap-2 text-accent-pink hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink rounded"
+              >
+                <span>All credentials</span>
+                <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Panel: Grouped Technical Stack */}
+          <div className="lg:col-span-6 bg-background p-6 sm:p-10 lg:p-16 flex flex-col justify-between gap-8">
+            <div className="space-y-6">
+              <div className="font-mono text-xs text-subtle-foreground">
+                Grouped by layer
+              </div>
+
+              <div>
+                <h3
+                  data-reveal
+                  className="font-display text-4xl sm:text-5xl tracking-[-0.035em] text-foreground"
+                >
+                  Technical Stack
+                </h3>
+                <p className="mt-3 max-w-md text-sm text-muted-foreground leading-relaxed">
+                  The languages, frameworks, data stores and tools I ship with,
+                  grouped by where they sit in a product.
+                </p>
+              </div>
+
+              {FOCUS_AREAS.map((area) => (
+                <div
+                  key={area.title}
+                  className="border-t border-white/[0.08] pt-5"
+                >
+                  <div className="font-mono text-xs text-subtle-foreground mb-3">
+                    {area.title}
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {area.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="inline-flex items-center gap-2 px-2 py-1 rounded-md border border-white/10 bg-card font-mono text-xs text-muted-foreground"
+                      >
+                        <TechIcon
+                          name={skill}
+                          className="w-4 h-4 shrink-0 text-subtle-foreground"
+                        />
+                        <span>{skill}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="border-t border-white/[0.08] pt-4 flex items-center justify-between font-mono text-xs text-subtle-foreground">
+              <span>Stack &amp; credentials</span>
               <span className="text-foreground font-semibold">
                 najwan<span className="text-accent-orange">.</span>
               </span>
@@ -1145,7 +1060,7 @@ export function PortfolioApp() {
           </div>
         </section>
 
-        {/* 6. Contact & Footer (#contact — Framed Swiss CTA Card) */}
+        {/* 6. Contact & Footer (#contact — Framed CTA Card) */}
         <footer
           id="contact"
           className="scroll-mt-16 border-t border-white/[0.08] bg-background py-20 sm:py-28"
@@ -1205,21 +1120,11 @@ export function PortfolioApp() {
               </nav>
             </div>
 
-            {/* Framed CTA Card with 4-Dot Side Rail */}
+            {/* Framed CTA Card */}
             <div
               data-reveal
-              className="relative rounded-2xl border border-white/15 bg-surface p-6 sm:p-10 lg:p-12"
+              className="rounded-2xl border border-white/12 bg-surface p-6 sm:p-10 lg:p-12"
             >
-              <div
-                aria-hidden="true"
-                className="hidden sm:flex flex-col gap-1.5 px-1.5 py-2.5 rounded-full border border-white/15 bg-background absolute -left-3 top-1/2 -translate-y-1/2"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-orange" />
-                <span className="w-1.5 h-1.5 rounded-full bg-subtle-foreground" />
-                <span className="w-1.5 h-1.5 rounded-full bg-subtle-foreground" />
-                <span className="w-1.5 h-1.5 rounded-full bg-subtle-foreground" />
-              </div>
-
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
                 <div className="lg:col-span-7">
                   <div className="font-mono text-xs text-subtle-foreground">
@@ -1228,7 +1133,7 @@ export function PortfolioApp() {
                   <h2 className="font-display mt-3 text-4xl sm:text-6xl tracking-[-0.035em] leading-[1.02]">
                     <span className="text-foreground">Hiring, or have</span>
                     <br />
-                    <span className="text-subtle-foreground italic">a project in mind?</span>
+                    <span className="text-muted-foreground">a project in mind?</span>
                   </h2>
                   <p className="mt-4 text-sm sm:text-base text-muted-foreground max-w-md leading-relaxed">
                     Looking for a full-stack engineer to build web platforms,
@@ -1238,34 +1143,34 @@ export function PortfolioApp() {
 
                   <PrimaryCtas className="mt-6" />
 
-                  <div className="mt-6 pt-5 border-t border-white/[0.08] flex flex-wrap items-center gap-6 text-sm text-foreground-dim">
+                  <div className="mt-6 pt-5 border-t border-white/[0.08] flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
                     <a
                       href={PROFILE.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-2 hover:text-foreground transition-colors"
                     >
-                      <GithubIcon className="w-4 h-4 text-muted-foreground" />
+                      <GithubIcon className="w-4 h-4 text-subtle-foreground" />
                       <span>GitHub</span>
-                      <ArrowUpRight className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
+                      <ArrowUpRight className="w-4 h-4 text-subtle-foreground" strokeWidth={1.5} />
                     </a>
                     <a
                       href={PROFILE.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-2 hover:text-foreground transition-colors"
                     >
-                      <LinkedinIcon className="w-4 h-4 text-muted-foreground" />
+                      <LinkedinIcon className="w-4 h-4 text-subtle-foreground" />
                       <span>LinkedIn</span>
-                      <ArrowUpRight className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
+                      <ArrowUpRight className="w-4 h-4 text-subtle-foreground" strokeWidth={1.5} />
                     </a>
                     <Link
                       href="/archive"
-                      className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-2 hover:text-foreground transition-colors"
                     >
-                      <FileText className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
+                      <FileText className="w-4 h-4 text-subtle-foreground" strokeWidth={1.5} />
                       <span>Archive</span>
-                      <ArrowUpRight className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
+                      <ArrowUpRight className="w-4 h-4 text-subtle-foreground" strokeWidth={1.5} />
                     </Link>
                   </div>
                 </div>
@@ -1278,7 +1183,7 @@ export function PortfolioApp() {
                     <button
                       type="button"
                       onClick={() => copyValue(PROFILE.phone, "phone")}
-                      className="inline-flex items-center gap-2.5 font-mono text-lg sm:text-2xl font-medium tabular-nums text-foreground hover:text-accent-pink transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 font-mono text-lg sm:text-2xl font-medium tabular-nums text-foreground hover:text-accent-pink transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink rounded"
                     >
                       <span>
                         {copiedKey === "phone" ? "Copied" : PROFILE.phone}
@@ -1286,7 +1191,7 @@ export function PortfolioApp() {
                       {copiedKey === "phone" ? (
                         <Check className="w-4 h-4 text-success" strokeWidth={1.5} />
                       ) : (
-                        <Copy className="w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
+                        <Copy className="w-4 h-4 text-subtle-foreground" strokeWidth={1.5} />
                       )}
                     </button>
                   </div>
@@ -1298,7 +1203,7 @@ export function PortfolioApp() {
                     <button
                       type="button"
                       onClick={() => copyValue(PROFILE.email, "email")}
-                      className="inline-flex items-center gap-2.5 text-lg sm:text-2xl font-medium text-foreground underline decoration-accent-pink decoration-2 underline-offset-[6px] hover:text-accent-pink transition-colors break-all cursor-pointer text-left lg:text-right"
+                      className="inline-flex items-center gap-2 text-lg sm:text-2xl font-medium text-foreground underline decoration-accent-pink decoration-2 underline-offset-[6px] hover:text-accent-pink transition-colors break-all cursor-pointer text-left lg:text-right focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink rounded"
                     >
                       <span>
                         {copiedKey === "email" ? "Copied" : PROFILE.email}
@@ -1306,7 +1211,7 @@ export function PortfolioApp() {
                       {copiedKey === "email" ? (
                         <Check className="w-4 h-4 text-success shrink-0" strokeWidth={1.5} />
                       ) : (
-                        <Copy className="w-4 h-4 text-muted-foreground shrink-0" strokeWidth={1.5} />
+                        <Copy className="w-4 h-4 text-subtle-foreground shrink-0" strokeWidth={1.5} />
                       )}
                     </button>
                   </div>
