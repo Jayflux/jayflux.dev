@@ -26,6 +26,7 @@ import { GithubIcon, LinkedinIcon, TechIcon } from "./BrandIcons";
 import { Navbar } from "./Navbar";
 import { CommandPalette } from "./CommandPalette";
 import { PortfolioConsole, type ConsoleTargetSection } from "./PortfolioConsole";
+import { KeycapField } from "./KeycapField";
 import { ProjectDetailModal } from "./ProjectDetailModal";
 
 const DISPLAY_NAME_KEY = "najwan-console-display-name";
@@ -318,9 +319,11 @@ export function PortfolioApp() {
 
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         {/* 1. Hero / Index */}
+        <div className="relative isolate">
+        <KeycapField />
         <section
           id="home"
-          className="mx-auto max-w-[1320px] px-4 sm:px-8 pt-10 sm:pt-12 pb-12 sm:pb-16 flex flex-col items-center"
+          className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 pt-10 sm:pt-12 pb-12 sm:pb-16 flex flex-col items-center"
         >
           <div className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground mb-4">
             <span className="h-2 w-2 rounded-full bg-success" />
@@ -403,6 +406,7 @@ export function PortfolioApp() {
             </a>
           </div>
         </section>
+        </div>
 
         {/* Calm Static Credibility Strip */}
         <div

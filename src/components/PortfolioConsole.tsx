@@ -29,7 +29,10 @@ interface ConsoleKeySpec {
   isWide?: boolean;
 }
 
-const CONSOLE_KEYS: ConsoleKeySpec[] = [
+/** Fired on window when a console key is hovered or focused; detail: { faceColor }. */
+export const CONSOLE_KEY_EVENT = "console:key";
+
+export const CONSOLE_KEYS: ConsoleKeySpec[] = [
   // Top row (5 large switches: P O R T F)
   {
     id: "key-p",
@@ -322,6 +325,9 @@ export function PortfolioConsole({
       restoreTimerRef.current = null;
     }
     startTyping(key.screenTitle, key.screenDesc, 55);
+    window.dispatchEvent(
+      new CustomEvent(CONSOLE_KEY_EVENT, { detail: { faceColor: key.faceColor } })
+    );
   };
 
   const handleKeyLeave = () => {
