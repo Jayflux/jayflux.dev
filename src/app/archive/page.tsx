@@ -40,7 +40,7 @@ export default function ArchivePage() {
   );
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground selection:bg-accent-pink selection:text-background">
+    <div className="relative min-h-screen text-foreground selection:bg-sakura-soft selection:text-[#14213d]">
       <Navbar onOpenCommand={() => setCommandOpen(true)} />
       <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
       <ProjectDetailModal
@@ -66,7 +66,7 @@ export default function ArchivePage() {
           Case Studies &amp; Credentials
         </h1>
         <p className="mt-4 text-base text-muted-foreground max-w-2xl leading-relaxed">
-          Complete engineering archive of {PROFILE.fullName} — production systems,
+          Complete engineering archive of {PROFILE.fullName}: production systems,
           architectural highlights, national competitions, and verified
           certifications.
         </p>
@@ -109,7 +109,7 @@ export default function ArchivePage() {
               {PROJECTS.map((proj) => (
                 <article
                   key={proj.id}
-                  className="rounded-xl border border-border bg-card p-6"
+                  className="rounded border border-rule bg-surface p-6"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-subtle-foreground">
                     <span className="inline-flex items-center gap-2">
@@ -232,7 +232,7 @@ export default function ArchivePage() {
                 return (
                   <article
                     key={cred.id}
-                    className="rounded-xl border border-border bg-card p-6 flex flex-col"
+                    className="rounded border border-rule bg-surface p-6 flex flex-col"
                   >
                     <div className="flex items-center justify-between gap-2 font-mono text-xs text-subtle-foreground">
                       <span className="inline-flex items-center gap-2">

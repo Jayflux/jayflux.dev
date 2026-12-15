@@ -3,10 +3,11 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Download } from "lucide-react";
+import { Download, Moon, Sun } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
+import { useTheme } from "./ThemeProvider";
 
-// Numbers match the "01 / Manifesto"-style labels on each section.
+// Numbers match the "01 / Manifesto"-style editorial indices on each section.
 const NAV_LINKS = [
   { id: "about", no: "01", label: "Manifesto" },
   { id: "journey", no: "02", label: "Journey" },
@@ -14,12 +15,34 @@ const NAV_LINKS = [
   { id: "specs", no: "04", label: "Specs" },
 ];
 
+function ToriiEmblem() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 20"
+      className="w-4 h-3.5 text-accent-torii shrink-0"
+      fill="currentColor"
+    >
+      <path d="M1 3.2C7.5 1.4 16.5 1.4 23 3.2V5.3C16.5 3.9 7.5 3.9 1 5.3V3.2Z" />
+      <rect x="3" y="7.4" width="18" height="1.8" rx="0.5" />
+      <rect x="5.5" y="4.2" width="2.2" height="14.6" rx="0.5" />
+      <rect x="16.3" y="4.2" width="2.2" height="14.6" rx="0.5" />
+      <rect x="11.1" y="4.2" width="1.8" height="3.6" rx="0.3" />
+    </svg>
+  );
+}
+
 export function Navbar({ onOpenCommand }: { onOpenCommand?: () => void }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  // Real anchors: they can be opened in a new tab, copied, and update the URL hash.
   const hrefFor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
   const [activeId, setActiveId] = useState<string>("home");
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (pathname !== "/") {
@@ -47,24 +70,29 @@ export function Navbar({ onOpenCommand }: { onOpenCommand?: () => void }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
+  const isDark = !mounted || resolvedTheme === "dark";
+  const toggleTheme = () => setTheme(isDark ? "light" : "dark");
+
   return (
-    <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-white/[0.08]">
+    <header className="sticky top-0 z-50 px-4 sm:px-6 pt-3 pointer-events-none">
       <nav
         aria-label="Main navigation"
-        className="mx-auto max-w-[1320px] px-4 sm:px-8 py-3 sm:py-0 sm:h-16 flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
+        className="tokyo-plaque pointer-events-auto mx-auto max-w-[1220px] rounded-lg px-4 sm:px-5 py-2 sm:py-0 sm:h-14 flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
       >
-        {/* Left Wordmark */}
+        {/* Left Wordmark + Architectural Torii Emblem */}
         <Link
           href={isHome ? "#home" : "/"}
-          aria-label="najwan — back to top"
-          className="inline-flex items-baseline text-lg sm:text-xl font-semibold tracking-tight text-foreground hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink rounded"
+          aria-label="najwan, back to top"
+          className="inline-flex items-center gap-2 text-base sm:text-lg font-semibold tracking-tight text-foreground hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
         >
-          <span>najwan</span>
-          <span className="text-accent-orange">.</span>
+          <ToriiEmblem />
+          <span>
+            najwan<span className="text-accent-torii">.</span>
+          </span>
         </Link>
 
-        {/* Center Navigation (wraps cleanly to second row on narrow screens) */}
-        <div className="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-center gap-4 sm:gap-7 pt-2 sm:pt-0 border-t border-white/[0.06] sm:border-t-0">
+        {/* Center Editorial Numbered Navigation */}
+        <div className="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-center gap-4 sm:gap-6 pt-2 sm:pt-0 border-t border-border sm:border-t-0">
           {NAV_LINKS.map((item) => {
             const isActive = isHome && activeId === item.id;
             return (
@@ -72,7 +100,7 @@ export function Navbar({ onOpenCommand }: { onOpenCommand?: () => void }) {
                 key={item.id}
                 href={hrefFor(item.id)}
                 aria-current={isActive ? "location" : undefined}
-                className={`group inline-flex items-baseline gap-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink rounded px-1 py-1 ${
+                className={`group inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded px-1 py-1.5 min-h-[36px] ${
                   isActive
                     ? "text-foreground"
                     : "text-muted-foreground hover:text-foreground"
@@ -90,7 +118,7 @@ export function Navbar({ onOpenCommand }: { onOpenCommand?: () => void }) {
                 <span
                   className={
                     isActive
-                      ? "underline underline-offset-4 decoration-accent-pink"
+                      ? "underline underline-offset-[5px] decoration-accent-pink"
                       : undefined
                   }
                 >
@@ -101,28 +129,44 @@ export function Navbar({ onOpenCommand }: { onOpenCommand?: () => void }) {
           })}
         </div>
 
-        {/* Right: Cmd+K, contact link and the primary CTA (CV) */}
-        <div className="order-2 sm:order-3 flex items-center gap-3">
+        {/* Right: Icon-Only Theme Keycap, Cmd+K Keycap, Contact & CV */}
+        <div className="order-2 sm:order-3 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            className="kbd-cap inline-flex items-center justify-center w-9 h-9 rounded-lg text-muted-foreground hover:text-foreground cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {isDark ? (
+              <Sun className="w-4 h-4" strokeWidth={1.5} />
+            ) : (
+              <Moon className="w-4 h-4" strokeWidth={1.5} />
+            )}
+          </button>
+
           {onOpenCommand && (
             <button
               type="button"
               onClick={onOpenCommand}
               aria-label="Open command palette"
-              className="hidden lg:inline-flex items-center px-2 py-1 rounded-md border border-white/10 bg-card text-xs font-mono text-muted-foreground hover:text-foreground hover:border-white/20 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink"
+              className="kbd-cap hidden lg:inline-flex items-center h-9 px-2.5 rounded-lg text-xs font-mono text-muted-foreground hover:text-foreground cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               ⌘K
             </button>
           )}
+
           <a
             href={hrefFor("contact")}
-            className="hidden sm:inline text-sm font-medium text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink rounded px-1 py-1"
+            className="hidden sm:inline-flex items-center h-9 px-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
           >
             Contact
           </a>
+
           <a
             href={PROFILE.cvUrl}
             download="CV-Muhamad-Najwan.pdf"
-            className="inline-flex items-center gap-2 h-9 px-3 rounded-lg border border-foreground bg-foreground text-background text-sm font-medium hover:bg-transparent hover:text-foreground transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink"
+            className="inline-flex items-center gap-2 h-9 px-3 rounded-lg border border-primary bg-primary text-primary-foreground text-xs sm:text-sm font-medium hover:bg-transparent hover:text-foreground transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Download className="w-4 h-4" strokeWidth={1.5} />
             <span>CV</span>

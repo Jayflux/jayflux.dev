@@ -2,15 +2,12 @@
 
 import React, { useEffect, useRef } from "react";
 import { CONSOLE_KEY_EVENT, CONSOLE_KEYS } from "./PortfolioConsole";
+import { useTheme } from "./ThemeProvider";
 
 /*
- * Drifting keycaps behind the hero. Each cap borrows a colourway and legend from the
- * console's own keys, so the background reads as spare switches floating off the board.
- *
- * - The cursor presses caps it passes over (face sinks flush into its base).
- * - A click or tap sends a ripple that pops caps outward from that point.
- * - Hovering a console key pops every background cap wearing the same colourway.
- * - Caps fade towards the centre so the headline and console stay the focus.
+ * Drifting Akko World Tour Tokyo PBT keycaps and delicate sakura petals behind the hero.
+ * Each cap borrows a colourway and legend from the console's own keys, so the field
+ * reads as spare Tokyo switches floating gently off the board.
  */
 
 interface Colourway {
@@ -23,15 +20,16 @@ interface Colourway {
 interface Cap {
   x: number;
   y: number;
-  z: number; // depth, 0.45 (far) .. 1 (near)
+  z: number;
   size: number;
   wide: boolean;
+  isPetal: boolean;
   colour: number;
   label: string;
   rot: number;
   rotSpeed: number;
   sway: number;
-  lift: number; // 1 = resting height, 0 = pressed flush, >1 = popped
+  lift: number;
   liftV: number;
   popAt: number;
   popForce: number;
@@ -46,7 +44,6 @@ const COLOURWAYS: Colourway[] = Array.from(
   ).values()
 );
 
-// Legends the console keys actually wear, keyed by colourway, plus a few dev glyphs.
 const LEGENDS_BY_COLOUR = COLOURWAYS.map((c) =>
   CONSOLE_KEYS.filter((k) => k.faceColor === c.face).map((k) => k.label)
 );
@@ -54,7 +51,7 @@ const EXTRA_LEGENDS = ["⌘", "⇧", "⌥", "esc", "tab", "fn", "{ }", "</>", "$
 
 const PRESS_RADIUS = 110;
 const RIPPLE_RADIUS = 520;
-const RIPPLE_SPEED = 0.9; // ms of delay per px from the ripple origin
+const RIPPLE_SPEED = 0.9;
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const smoothstep = (a: number, b: number, x: number) => {
@@ -64,8 +61,9 @@ const smoothstep = (a: number, b: number, x: number) => {
 
 function makeCap(w: number, h: number, y?: number): Cap {
   const z = rand(0.45, 1);
+  const isPetal = Math.random() < 0.28;
   const colour = Math.floor(Math.random() * COLOURWAYS.length);
-  const wide = Math.random() < 0.08;
+  const wide = !isPetal && Math.random() < 0.08;
   const useExtra = Math.random() < 0.35;
   const own = LEGENDS_BY_COLOUR[colour];
   const label = wide
@@ -77,12 +75,13 @@ function makeCap(w: number, h: number, y?: number): Cap {
     x: rand(0, w),
     y: y ?? rand(0, h),
     z,
-    size: rand(34, 52) * z,
+    size: isPetal ? rand(11, 18) * z : rand(32, 48) * z,
     wide,
+    isPetal,
     colour,
     label,
-    rot: rand(-0.5, 0.5),
-    rotSpeed: rand(-0.12, 0.12),
+    rot: rand(-0.6, 0.6),
+    rotSpeed: isPetal ? rand(-0.5, 0.5) : rand(-0.11, 0.11),
     sway: rand(0, Math.PI * 2),
     lift: 1,
     liftV: 0,
@@ -91,10 +90,49 @@ function makeCap(w: number, h: number, y?: number): Cap {
   };
 }
 
-function drawCap(ctx: CanvasRenderingContext2D, c: Cap, alpha: number) {
+function drawPetal(
+  ctx: CanvasRenderingContext2D,
+  c: Cap,
+  alpha: number,
+  isDark: boolean
+) {
+  const s = c.size;
+  ctx.save();
+  ctx.translate(c.x, c.y);
+  ctx.rotate(c.rot);
+  ctx.globalAlpha = alpha * (isDark ? 0.72 : 0.8);
+
+  const grad = ctx.createLinearGradient(-s * 0.5, -s * 0.4, s * 0.5, s * 0.4);
+  if (isDark) {
+    grad.addColorStop(0, "#FBE1E8");
+    grad.addColorStop(1, "#E88EA5");
+  } else {
+    grad.addColorStop(0, "#F7C4D1");
+    grad.addColorStop(1, "#DC7C96");
+  }
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.moveTo(0, -s * 0.55);
+  ctx.bezierCurveTo(s * 0.55, -s * 0.35, s * 0.55, s * 0.38, 0, s * 0.55);
+  ctx.bezierCurveTo(-s * 0.55, s * 0.38, -s * 0.55, -s * 0.35, 0, -s * 0.55);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawCap(
+  ctx: CanvasRenderingContext2D,
+  c: Cap,
+  alpha: number,
+  isDark: boolean
+) {
+  if (c.isPetal) {
+    drawPetal(ctx, c, alpha, isDark);
+    return;
+  }
+
   const pal = COLOURWAYS[c.colour];
   const s = c.size;
-  const w = c.wide ? s * 2.3 : s;
+  const w = c.wide ? s * 2.25 : s;
   const h = s * 0.92;
   const r = s * 0.17;
   const rest = h * 0.15;
@@ -105,8 +143,10 @@ function drawCap(ctx: CanvasRenderingContext2D, c: Cap, alpha: number) {
   ctx.rotate(c.rot);
   ctx.globalAlpha = alpha;
 
-  // Contact shadow, grows a little as the face rises
-  ctx.fillStyle = `rgba(0,0,0,${0.32 + 0.12 * Math.min(1.6, c.lift)})`;
+  // Grounded contact shadow tuned per theme
+  ctx.fillStyle = isDark
+    ? `rgba(4,8,20,${0.34 + 0.12 * Math.min(1.6, c.lift)})`
+    : `rgba(86,20,42,${0.12 + 0.06 * Math.min(1.6, c.lift)})`;
   ctx.beginPath();
   ctx.roundRect(-w / 2 + s * 0.05, -h / 2 + s * 0.12, w, h, r);
   ctx.fill();
@@ -117,7 +157,7 @@ function drawCap(ctx: CanvasRenderingContext2D, c: Cap, alpha: number) {
   ctx.roundRect(-w / 2, -h / 2, w, h, r);
   ctx.fill();
 
-  // Sculpted face, raised by `lift`
+  // Sculpted PBT face, raised by lift
   const inset = s * 0.06;
   const fx = -w / 2 + inset;
   const fy = -h / 2 + inset * 0.5 - lift;
@@ -132,7 +172,7 @@ function drawCap(ctx: CanvasRenderingContext2D, c: Cap, alpha: number) {
   ctx.fill();
 
   // Top-edge sheen
-  ctx.strokeStyle = "rgba(255,255,255,0.3)";
+  ctx.strokeStyle = "rgba(255,255,255,0.45)";
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(fx + r, fy + 0.75);
@@ -156,8 +196,14 @@ function drawCap(ctx: CanvasRenderingContext2D, c: Cap, alpha: number) {
 }
 
 export function KeycapField() {
+  const { resolvedTheme } = useTheme();
+  const isDarkRef = useRef(resolvedTheme === "dark");
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    isDarkRef.current = resolvedTheme === "dark";
+  }, [resolvedTheme]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -175,14 +221,17 @@ export function KeycapField() {
     const pointer = { x: 0, y: 0, active: false };
 
     const populate = () => {
-      const count = Math.round(Math.min(64, Math.max(16, (W * H) / 24000)));
-      caps = Array.from({ length: count }, () => makeCap(W, H)).sort((a, b) => a.z - b.z);
+      const count = Math.round(Math.min(46, Math.max(14, (W * H) / 30000)));
+      caps = Array.from({ length: count }, () => makeCap(W, H)).sort(
+        (a, b) => a.z - b.z
+      );
     };
 
     const resize = () => {
       const rect = wrap.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const changed = Math.abs(rect.width - W) > 40 || Math.abs(rect.height - H) > 40;
+      const changed =
+        Math.abs(rect.width - W) > 40 || Math.abs(rect.height - H) > 40;
       W = rect.width;
       H = rect.height;
       canvas.width = Math.round(W * dpr);
@@ -192,21 +241,21 @@ export function KeycapField() {
       draw();
     };
 
-    // Calm zone: caps are faint behind the headline, intro and CTAs at the top centre.
-    // (The console artwork below is opaque, so it hides caps on its own.)
+    // Keep the center headline and console serene; caps and petals frame the outer flanks
     const alphaFor = (c: Cap) => {
-      const tx = (c.x - W / 2) / Math.min(W * 0.45, 470);
-      const ty = (c.y - 260) / 240;
-      const edge = 0.1 + 0.9 * smoothstep(0.8, 1.3, Math.hypot(tx, ty));
-      const vfade = smoothstep(-40, 90, c.y) * smoothstep(H + 40, H - 120, c.y);
-      return 0.62 * (0.35 + 0.65 * c.z) * edge * vfade;
+      const tx = (c.x - W / 2) / Math.min(W * 0.44, 520);
+      const ty = (c.y - 280) / 260;
+      const edge = 0.06 + 0.94 * smoothstep(0.85, 1.35, Math.hypot(tx, ty));
+      const vfade = smoothstep(-40, 100, c.y) * smoothstep(H + 20, H - 180, c.y);
+      return 0.58 * (0.35 + 0.65 * c.z) * edge * vfade;
     };
 
     const draw = () => {
       ctx.clearRect(0, 0, W, H);
+      const isDark = isDarkRef.current;
       for (const c of caps) {
         const a = alphaFor(c);
-        if (a > 0.01) drawCap(ctx, c, a);
+        if (a > 0.01) drawCap(ctx, c, a, isDark);
       }
     };
 
@@ -217,10 +266,15 @@ export function KeycapField() {
       last = now;
 
       for (const c of caps) {
-        // Drift upward with a slow sway; nearer caps move faster
-        c.sway += dt * 0.5;
-        c.y -= dt * 14 * c.z;
-        c.x += Math.sin(c.sway) * dt * 6 * c.z;
+        c.sway += dt * (c.isPetal ? 1.05 : 0.48);
+        if (c.isPetal) {
+          // Petals drift gently downward and sideways in the Tokyo breeze
+          c.y += dt * 18 * c.z;
+          c.x += Math.sin(c.sway) * dt * 16 * c.z;
+        } else {
+          c.y -= dt * 12 * c.z;
+          c.x += Math.sin(c.sway) * dt * 5.5 * c.z;
+        }
         c.rot += c.rotSpeed * dt;
 
         let target = 1;
@@ -231,9 +285,8 @@ export function KeycapField() {
           if (d < PRESS_RADIUS) {
             const k = 1 - d / PRESS_RADIUS;
             target = 1 - k;
-            // nudge aside, gently
-            c.x += (dx / (d || 1)) * k * dt * 50;
-            c.y += (dy / (d || 1)) * k * dt * 50;
+            c.x += (dx / (d || 1)) * k * dt * 46;
+            c.y += (dy / (d || 1)) * k * dt * 46;
           }
         }
 
@@ -242,12 +295,21 @@ export function KeycapField() {
           c.popAt = 0;
         }
 
-        // Bouncy spring, like the console keys' overshoot
         c.liftV += (220 * (target - c.lift) - 13 * c.liftV) * dt;
         c.lift = Math.min(3, c.lift + c.liftV * dt);
 
-        if (c.y < -80) {
-          Object.assign(c, makeCap(W, H, H + 60), { z: c.z, size: c.size });
+        if (!c.isPetal && c.y < -80) {
+          Object.assign(c, makeCap(W, H, H + 60), {
+            z: c.z,
+            size: c.size,
+            isPetal: false,
+          });
+        } else if (c.isPetal && c.y > H + 40) {
+          Object.assign(c, makeCap(W, H, -30), {
+            z: c.z,
+            size: c.size,
+            isPetal: true,
+          });
         }
       }
 
@@ -264,6 +326,7 @@ export function KeycapField() {
     const ripple = (x: number, y: number, force: number) => {
       const now = performance.now();
       for (const c of caps) {
+        if (c.isPetal) continue;
         const d = Math.hypot(c.x - x, c.y - y);
         if (d > RIPPLE_RADIUS) continue;
         c.popAt = now + d * RIPPLE_SPEED;
@@ -275,7 +338,11 @@ export function KeycapField() {
       const rect = wrap.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      return { x, y, inside: x >= 0 && y >= 0 && x <= rect.width && y <= rect.height };
+      return {
+        x,
+        y,
+        inside: x >= 0 && y >= 0 && x <= rect.width && y <= rect.height,
+      };
     };
 
     const onMove = (e: PointerEvent) => {
@@ -295,10 +362,9 @@ export function KeycapField() {
       const face = (e as CustomEvent<{ faceColor: string }>).detail?.faceColor;
       const colour = COLOURWAYS.findIndex((c) => c.face === face);
       if (colour < 0) return;
-      // Every cap in that colourway pops, rippling outward from the console (mid-hero)
       const now = performance.now();
       for (const c of caps) {
-        if (c.colour !== colour) continue;
+        if (c.isPetal || c.colour !== colour) continue;
         const d = Math.hypot(c.x - W / 2, c.y - H * 0.62);
         c.popAt = now + d * RIPPLE_SPEED * 0.6;
         c.popForce = 10;
@@ -349,7 +415,7 @@ export function KeycapField() {
     <div
       ref={wrapRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
     </div>

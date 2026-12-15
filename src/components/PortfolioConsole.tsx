@@ -10,7 +10,7 @@ export type ConsoleTargetSection =
   | "specs"
   | "contact";
 
-interface ConsoleKeySpec {
+export interface ConsoleKeySpec {
   id: string;
   label: string;
   sublabel: string;
@@ -27,10 +27,45 @@ interface ConsoleKeySpec {
   targetSection: ConsoleTargetSection;
   isContact?: boolean;
   isWide?: boolean;
+  isSakuraNovelty?: boolean;
 }
 
 /** Fired on window when a console key is hovered or focused; detail: { faceColor }. */
 export const CONSOLE_KEY_EVENT = "console:key";
+
+/*
+ * Akko World Tour Tokyo R2 keycap colourways (every ink/face pairing verified >= WCAG AA):
+ * - Porcelain PBT white (#FFFDFB) with deep sakura rose (#A93255), Fuji indigo (#162647), or Asagi teal (#166677)
+ * - Sakura blush pink (#F2A8BA) with deep plum ink (#56142A, 7.25:1)
+ * - Asagi Tokyo teal (#6CC6D6) with deep ocean ink (#09313B, 7.06:1)
+ * - Fuji indigo spacebar/enter (#162647) with porcelain ivory (#FFFDFB) & sakura torii novelty glyph (#F3A6BA)
+ */
+const PORCELAIN = {
+  faceColor: "#FFFDFB",
+  faceHighlight: "#FFFFFF",
+  baseColor: "#DECAC6",
+};
+
+const SAKURA = {
+  faceColor: "#F2A8BA",
+  faceHighlight: "#F8C2D0",
+  baseColor: "#C57489",
+  inkColor: "#56142A",
+};
+
+const ASAGI = {
+  faceColor: "#6CC6D6",
+  faceHighlight: "#8AD6E3",
+  baseColor: "#3D92A2",
+  inkColor: "#09313B",
+};
+
+const FUJI = {
+  faceColor: "#162647",
+  faceHighlight: "#233A68",
+  baseColor: "#0A142B",
+  inkColor: "#FFFDFB",
+};
 
 export const CONSOLE_KEYS: ConsoleKeySpec[] = [
   // Top row (5 large switches: P O R T F)
@@ -42,10 +77,8 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     cy: 590,
     w: 156,
     h: 130,
-    faceColor: "#EC6426",
-    faceHighlight: "#F57D44",
-    baseColor: "#AD4017",
-    inkColor: "#66271B",
+    ...PORCELAIN,
+    inkColor: "#A93255",
     screenTitle: "Selected Work",
     screenDesc: "Production web systems, Next.js 16 & PostgreSQL",
     targetSection: "work",
@@ -58,10 +91,7 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     cy: 580,
     w: 156,
     h: 130,
-    faceColor: "#F8A91F",
-    faceHighlight: "#FBB946",
-    baseColor: "#BC7512",
-    inkColor: "#66271B",
+    ...SAKURA,
     screenTitle: "About Me",
     screenDesc: "Informatics @ UPNVJ (3.90 GPA) · Full-stack engineer",
     targetSection: "about",
@@ -74,10 +104,8 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     cy: 570,
     w: 156,
     h: 130,
-    faceColor: "#FDE3CF",
-    faceHighlight: "#FFF0E4",
-    baseColor: "#CAA58A",
-    inkColor: "#66271B",
+    ...PORCELAIN,
+    inkColor: "#162647",
     screenTitle: "My Journey",
     screenDesc: "Work experience, internships & leadership timeline",
     targetSection: "journey",
@@ -90,10 +118,7 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     cy: 559,
     w: 156,
     h: 130,
-    faceColor: "#2E573A",
-    faceHighlight: "#3A6B48",
-    baseColor: "#193A23",
-    inkColor: "#FDE3CF",
+    ...ASAGI,
     screenTitle: "Specs & Stack",
     screenDesc: "Capabilities, full tech stack, credentials & GitHub",
     targetSection: "specs",
@@ -101,20 +126,18 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
   {
     id: "key-f",
     label: "F",
-    sublabel: "EXPLORE",
+    sublabel: "PROJECTS",
     cx: 1184,
     cy: 548,
     w: 156,
     h: 130,
-    faceColor: "#72AC43",
-    faceHighlight: "#86BE58",
-    baseColor: "#487A26",
-    inkColor: "#66271B",
-    screenTitle: "Explore",
+    ...PORCELAIN,
+    inkColor: "#166677",
+    screenTitle: "Shipped Systems",
     screenDesc: "TikTok Analytics, Use Me macOS, Juki Fish Farm & more",
     targetSection: "work",
   },
-  // Lower row (5 smaller switches: O L I O ★ + long LET'S TALK bar)
+  // Lower row (5 smaller switches: O L I O + sakura novelty + Fuji indigo Torii Enter bar)
   {
     id: "key-o2",
     label: "O",
@@ -123,10 +146,7 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     cy: 783,
     w: 98,
     h: 108,
-    faceColor: "#E4A5CA",
-    faceHighlight: "#EEBBD9",
-    baseColor: "#B76F9B",
-    inkColor: "#66271B",
+    ...SAKURA,
     screenTitle: "Manifesto",
     screenDesc: "EBIFEST 3rd Place, GenBi Awardee & CircleAnakUPN",
     targetSection: "about",
@@ -139,10 +159,8 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     cy: 776,
     w: 98,
     h: 108,
-    faceColor: "#66271B",
-    faceHighlight: "#7D3325",
-    baseColor: "#40150E",
-    inkColor: "#FDE3CF",
+    ...PORCELAIN,
+    inkColor: "#A93255",
     screenTitle: "Experience",
     screenDesc: "TikTok Analytics, Kimia Farma & CircleAnakUPN",
     targetSection: "journey",
@@ -155,10 +173,8 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     cy: 770,
     w: 98,
     h: 108,
-    faceColor: "#EC6426",
-    faceHighlight: "#F57D44",
-    baseColor: "#AD4017",
-    inkColor: "#66271B",
+    ...PORCELAIN,
+    inkColor: "#162647",
     screenTitle: "Core Stack",
     screenDesc: "Type safety, query optimization & zero-discrepancy math",
     targetSection: "specs",
@@ -171,30 +187,25 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     cy: 763,
     w: 98,
     h: 108,
-    faceColor: "#F8A91F",
-    faceHighlight: "#FBB946",
-    baseColor: "#BC7512",
-    inkColor: "#66271B",
+    ...ASAGI,
     screenTitle: "Say Hello",
     screenDesc: "Open to full-stack engineering roles & collaborations",
     targetSection: "contact",
     isContact: true,
   },
   {
-    id: "key-star",
-    label: "✦",
+    id: "key-sakura",
+    label: "✿",
     sublabel: "PORTFOLIO",
     cx: 852,
     cy: 756,
     w: 98,
     h: 108,
-    faceColor: "#E4A5CA",
-    faceHighlight: "#EEBBD9",
-    baseColor: "#B76F9B",
-    inkColor: "#66271B",
-    screenTitle: "Explore my portfolio",
+    ...SAKURA,
+    screenTitle: "Explore Portfolio",
     screenDesc: "Open selected case studies & production deployments",
     targetSection: "work",
+    isSakuraNovelty: true,
   },
   {
     id: "key-contact",
@@ -204,10 +215,7 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     cy: 745,
     w: 374,
     h: 112,
-    faceColor: "#252525",
-    faceHighlight: "#323236",
-    baseColor: "#101010",
-    inkColor: "#FFFFFF",
+    ...FUJI,
     screenTitle: "Let's Talk",
     screenDesc: "muhamadnajwan20@gmail.com · Start a conversation",
     targetSection: "contact",
@@ -218,6 +226,41 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
 
 const DEFAULT_SCREEN_DESC =
   "Full-stack web systems, REST APIs & native macOS apps";
+
+function ToriiNoveltyGlyph() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 48 40"
+      className="w-[3.1cqw] h-[2.6cqw] shrink-0 text-[#F3A6BA]"
+      fill="currentColor"
+    >
+      <path d="M2 5.5C14 2.5 34 2.5 46 5.5V9.2C34 6.8 14 6.8 2 9.2V5.5Z" />
+      <rect x="6" y="13.5" width="36" height="3.2" rx="1" />
+      <rect x="11" y="7.5" width="4" height="31.5" rx="0.8" />
+      <rect x="33" y="7.5" width="4" height="31.5" rx="0.8" />
+      <rect x="22.3" y="7.5" width="3.4" height="6.8" rx="0.6" />
+    </svg>
+  );
+}
+
+function SakuraNoveltyGlyph() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 28 28"
+      className="w-[2.1cqw] h-[2.1cqw]"
+      fill="currentColor"
+    >
+      <path d="M14 2.6c1.9 2.4 2.9 5.1 1.6 7.9-.6 1.2-1.6 1.9-1.6 1.9s-1-.7-1.6-1.9C11.1 7.7 12.1 5 14 2.6Z" />
+      <path d="M24.8 10.5c-1.7 2.5-3.9 4.3-7 3.9-1.3-.2-2.3-.9-2.3-.9s.4-1.2 1.3-2.1c2.2-2.1 5.1-2 8-.9Z" />
+      <path d="M20.7 23.2c-2.9-.9-5.3-2.4-5.9-5.5-.2-1.3.1-2.5.1-2.5s1.2 0 2.4.6c2.7 1.4 3.5 4.2 3.4 7.4Z" />
+      <path d="M7.3 23.2c-.1-3.2.7-6 3.4-7.4 1.2-.6 2.4-.6 2.4-.6s.3 1.2.1 2.5c-.6 3.1-3 4.6-5.9 5.5Z" />
+      <path d="M3.2 10.5c2.9-1.1 5.8-1.2 8 .9.9.9 1.3 2.1 1.3 2.1s-1 .7-2.3.9c-3.1.4-5.3-1.4-7-3.9Z" />
+      <circle cx="14" cy="14" r="1.8" opacity="0.65" />
+    </svg>
+  );
+}
 
 export function PortfolioConsole({
   displayName,
@@ -284,7 +327,7 @@ export function PortfolioConsole({
         index += 1;
         setVisibleCount(index);
         if (index < nextTitle.length) {
-          typingTimerRef.current = window.setTimeout(step, 110);
+          typingTimerRef.current = window.setTimeout(step, 95);
         } else {
           setIsTyping(false);
           typingTimerRef.current = null;
@@ -296,11 +339,10 @@ export function PortfolioConsole({
     [clearTimers]
   );
 
-  // Initial load & displayName updates
   useEffect(() => {
     const rm = prefersReducedMotion();
     setReducedMotion(rm);
-    startTyping(defaultTitle, DEFAULT_SCREEN_DESC, 350);
+    startTyping(defaultTitle, DEFAULT_SCREEN_DESC, 320);
     return () => clearTimers();
   }, [defaultTitle, startTyping, clearTimers]);
 
@@ -325,7 +367,7 @@ export function PortfolioConsole({
       window.clearTimeout(restoreTimerRef.current);
       restoreTimerRef.current = null;
     }
-    startTyping(key.screenTitle, key.screenDesc, 55);
+    startTyping(key.screenTitle, key.screenDesc, 50);
     window.dispatchEvent(
       new CustomEvent(CONSOLE_KEY_EVENT, { detail: { faceColor: key.faceColor } })
     );
@@ -363,20 +405,20 @@ export function PortfolioConsole({
     : targetTitle.slice(0, visibleCount);
 
   return (
-    <div className="w-full max-w-[1040px] mx-auto select-none">
+    <div className="w-full max-w-[1000px] mx-auto select-none">
       <div
         className="relative w-full aspect-[1536/1024]"
         style={{ containerType: "inline-size" }}
       >
-        {/* High-Resolution Device Reference Artwork (transparent cutout) */}
+        {/* Nano Banana Akko World Tour Tokyo Hardware Console Render */}
         <img
-          src="/device-reference.png"
-          alt="Interactive Portfolio Console hardware"
+          src="/tokyo/console-sakura.png"
+          alt="Akko World Tour Tokyo interactive mechanical portfolio console"
           draggable={false}
-          className="w-full h-full object-contain pointer-events-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
+          className="w-full h-full object-contain pointer-events-none drop-shadow-[0_20px_36px_rgba(122,42,68,0.22)] dark:drop-shadow-[0_26px_52px_rgba(4,8,20,0.68)]"
         />
 
-        {/* Lid Terminal Display */}
+        {/* Lid Fuji-Indigo OLED Terminal Display */}
         <div
           style={{
             left: "21.8%",
@@ -388,35 +430,35 @@ export function PortfolioConsole({
           }}
           className="absolute flex flex-col justify-between px-[2.4cqw] py-[1.4cqw] overflow-hidden pointer-events-none"
         >
-          <div className="flex items-center justify-between text-[1.08cqw] tracking-[0.04em] text-gold/90">
-            <span>{cleanName} / Creative index</span>
-            <span className="tabular-nums">
+          <div className="flex items-center justify-between text-[1.06cqw] tracking-[0.05em] text-[#7AD4E2]">
+            <span>{cleanName} / Tokyo index</span>
+            <span className="tabular-nums text-[#F3A6BA]">
               {isTyping ? "Typing" : "Ready"}
             </span>
           </div>
 
           <div
             aria-label={targetTitle}
-            className="font-semibold text-cream leading-[1.1] tracking-tight truncate"
+            className="font-semibold text-[#FAF2F0] leading-[1.1] tracking-tight truncate"
             style={{
-              fontSize: "3.2cqw",
+              fontSize: "3.15cqw",
             }}
           >
             <span>{shownTitle}</span>
             <span
               aria-hidden="true"
-              className={`inline-block align-baseline ml-[0.25cqw] w-[0.48cqw] h-[2.6cqw] bg-gold ${
+              className={`inline-block align-baseline ml-[0.25cqw] w-[0.46cqw] h-[2.55cqw] bg-[#F3A6BA] ${
                 reducedMotion ? "" : "console-caret-blink"
               }`}
             />
           </div>
 
-          <div className="text-[1.18cqw] text-muted-foreground truncate">
+          <div className="text-[1.15cqw] text-[#C8B8C2] truncate">
             {screenDesc}
           </div>
         </div>
 
-        {/* 11 Interactive Mechanical Keycaps */}
+        {/* 11 Interactive Akko World Tour Tokyo PBT Keycaps */}
         {CONSOLE_KEYS.map((key, idx) => {
           const leftPct = ((key.cx - key.w / 2) / 1536) * 100;
           const topPct = ((key.cy - key.h / 2) / 1024) * 100;
@@ -439,7 +481,9 @@ export function PortfolioConsole({
           };
 
           const commonClasses =
-            "group/key absolute cursor-pointer rounded-[1.1cqw] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+            "group/key absolute cursor-pointer rounded-[1.1cqw] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
+          const isDarkCap = key.faceColor === FUJI.faceColor;
 
           const innerKeycap = (
             <>
@@ -447,43 +491,55 @@ export function PortfolioConsole({
               <span
                 aria-hidden="true"
                 style={{ backgroundColor: key.baseColor }}
-                className="absolute inset-0 rounded-[1.1cqw] shadow-[0_0.65cqw_1.1cqw_rgba(0,0,0,0.72)]"
+                className="absolute inset-0 rounded-[1.1cqw] shadow-[0_0.65cqw_1.1cqw_rgba(10,16,38,0.45)]"
               />
 
-              {/* Sculpted Rising Keycap Face */}
+              {/* Sculpted Rising PBT Keycap Face */}
               <span
                 key={idleWaveActive ? `wave-${waveTick}` : "static"}
                 aria-hidden="true"
                 style={{
-                  background: `linear-gradient(180deg, ${key.faceHighlight} 0%, ${key.faceColor} 68%, ${key.faceColor} 100%)`,
+                  background: `linear-gradient(180deg, ${key.faceHighlight} 0%, ${key.faceColor} 70%, ${key.faceColor} 100%)`,
                   color: key.inkColor,
                   animationDelay: idleWaveActive ? `${idx * 85}ms` : undefined,
-                  boxShadow:
-                    "inset 0 1px 0 rgba(255,255,255,0.34), inset 0 -0.28cqw 0.45cqw rgba(0,0,0,0.22), 0 0.35cqw 0.7cqw rgba(0,0,0,0.45)",
+                  boxShadow: isDarkCap
+                    ? "inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -0.28cqw 0.45cqw rgba(0,0,0,0.35), 0 0.35cqw 0.7cqw rgba(0,0,0,0.48)"
+                    : "inset 0 1px 0 rgba(255,255,255,0.72), inset 0 -0.28cqw 0.45cqw rgba(86,20,42,0.14), 0 0.35cqw 0.7cqw rgba(20,33,61,0.26)",
                 }}
-                className={`console-key-face absolute inset-0 rounded-[1.1cqw] border border-black/20 flex flex-col justify-between p-[0.92cqw] text-left ${
+                className={`console-key-face absolute inset-0 rounded-[1.1cqw] border ${
+                  isDarkCap ? "border-white/15" : "border-[#56142A]/15"
+                } flex flex-col justify-between p-[0.9cqw] text-left ${
                   idleWaveActive ? "console-key-pop" : ""
                 }`}
               >
                 {key.isWide ? (
-                  <span className="flex items-center justify-between w-full h-full px-[0.9cqw]">
-                    <span className="text-[2.1cqw] font-medium leading-none">
-                      {key.label}
-                    </span>
-                    <span className="font-mono text-[1.15cqw] font-medium tracking-[0.12em]">
-                      {key.sublabel}
+                  <span className="flex items-center justify-between w-full h-full px-[1.1cqw]">
+                    <ToriiNoveltyGlyph />
+                    <span className="inline-flex items-center gap-[0.8cqw]">
+                      <span className="font-mono text-[1.12cqw] font-medium tracking-[0.14em] text-[#FFFDFB]">
+                        {key.sublabel}
+                      </span>
+                      <span className="text-[1.9cqw] font-medium leading-none text-[#F3A6BA]">
+                        {key.label}
+                      </span>
                     </span>
                   </span>
                 ) : (
                   <>
-                    <span
-                      className={`font-sans font-semibold leading-none tracking-tight ${
-                        key.w > 120 ? "text-[2.7cqw]" : "text-[1.95cqw]"
-                      }`}
-                    >
-                      {key.label}
+                    <span className="flex items-start justify-between">
+                      {key.isSakuraNovelty ? (
+                        <SakuraNoveltyGlyph />
+                      ) : (
+                        <span
+                          className={`font-sans font-semibold leading-none tracking-tight ${
+                            key.w > 120 ? "text-[2.65cqw]" : "text-[1.9cqw]"
+                          }`}
+                        >
+                          {key.label}
+                        </span>
+                      )}
                     </span>
-                    <span className="font-mono text-[0.72cqw] font-medium tracking-[0.04em] opacity-85 truncate">
+                    <span className="font-mono text-[0.7cqw] font-medium tracking-[0.04em] opacity-85 truncate">
                       {key.sublabel}
                     </span>
                   </>
@@ -497,7 +553,7 @@ export function PortfolioConsole({
               <a
                 key={key.id}
                 href="#contact"
-                aria-label={`${key.sublabel} — Jump to contact`}
+                aria-label={`${key.sublabel}, jump to contact`}
                 onMouseEnter={() => handleKeyEnter(key)}
                 onMouseLeave={handleKeyLeave}
                 onFocus={() => handleKeyFocus(key)}
@@ -519,7 +575,7 @@ export function PortfolioConsole({
             <button
               key={key.id}
               type="button"
-              aria-label={`${key.sublabel} — Jump to ${key.screenTitle}`}
+              aria-label={`${key.sublabel}, jump to ${key.screenTitle}`}
               onMouseEnter={() => handleKeyEnter(key)}
               onMouseLeave={handleKeyLeave}
               onFocus={() => handleKeyFocus(key)}

@@ -44,11 +44,11 @@ export function ProjectDetailModal({
       aria-modal="true"
       aria-label={`${project.title} details`}
       onClick={onClose}
-      className="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm"
+      className="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6 bg-[#070b18]/75 backdrop-blur-sm"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl border border-border bg-popover text-popover-foreground"
+        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-lg border border-rule bg-popover text-popover-foreground shadow-[0_24px_64px_rgba(4,8,20,0.45)]"
       >
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 border-b border-border bg-popover/95">
           <div className="min-w-0">
@@ -63,7 +63,7 @@ export function ProjectDetailModal({
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="w-8 h-8 rounded-lg border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink"
+            className="w-9 h-9 rounded border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <X className="w-4 h-4" strokeWidth={1.5} />
           </button>

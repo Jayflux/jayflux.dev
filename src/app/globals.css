@@ -2,75 +2,111 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Akko World Tour Tokyo × Painted Editorial Token System
+ * Light mode (:root)  = Sakura Dawn (warm washi porcelain, Fuji indigo ink, deep sakura rose, torii vermilion)
+ * Dark mode  (.dark)  = Yozakura Night (deep Fuji indigo, washi ivory, moonlight sakura, torii lantern)
+ * All foreground/background pairs verified >= WCAG AA (4.5:1 normal text, 3:1 UI & large text).
+ */
 :root {
-  --radius: 0.625rem;
-  --background: #111113;
-  --surface: #141417;
-  --surface-2: #161619;
-  --card: #18181b;
-  --card-foreground: #f4f4f5;
-  --popover: #161619;
-  --popover-foreground: #f4f4f5;
-  --primary: #f4f4f5;
-  --primary-foreground: #111113;
-  --secondary: #1e1e22;
-  --secondary-foreground: #f4f4f5;
-  --muted: #202024;
-  --accent: #202024;
-  --accent-foreground: #f4f4f5;
+  --radius: 0.5rem;
+  --background: #f6f1ec;
+  --surface: #fcf8f5;
+  --surface-2: #efe6e1;
+  --card: #fffdfc;
+  --card-foreground: #14213d;
+  --popover: #fcf8f5;
+  --popover-foreground: #14213d;
+  --primary: #14213d;
+  --primary-foreground: #fcf8f5;
+  --secondary: #efe5e1;
+  --secondary-foreground: #14213d;
+  --muted: #ebe0dc;
+  --accent: #f4dce3;
+  --accent-foreground: #14213d;
 
-  /* Three neutral text roles (all >= 4.5:1 on dark graphite surfaces) */
-  --foreground: #f4f4f5;
-  --muted-foreground: #a1a1aa;
-  --subtle-foreground: #85858b;
+  /* Three neutral text roles (verified >= 5.5:1 on #f6f1ec) */
+  --foreground: #14213d;
+  --muted-foreground: #44526d;
+  --subtle-foreground: #56627a;
 
-  /* Borders & focus */
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.12);
-  --ring: #e4a5ca;
+  /* Architectural hairlines & focus */
+  --border: rgba(20, 33, 61, 0.14);
+  --border-strong: rgba(20, 33, 61, 0.28);
+  --rule: rgba(169, 50, 85, 0.26);
+  --input: rgba(20, 33, 61, 0.22);
+  --ring: #a93255;
 
-  /* Brand & chrome accents */
-  --accent-pink: #e4a5ca;
-  --accent-orange: #ec6426;
+  /* Akko World Tour Tokyo brand & chrome accents */
+  --accent-pink: #a93255;
+  --sakura-soft: #f2a8ba;
+  --accent-orange: #ba3826;
+  --accent-torii: #ba3826;
+  --accent-teal: #166677;
 
-  /* Hardware console lid display tokens (used inside PortfolioConsole moment only) */
-  --gold: #f8a91f;
-  --gold-foreground: #111113;
-  --terminal-cream: #fde3cf;
+  /* Hardware console OLED lid display tokens */
+  --gold: #7ad4e2;
+  --gold-foreground: #0a1228;
+  --terminal-cream: #faf2f0;
+
+  /* Keycap tactile chrome */
+  --cap-surface: #fffdfb;
+  --cap-base: #dfd0cb;
+  --plaque-bg: rgba(252, 248, 245, 0.86);
 
   /* Semantic status */
-  --semantic-green: #4cc38a;
-  --destructive: #e5484d;
+  --semantic-green: #1e7a52;
+  --destructive: #c2353b;
 }
 
 .dark {
-  --background: #111113;
-  --surface: #141417;
-  --surface-2: #161619;
-  --card: #18181b;
-  --card-foreground: #f4f4f5;
-  --popover: #161619;
-  --popover-foreground: #f4f4f5;
-  --primary: #f4f4f5;
-  --primary-foreground: #111113;
-  --secondary: #1e1e22;
-  --secondary-foreground: #f4f4f5;
-  --muted: #202024;
-  --accent: #202024;
-  --accent-foreground: #f4f4f5;
-  --foreground: #f4f4f5;
-  --muted-foreground: #a1a1aa;
-  --subtle-foreground: #85858b;
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.12);
-  --ring: #e4a5ca;
-  --accent-pink: #e4a5ca;
-  --accent-orange: #ec6426;
-  --gold: #f8a91f;
-  --gold-foreground: #111113;
-  --terminal-cream: #fde3cf;
+  --background: #0a1120;
+  --surface: #0f182d;
+  --surface-2: #141f3a;
+  --card: #111c34;
+  --card-foreground: #f7f1ee;
+  --popover: #0f192f;
+  --popover-foreground: #f7f1ee;
+  --primary: #f7f1ee;
+  --primary-foreground: #0a1120;
+  --secondary: #16223e;
+  --secondary-foreground: #f7f1ee;
+  --muted: #1a2746;
+  --accent: #203055;
+  --accent-foreground: #f7f1ee;
+
+  /* Three neutral text roles (verified >= 6.9:1 on #0a1120) */
+  --foreground: #f7f1ee;
+  --muted-foreground: #b6c1d9;
+  --subtle-foreground: #8f9dbb;
+
+  /* Architectural hairlines & focus */
+  --border: rgba(247, 241, 238, 0.11);
+  --border-strong: rgba(247, 241, 238, 0.24);
+  --rule: rgba(243, 166, 186, 0.26);
+  --input: rgba(247, 241, 238, 0.16);
+  --ring: #f3a6ba;
+
+  /* Akko World Tour Tokyo nocturnal accents */
+  --accent-pink: #f3a6ba;
+  --sakura-soft: #f3a6ba;
+  --accent-orange: #f2705e;
+  --accent-torii: #f2705e;
+  --accent-teal: #72cedb;
+
+  /* Hardware console OLED lid display tokens */
+  --gold: #7ad4e2;
+  --gold-foreground: #0a1228;
+  --terminal-cream: #faf2f0;
+
+  /* Keycap tactile chrome */
+  --cap-surface: #16223f;
+  --cap-base: #060b17;
+  --plaque-bg: rgba(10, 17, 32, 0.84);
+
+  /* Semantic status */
   --semantic-green: #4cc38a;
-  --destructive: #e5484d;
+  --destructive: #f05e64;
 }
 
 @theme inline {
@@ -97,13 +133,18 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-pink: var(--accent-pink);
+  --color-sakura-soft: var(--sakura-soft);
   --color-accent-orange: var(--accent-orange);
+  --color-accent-torii: var(--accent-torii);
+  --color-accent-teal: var(--accent-teal);
   --color-cream: var(--terminal-cream);
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
   --color-success: var(--semantic-green);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-rule: var(--rule);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
@@ -117,6 +158,7 @@
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
 
   * {
@@ -129,6 +171,13 @@
     font-family: var(--font-sans);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12 0 0 0 0 .15 0 0 0 0 .26 0 0 0 1.4 -.72'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.09'/></svg>");
+    transition: background-color 260ms var(--ease-out), color 260ms var(--ease-out);
+  }
+
+  .dark body {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .97 0 0 0 1.5 -.72'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.11'/></svg>");
   }
 }
 
@@ -148,19 +197,103 @@
 
 .skip-link:focus {
   left: 12px;
-  outline: 2px solid var(--accent-pink);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
-/* ---------- Display type: serif headings, tracked tight ---------- */
+/* ---------- Display type: Newsreader serif headings, tracked tight ---------- */
 @layer components {
   .font-display {
     font-family: var(--font-display);
     font-weight: 400;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
     font-optical-sizing: auto;
     text-wrap: balance;
   }
+}
+
+/* ---------- Floating architectural plaque navbar (double hairline) ---------- */
+.tokyo-plaque {
+  background-color: var(--plaque-bg);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 0 0 1px var(--border-strong),
+    inset 0 0 0 4px transparent,
+    inset 0 0 0 5px var(--rule),
+    0 12px 32px -18px rgba(6, 10, 24, 0.36);
+}
+
+/* ---------- Tactile PBT miniature keycap control ---------- */
+.kbd-cap {
+  background-color: var(--cap-surface);
+  box-shadow:
+    0 2px 0 var(--cap-base),
+    inset 0 0 0 1px var(--border-strong);
+  transition:
+    transform 120ms var(--ease-out),
+    box-shadow 120ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+
+.kbd-cap:active {
+  transform: translateY(1.5px);
+  box-shadow:
+    0 0.5px 0 var(--cap-base),
+    inset 0 0 0 1px var(--border-strong);
+}
+
+/* ---------- Painted scene seamless feather masks (zero hard edges) ---------- */
+.hero-painting-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000000 0%,
+    #000000 72%,
+    rgba(0, 0, 0, 0.55) 86%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000000 0%,
+    #000000 72%,
+    rgba(0, 0, 0, 0.55) 86%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.footer-painting-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.14) 10%,
+    rgba(0, 0, 0, 0.58) 24%,
+    #000000 40%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.14) 10%,
+    rgba(0, 0, 0, 0.58) 24%,
+    #000000 40%
+  );
+}
+
+/* ---------- Editorial architectural capability card & painted plate ---------- */
+.tokyo-bcard {
+  border: 1px solid var(--rule);
+  background-color: var(--surface);
+  transition: border-color 220ms var(--ease-out);
+}
+
+.tokyo-bcard:hover {
+  border-color: var(--accent-pink);
+}
+
+.tokyo-plate {
+  position: relative;
+  border-top: 1px solid var(--rule);
+  background-color: #0b1328;
+  overflow: hidden;
 }
 
 /* ---------- Scroll reveal: crisp fade and short rise (no blur animation) ---------- */
@@ -171,9 +304,9 @@
 
 .rv-ready [data-reveal] {
   transition:
-    opacity 360ms var(--ease-out),
-    transform 360ms var(--ease-out);
-  transition-delay: calc(var(--rv-i, 0) * 50ms);
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out);
+  transition-delay: calc(var(--rv-i, 0) * 55ms);
 }
 
 /* ---------- Manifesto: words light up one by one as it scrolls ---------- */
@@ -250,11 +383,11 @@
 .group\/key:hover .console-key-face,
 .group\/key:focus-visible .console-key-face {
   transform: translateY(-2.7cqw);
-  filter: brightness(1.04);
+  filter: brightness(1.03);
 }
 
 .group\/key:active .console-key-face {
-  transform: translateY(-0.2cqw);
+  transform: translateY(-0.18cqw);
   transition: transform 80ms ease-out;
 }
 
@@ -285,6 +418,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    transition: none;
+  }
+
   .manifesto-words {
     --p: 1;
   }

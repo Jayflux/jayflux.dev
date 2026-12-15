@@ -12,13 +12,16 @@ import {
   Layers,
   Mail,
   Map,
+  Moon,
   Phone,
   Search,
+  Sun,
   User,
   X,
 } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { useTheme } from "./ThemeProvider";
 
 interface CommandItem {
   id: string;
@@ -37,6 +40,7 @@ export function CommandPalette({
   onClose: () => void;
 }) {
   const router = useRouter();
+  const { resolvedTheme, setTheme } = useTheme();
   const [query, setQuery] = useState("");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -70,6 +74,8 @@ export function CommandPalette({
     }, 650);
   };
 
+  const isDark = resolvedTheme === "dark";
+
   const items: CommandItem[] = useMemo(
     () => [
       { id: "nav-home", group: "Navigate", label: "Home", icon: Home, onSelect: () => jumpTo("home") },
@@ -90,16 +96,26 @@ export function CommandPalette({
         },
       },
       {
+        id: "act-theme",
+        group: "Actions",
+        label: isDark ? "Switch to light mode" : "Switch to dark mode",
+        icon: isDark ? Sun : Moon,
+        onSelect: () => {
+          setTheme(isDark ? "light" : "dark");
+          onClose();
+        },
+      },
+      {
         id: "act-email",
         group: "Actions",
-        label: copiedKey === "email" ? "Copied email" : `Copy email — ${PROFILE.email}`,
+        label: copiedKey === "email" ? "Copied email" : `Copy email: ${PROFILE.email}`,
         icon: copiedKey === "email" ? Check : Copy,
         onSelect: () => copyText(PROFILE.email, "email"),
       },
       {
         id: "act-phone",
         group: "Actions",
-        label: copiedKey === "phone" ? "Copied phone" : `Copy phone — ${PROFILE.phone}`,
+        label: copiedKey === "phone" ? "Copied phone" : `Copy phone: ${PROFILE.phone}`,
         icon: copiedKey === "phone" ? Check : Phone,
         onSelect: () => copyText(PROFILE.phone, "phone"),
       },
@@ -142,7 +158,7 @@ export function CommandPalette({
         },
       },
     ],
-    [copiedKey]
+    [copiedKey, isDark]
   );
 
   const filtered = useMemo(() => {
@@ -196,11 +212,11 @@ export function CommandPalette({
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[16vh] px-4 bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[16vh] px-4 bg-[#070b18]/70 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-xl border border-border bg-popover text-popover-foreground overflow-hidden"
+        className="w-full max-w-lg rounded-lg border border-rule bg-popover text-popover-foreground overflow-hidden shadow-[0_24px_64px_rgba(4,8,20,0.45)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 py-3 border-b border-border">
@@ -216,7 +232,7 @@ export function CommandPalette({
             type="button"
             onClick={onClose}
             aria-label="Close command palette"
-            className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-pink"
+            className="p-1.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
@@ -247,7 +263,7 @@ export function CommandPalette({
                           type="button"
                           onMouseEnter={() => setActiveIndex(idx)}
                           onClick={item.onSelect}
-                          className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-left transition-colors cursor-pointer ${
+                          className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded text-sm text-left transition-colors cursor-pointer ${
                             isActive
                               ? "bg-muted text-foreground"
                               : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
