@@ -405,7 +405,7 @@ export function PortfolioConsole({
     : targetTitle.slice(0, visibleCount);
 
   return (
-    <div className="w-full max-w-[1000px] mx-auto select-none">
+    <div className="w-full mx-auto select-none">
       <div
         className="relative w-full aspect-[1536/1024]"
         style={{ containerType: "inline-size" }}

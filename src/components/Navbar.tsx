@@ -74,10 +74,10 @@ export function Navbar({ onOpenCommand }: { onOpenCommand?: () => void }) {
   const toggleTheme = () => setTheme(isDark ? "light" : "dark");
 
   return (
-    <header className="sticky top-0 z-50 px-4 sm:px-6 pt-3 pointer-events-none">
+    <header className="sticky top-0 z-50 px-4 sm:px-6 pt-2.5 pointer-events-none">
       <nav
         aria-label="Main navigation"
-        className="tokyo-plaque pointer-events-auto mx-auto max-w-[1220px] rounded-lg px-4 sm:px-5 py-2 sm:py-0 sm:h-14 flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
+        className="tokyo-plaque pointer-events-auto mx-auto max-w-[1160px] rounded-lg px-4 sm:px-5 py-2 sm:py-0 sm:h-12 flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
       >
         {/* Left Wordmark + Architectural Torii Emblem */}
         <Link

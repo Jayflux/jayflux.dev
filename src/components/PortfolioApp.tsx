@@ -95,14 +95,14 @@ function PrimaryCtas({ className = "" }: { className?: string }) {
       <a
         href={PROFILE.cvUrl}
         download="CV-Muhamad-Najwan.pdf"
-        className="inline-flex items-center gap-2 h-11 px-5 rounded-lg border border-primary bg-primary text-primary-foreground text-sm font-medium hover:bg-transparent hover:text-foreground transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="inline-flex items-center gap-2 h-11 sm:h-10 px-4 rounded-lg border border-primary bg-primary text-primary-foreground text-sm font-medium hover:bg-transparent hover:text-foreground transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <Download className="w-4 h-4" strokeWidth={1.5} />
         <span>Download CV</span>
       </a>
       <a
         href={`mailto:${PROFILE.email}`}
-        className="inline-flex items-center gap-2 h-11 px-5 rounded-lg border border-border-strong bg-surface/90 text-sm font-medium text-foreground hover:border-accent-pink hover:text-accent-pink transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="inline-flex items-center gap-2 h-11 sm:h-10 px-4 rounded-lg border border-border-strong bg-surface/90 text-sm font-medium text-foreground hover:border-accent-pink hover:text-accent-pink transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <Mail className="w-4 h-4" strokeWidth={1.5} />
         <span>Email me</span>
@@ -289,7 +289,7 @@ export function PortfolioApp() {
 
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         {/* 1. Painted Tokyo Hero Stage + Akko World Tour Tokyo Console */}
-        <div className="relative isolate -mt-[72px] pt-[72px] overflow-hidden">
+        <div className="relative isolate -mt-[60px] pt-[60px] overflow-hidden">
           {/* Full-bleed Nano Banana Painted Tokyo Backdrop (feathered seamlessly at bottom) */}
           <div
             aria-hidden="true"
@@ -325,9 +325,9 @@ export function PortfolioApp() {
 
           <section
             id="home"
-            className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 pt-6 sm:pt-8 pb-16 sm:pb-20 flex flex-col items-center"
+            className="relative z-10 mx-auto max-w-[1160px] px-4 sm:px-8 pt-3 sm:pt-4 pb-6 sm:pb-8 min-h-[calc(100svh-60px)] flex flex-col items-center justify-center"
           >
-            <div className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground mb-3">
+            <div className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground mb-2">
               <span
                 aria-hidden="true"
                 className="h-2 w-2 rounded-full bg-success"
@@ -335,24 +335,24 @@ export function PortfolioApp() {
               <span>Available for work · Jakarta, ID (GMT+7)</span>
             </div>
 
-            <h1 className="font-display text-center text-[2.5rem] sm:text-5xl lg:text-[4rem] leading-[1.02] tracking-[-0.035em] text-foreground">
+            <h1 className="font-display text-center text-[2.2rem] sm:text-5xl lg:text-[clamp(2.25rem,4vh+0.9rem,3.35rem)] leading-[1.02] tracking-[-0.035em] text-foreground">
               <span>Hi, I&apos;m </span>
               <span className="text-accent-pink">{DISPLAY_NAME}</span>
               <span>,</span>
-              <span className="block text-muted-foreground mt-1">
+              <span className="block text-muted-foreground mt-0.5">
                 full-stack engineer
               </span>
             </h1>
 
-            <p className="mt-4 text-center text-sm sm:text-base text-muted-foreground max-w-xl leading-relaxed text-pretty">
+            <p className="mt-2.5 text-center text-sm text-muted-foreground max-w-lg leading-relaxed text-pretty">
               I build production web systems from Figma to PostgreSQL with
               Next.js, TypeScript, and Node.js, plus native macOS apps.
               Final-year Informatics at UPNVJ.
             </p>
 
-            <PrimaryCtas className="mt-6 justify-center" />
+            <PrimaryCtas className="mt-3.5 justify-center" />
 
-            <div className="mt-6 sm:mt-8 w-full max-w-[780px] xl:max-w-[820px]">
+            <div className="mt-3.5 sm:mt-4 w-full max-w-[600px] lg:max-w-[min(620px,max(400px,calc((100svh-365px)*1.5)))] xl:max-w-[min(680px,max(420px,calc((100svh-370px)*1.5)))]">
               <PortfolioConsole
                 displayName={DISPLAY_NAME}
                 onNavigateSection={scrollToSection}
@@ -365,9 +365,9 @@ export function PortfolioApp() {
         <section
           id="about"
           ref={manifestoRef}
-          className="scroll-mt-20 min-h-[78vh] py-20 sm:py-28 border-y border-rule flex items-center"
+          className="scroll-mt-16 min-h-[68vh] py-16 sm:py-20 border-y border-rule flex items-center"
         >
-          <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-8 flex flex-col justify-between gap-14">
+          <div className="mx-auto w-full max-w-[1160px] px-4 sm:px-8 flex flex-col justify-between gap-10">
             <div className="font-mono text-xs text-subtle-foreground">
               01 / Manifesto
             </div>
@@ -376,7 +376,7 @@ export function PortfolioApp() {
               ref={manifestoTextRef}
               aria-label={MANIFESTO_SENTENCES.join(" ")}
               style={{ "--n": MANIFESTO_WORDS.length } as React.CSSProperties}
-              className="manifesto-words font-display max-w-5xl text-[2rem] sm:text-5xl lg:text-[3.75rem] tracking-[-0.035em] leading-[1.06] text-foreground"
+              className="manifesto-words font-display max-w-4xl text-[1.85rem] sm:text-4xl lg:text-[3rem] tracking-[-0.03em] leading-[1.08] text-foreground"
             >
               {MANIFESTO_WORDS.map((word, idx) => (
                 <span
@@ -435,16 +435,16 @@ export function PortfolioApp() {
         {/* 3. Career Timeline / Work Experience (#journey) */}
         <section
           id="journey"
-          className="scroll-mt-20 py-20 sm:py-28 border-b border-rule"
+          className="scroll-mt-16 py-16 sm:py-20 border-b border-rule"
         >
-          <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+          <div className="mx-auto max-w-[1160px] px-4 sm:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="font-mono text-xs text-subtle-foreground">
                 02 / Career timeline
               </div>
               <h2
                 data-reveal
-                className="font-display text-4xl sm:text-6xl tracking-[-0.035em] md:text-right"
+                className="font-display text-3xl sm:text-5xl tracking-[-0.035em] md:text-right"
               >
                 <span className="text-foreground">Work </span>
                 <span className="text-muted-foreground">Experience</span>
@@ -565,16 +565,16 @@ export function PortfolioApp() {
         </section>
 
         {/* 4. Selected Work Showcase (#work — Index + Sticky Stacking Deck) */}
-        <section id="work" className="relative scroll-mt-20">
+        <section id="work" className="relative scroll-mt-16">
           {/* Work index table */}
-          <div className="py-20 sm:py-24">
-            <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+          <div className="py-16 sm:py-20">
+            <div className="mx-auto max-w-[1160px] px-4 sm:px-8">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div className="font-mono text-xs text-subtle-foreground">
                   03 / Selected work
                 </div>
                 <div data-reveal className="md:text-right">
-                  <h2 className="font-display text-4xl sm:text-6xl tracking-[-0.035em]">
+                  <h2 className="font-display text-3xl sm:text-5xl tracking-[-0.035em]">
                     <span className="text-foreground">Selected </span>
                     <span className="text-muted-foreground">Work</span>
                   </h2>
@@ -667,10 +667,10 @@ export function PortfolioApp() {
                 <article
                   aria-label={proj.title}
                   style={{ zIndex: 10 + idx }}
-                  className={`relative scroll-mt-20 lg:sticky lg:top-[72px] lg:h-[calc(100vh-4.5rem)] border-t border-rule ${bgClass} flex flex-col lg:flex-row`}
+                  className={`relative scroll-mt-16 lg:sticky lg:top-[60px] lg:min-h-[calc(100svh-60px)] border-t border-rule ${bgClass} flex flex-col lg:flex-row`}
                 >
                   {/* Left Sidebar (38%) */}
-                  <div className="lg:w-[38%] flex flex-col justify-between p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-border">
+                  <div className="lg:w-[38%] flex flex-col justify-between p-6 sm:p-8 lg:p-9 border-b lg:border-b-0 lg:border-r border-border">
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex items-center gap-4">
                         <span className="text-sm font-semibold tracking-tight text-foreground">
@@ -696,8 +696,8 @@ export function PortfolioApp() {
                       </div>
                     </div>
 
-                    <div className="py-6 lg:py-0">
-                      <h3 className="font-display text-3xl sm:text-[2.65rem] leading-[1.04] tracking-[-0.03em] text-foreground">
+                    <div className="py-5 lg:py-4">
+                      <h3 className="font-display text-2xl sm:text-3xl lg:text-[2.25rem] leading-[1.06] tracking-[-0.03em] text-foreground">
                         {proj.title}
                       </h3>
                       <div className="mt-2 font-mono text-xs text-accent-pink">
@@ -800,7 +800,7 @@ export function PortfolioApp() {
                   </div>
 
                   {/* Right Visual Canvas (62%) */}
-                  <div className="lg:w-[62%] bg-surface-2 p-6 sm:p-10 lg:p-12 flex items-center justify-center overflow-hidden">
+                  <div className="lg:w-[62%] bg-surface-2 p-6 sm:p-8 lg:p-10 flex items-center justify-center overflow-hidden">
                     {proj.videoSrc && shots.length === 0 ? (
                       <div className="w-full max-w-4xl">
                         <div className="rounded border border-rule bg-black overflow-hidden shadow-[0_18px_40px_-20px_rgba(4,8,20,0.45)]">
@@ -879,8 +879,8 @@ export function PortfolioApp() {
           })}
 
           {/* Additional Shipped Systems Strip */}
-          <div className="relative z-20 bg-background border-t border-rule py-16 sm:py-20">
-            <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+          <div className="relative z-20 bg-background border-t border-rule py-14 sm:py-16">
+            <div className="mx-auto max-w-[1160px] px-4 sm:px-8">
               <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                 <div className="font-mono text-xs text-subtle-foreground">
                   Additional shipped systems
@@ -938,17 +938,17 @@ export function PortfolioApp() {
         {/* 5. Capabilities Painted Plates & Technical Stack (#specs) */}
         <section
           id="specs"
-          className="scroll-mt-20 border-t border-rule py-20 sm:py-28"
+          className="scroll-mt-16 border-t border-rule py-16 sm:py-20"
         >
-          <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+          <div className="mx-auto max-w-[1160px] px-4 sm:px-8">
             {/* Editorial Centered Header */}
-            <header className="text-center max-w-2xl mx-auto mb-14">
-              <div className="font-mono text-xs text-subtle-foreground mb-3">
+            <header className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+              <div className="font-mono text-xs text-subtle-foreground mb-2.5">
                 04 / Capabilities &amp; stack
               </div>
               <h2
                 data-reveal
-                className="font-display text-4xl sm:text-6xl tracking-[-0.035em] text-foreground"
+                className="font-display text-3xl sm:text-5xl tracking-[-0.035em] text-foreground"
               >
                 Crafted across{" "}
                 <span className="text-muted-foreground">
@@ -1102,7 +1102,7 @@ export function PortfolioApp() {
         {/* 6. Scenic Painted Tokyo Footer & Contact (#contact) */}
         <footer
           id="contact"
-          className="relative isolate scroll-mt-20 overflow-hidden pt-16 sm:pt-20 pb-10 min-h-[780px] flex flex-col justify-between"
+          className="relative isolate scroll-mt-16 overflow-hidden pt-14 sm:pt-16 pb-8 min-h-[620px] lg:min-h-[660px] flex flex-col justify-between"
         >
           {/* Full-bleed Nano Banana Painted Elevated Tokyo Horizon & Viaduct */}
           <div
@@ -1146,13 +1146,13 @@ export function PortfolioApp() {
           </div>
 
           {/* Upper Sky: Editorial Contact Invitation & Direct Contact Plaque */}
-          <div className="relative z-10 mx-auto w-full max-w-[1320px] px-4 sm:px-8">
+          <div className="relative z-10 mx-auto w-full max-w-[1160px] px-4 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
               <div data-reveal className="lg:col-span-7">
                 <div className="font-mono text-xs text-accent-pink">
                   05 / Work inquiries &amp; collaboration
                 </div>
-                <h2 className="font-display mt-3 text-4xl sm:text-6xl tracking-[-0.04em] leading-[1.02] text-foreground">
+                <h2 className="font-display mt-3 text-3xl sm:text-5xl tracking-[-0.035em] leading-[1.04] text-foreground">
                   <span>Hiring, or have</span>
                   <br />
                   <span className="text-muted-foreground">
@@ -1263,7 +1263,7 @@ export function PortfolioApp() {
           </div>
 
           {/* Grounded Fine-Print Foot Bar below the painted Tokyo viaduct */}
-          <div className="relative z-10 mt-52 sm:mt-64 mx-auto w-full max-w-[1320px] px-4 sm:px-8 pt-6 border-t border-rule flex flex-col md:flex-row md:items-center justify-between gap-4 font-mono text-xs text-muted-foreground">
+          <div className="relative z-10 mt-36 sm:mt-44 mx-auto w-full max-w-[1160px] px-4 sm:px-8 pt-5 border-t border-rule flex flex-col md:flex-row md:items-center justify-between gap-4 font-mono text-xs text-muted-foreground">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span className="text-foreground font-semibold font-sans text-sm">
                 najwan<span className="text-accent-torii">.</span>
