@@ -30,7 +30,8 @@ import { CommandPalette } from "./CommandPalette";
 import { PortfolioConsole, type ConsoleTargetSection } from "./PortfolioConsole";
 import { KeycapField } from "./KeycapField";
 import { ProjectDetailModal } from "./ProjectDetailModal";
-import { AutomationPlate } from "./AutomationPlate";
+import { PaintedScene } from "./PaintedScene";
+import type { PaintedSceneName } from "@/lib/painted-scenes";
 import { useTheme } from "./ThemeProvider";
 
 const DISPLAY_NAME = "Najwan";
@@ -70,21 +71,22 @@ const MANIFESTO_SENTENCES = [
 
 const MANIFESTO_WORDS = MANIFESTO_SENTENCES.join(" ").split(" ");
 
-const CAPABILITY_PLATES: Array<{ src?: string; alt: string }> = [
+const CAPABILITY_PLATES: Array<{ scene: PaintedSceneName; alt: string }> = [
   {
-    src: "/tokyo/plate-fullstack.jpg",
-    alt: "Painted Japanese studio pagoda cutaway illustrating full-stack web architecture",
+    scene: "pagoda",
+    alt: "Animated painting of a pagoda cutaway, data pulsing between floating screens on each floor",
   },
   {
-    src: "/tokyo/plate-backend.jpg",
-    alt: "Painted subterranean Fuji indigo vault with torii atomic gate illustrating backend data integrity",
+    scene: "vault",
+    alt: "Animated painting of a flooded vault where data streams converge on a torii gate",
   },
   {
-    src: "/tokyo/plate-design.jpg",
-    alt: "Painted Akko World Tour Tokyo keycaps beside architectural drafting geometry illustrating UI/UX craft",
+    scene: "desk",
+    alt: "Animated painting of a keyboard typing beside a blueprint that drafts itself",
   },
   {
-    alt: "Animated painted Tokyo viaduct railway illustrating automated cron and dispatch pipelines",
+    scene: "viaduct",
+    alt: "Animated painting of couriers leaving on schedule along a night viaduct towards a lighthouse",
   },
 ];
 
@@ -290,25 +292,12 @@ export function PortfolioApp() {
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         {/* 1. Painted Tokyo Hero Stage + Akko World Tour Tokyo Console */}
         <div className="relative isolate -mt-[60px] pt-[60px] overflow-hidden">
-          {/* Full-bleed Nano Banana Painted Tokyo Backdrop (feathered seamlessly at bottom) */}
+          {/* Full-bleed procedural painted Tokyo backdrop (feathered seamlessly at bottom) */}
           <div
             aria-hidden="true"
             className="hero-painting-mask pointer-events-none absolute inset-0 z-0"
           >
-            <img
-              src="/tokyo/hero-yozakura.jpg"
-              alt=""
-              className={`absolute inset-0 h-full w-full object-cover object-bottom transition-opacity duration-500 ${
-                isDark ? "opacity-100" : "opacity-0"
-              }`}
-            />
-            <img
-              src="/tokyo/hero-dawn.jpg"
-              alt=""
-              className={`absolute inset-0 h-full w-full object-cover object-bottom transition-opacity duration-500 ${
-                isDark ? "opacity-0" : "opacity-100"
-              }`}
-            />
+            <PaintedScene scene="hero" className="absolute inset-0 object-bottom" />
             {/* Restrained legibility wash behind the upper-center headline zone only */}
             <div
               className="absolute inset-x-0 top-0 h-[56%]"
@@ -986,16 +975,7 @@ export function PortfolioApp() {
                     </div>
 
                     <div className="tokyo-plate aspect-[16/9] w-full">
-                      {plate?.src ? (
-                        <img
-                          src={plate.src}
-                          alt={plate.alt}
-                          loading="lazy"
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <AutomationPlate />
-                      )}
+                      {plate && <PaintedScene scene={plate.scene} label={plate.alt} />}
                     </div>
                   </article>
                 );
@@ -1104,27 +1084,12 @@ export function PortfolioApp() {
           id="contact"
           className="relative isolate scroll-mt-16 overflow-hidden pt-14 sm:pt-16 pb-8 min-h-[620px] lg:min-h-[660px] flex flex-col justify-between"
         >
-          {/* Full-bleed Nano Banana Painted Elevated Tokyo Horizon & Viaduct */}
+          {/* Full-bleed procedural painted sea of clouds & viaduct */}
           <div
             aria-hidden="true"
             className="footer-painting-mask pointer-events-none absolute inset-0 z-0"
           >
-            <img
-              src="/tokyo/footer-yozakura.jpg"
-              alt=""
-              loading="lazy"
-              className={`absolute inset-0 h-full w-full object-cover object-bottom transition-opacity duration-500 ${
-                isDark ? "opacity-100" : "opacity-0"
-              }`}
-            />
-            <img
-              src="/tokyo/footer-dawn.jpg"
-              alt=""
-              loading="lazy"
-              className={`absolute inset-0 h-full w-full object-cover object-bottom transition-opacity duration-500 ${
-                isDark ? "opacity-0" : "opacity-100"
-              }`}
-            />
+            <PaintedScene scene="footer" className="absolute inset-0 object-bottom" />
             {/* Soft upper-sky legibility wash so headline & copy pass WCAG AA over every cloud pixel */}
             <div
               className="absolute inset-x-0 top-0 h-[54%]"
