@@ -15,3 +15,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+<!-- antislop:start -->
+## antislop
+For UI, copy, people, mobile layout, or code comments work, read `~/.claude/skills/antislop/SKILL.md` (core) and then the skill for the task:
+- UI / visual: `~/.claude/skills/antislop-ui/SKILL.md`
+- Copy & text: `~/.claude/skills/antislop-copywriting/SKILL.md`
+- People: `~/.claude/skills/antislop-human/SKILL.md`
+- Mobile / responsive: `~/.claude/skills/antislop-layoutmobile/SKILL.md`
+- Code comments: `~/.claude/skills/antislop-code/SKILL.md`
+Before starting, ask the user when antislop applies: during the work, or after it is done.
+Date ranges on this site use a spaced hyphen ("May 2025 - Present"), never an em dash and never "to".
+<!-- antislop:end -->
