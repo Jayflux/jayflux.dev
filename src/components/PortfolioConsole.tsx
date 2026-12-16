@@ -134,7 +134,7 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     ...PORCELAIN,
     inkColor: "#166677",
     screenTitle: "Shipped Systems",
-    screenDesc: "TikTok Analytics, Use Me macOS, Juki Fish Farm & more",
+    screenDesc: "CAU Tools, Use Me macOS, Juki Fish Farm & more",
     targetSection: "work",
   },
   // Lower row (5 smaller switches: O L I O + sakura novelty + Fuji indigo Torii Enter bar)
@@ -162,7 +162,7 @@ export const CONSOLE_KEYS: ConsoleKeySpec[] = [
     ...PORCELAIN,
     inkColor: "#A93255",
     screenTitle: "Experience",
-    screenDesc: "TikTok Analytics, Kimia Farma & CircleAnakUPN",
+    screenDesc: "CAU Tools, Kimia Farma & CircleAnakUPN",
     targetSection: "journey",
   },
   {

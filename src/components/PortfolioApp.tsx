@@ -514,7 +514,7 @@ export function PortfolioApp() {
                               Shipped deliverables
                             </div>
                             <ul className="space-y-2 text-xs text-muted-foreground leading-relaxed">
-                              {exp.highlights.slice(0, 3).map((hl) => (
+                              {exp.highlights.slice(0, 4).map((hl) => (
                                 <li key={hl}>{hl}</li>
                               ))}
                             </ul>
@@ -553,7 +553,7 @@ export function PortfolioApp() {
           </div>
         </section>
 
-        {/* 4. Selected Work Showcase (#work — Index + Sticky Stacking Deck) */}
+        {/* 4. Selected Work Showcase (#work: Index + Sticky Stacking Deck) */}
         <section id="work" className="relative scroll-mt-16">
           {/* Work index table */}
           <div className="py-16 sm:py-20">
