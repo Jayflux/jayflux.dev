@@ -461,17 +461,10 @@ export const PROJECTS: ProjectItem[] = [
     tags: ["Next.js 16", "Prisma", "Supabase", "NextAuth v5", "Vitest"],
     metricLabel: "Payout drift",
     metricValue: "Rp 0",
-    url: "https://tiktok-dashboard-three.vercel.app/",
-    screenshots: [
-      {
-        src: "/projects/tiktok-dashboard-briefs.png",
-        caption: "Brief Tracker: pipeline brand inquiry hingga campaign delivery",
-      },
-      {
-        src: "/projects/tiktok-dashboard-contributions.png",
-        caption: "Contribution Plan: skema pembagian kerja & alokasi fee brand (Export PDF)",
-      },
-    ],
+    url: "https://tiktok-dashboard-2.vercel.app/",
+    videoSrc: "/projects/cau-tools-tour.mp4",
+    videoPoster: "/projects/cau-tools-tour-poster.jpg",
+    videoLabel: "Product tour",
   },
   {
     id: "useme-macos",
@@ -506,12 +499,12 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Live stock, pricing, and direct WhatsApp ordering storefront for red tilapia aquaculture in Meruyung, Depok (10 ponds on ~2,000 m²), built with UPNVJ Aksara Peduli.",
     highlights: [
-      "My part: PRD & architecture docs, public pages, partner auth, stock & price management, article editor, site settings, and product photo uploads.",
+      "In a team of two, built the public pages and the partner panel: Supabase Auth with a partner allowlist, stock and price forms, an article editor, and product photo uploads to Supabase Storage with a 1 MB limit.",
       "Real-time seller-updated tilapia stock (`1.000 kg`), unit price (`Rp35.000/kg`), and tiered bulk package pricing.",
       "Multi-page navigation (`Beranda`, `Produk`, `Artikel`, `Profil`, `Kontak`) with Google Maps & pre-filled WhatsApp checkout.",
       "Educational articles on pond aeration, fish health, and fresh tilapia selection.",
     ],
-    tags: ["Next.js", "React", "Tailwind CSS", "Vercel"],
+    tags: ["Next.js", "React", "Supabase", "Tailwind CSS", "Vercel"],
     metricLabel: "Location",
     metricValue: "Depok, ID",
     url: "https://jukifishfarm.vercel.app/",
